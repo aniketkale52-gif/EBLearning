@@ -1,0 +1,84 @@
+// Clickable prototype: which button goes where, per learner flow (?flow=new|day4|year3|seeker).
+(function () {
+  var FLOWS = {
+    'new':    { name: 'New learner · Day 0',       home: 'p6-06', career: 'p6-c1' },
+    'day4':   { name: 'Already studying · Day 4',  home: 'p6-08', career: 'p6-c1' },
+    'year3':  { name: 'Year 3 · Getting ready',    home: 'p6-08', career: 'p6-c3' },
+    'seeker': { name: 'Job seeker',                home: 'p6-08', career: 'p6-c4' }
+  };
+  var flowId = new URLSearchParams(location.search).get('flow');
+  if (!FLOWS[flowId]) flowId = 'new';
+  var flow = FLOWS[flowId];
+  var here = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+
+  // [label starts with (lower case), target]. Targets: page name, BACK, HOME, CAREER.
+  var JOB = [['back to jobs', 'CAREER'], ['practise', 'p6-c2'], ['junior accounts', 'p6-c5'], ['store associate', 'p6-c5'], ['telecaller', 'p6-c5']];
+  var PAGE = {
+    // phone sign-up
+    'p6-r01': [['join voice', 'p6-r02'], ['log in', 'HOME'], ['i already have', 'HOME']],
+    'p6-r02': [['send code', 'p6-r03']],
+    'p6-r03': [['verify', 'p6-r04']],
+    'p6-r04': [['send email code', 'p6-r05'], ["i don't have an email", 'p6-r05']],
+    'p6-r05': [['verify and go', 'HOME']],
+    // desktop sign-up
+    'p6-dr01': [['register yourself', 'p6-dr02'], ['log in', 'HOME'], ['i already have', 'HOME']],
+    'p6-dr02': [['send email code', 'p6-dr03'], ["i don't have an email", 'p6-dr03']],
+    'p6-dr03': [['verify email', 'p6-dr04']],
+    'p6-dr04': [['send code', 'p6-dr05']],
+    'p6-dr05': [['verify', 'p6-dr06']],
+    'p6-dr06': [['continue', 'p6-dr07'], ['take a photo', 'p6-dr07'], ['choose from', 'p6-dr07'], ["i don't have it", 'p6-dr07']],
+    'p6-dr07': [['verify and go', 'HOME']],
+    // dashboards
+    'dash': [['see details', 'p6-07'], ['view profile', 'HOME']],
+    'p6-07': [['close', 'BACK'], ['got it', 'BACK']],
+    // career
+    'career': [['try a practice', 'p6-c2'], ['practise', 'p6-c2'], ['mock', 'p6-c2'], ['view', 'p6-c5'], ['apply', 'p6-c6'],
+               ['see drive', 'p6-c8'], ['walk-in drives', 'p6-c8']],
+    'p6-c2': [['exit', 'BACK']],
+    'p6-c5': [['apply', 'p6-c6']].concat(JOB),
+    'p6-c6': [['send application', 'p6-c7'], ['cancel', 'p6-c5'], ['close', 'p6-c5']].concat(JOB),
+    'p6-c7': JOB,
+    'p6-c8': [["i'll go", 'CAREER']].concat(JOB)
+  };
+  var ALIAS = { 'p6-08': 'dash', 'p6-06': 'dash', 'p6-d06': 'dash', 'p6-d01': 'dash', 'p6-d07': 'p6-07',
+    'p6-c1': 'career', 'p6-c3': 'career', 'p6-c4': 'career', 'p6-dc1': 'career', 'p6-dc3': 'career', 'p6-dc4': 'career',
+    'p6-dc2': 'p6-c2', 'p6-dc5': 'p6-c5', 'p6-dc6': 'p6-c6', 'p6-dc7': 'p6-c7', 'p6-dc8': 'p6-c8' };
+  var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
+  var rules = (PAGE[here] || PAGE[ALIAS[here]] || []).concat(EVERYWHERE);
+
+  function go(t) {
+    if (t === 'BACK') return history.back();
+    if (t === 'HOME') t = flow.home;
+    if (t === 'CAREER') t = flow.career;
+    location.href = t + '?flow=' + flowId;
+  }
+  function labelOf(el) {
+    var img = el.querySelector && el.querySelector('img[alt]');
+    return (el.getAttribute('aria-label') || el.textContent || (img && img.alt) || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function targetFor(el) {
+    var l = labelOf(el);
+    for (var i = 0; i < rules.length; i++) if (l.indexOf(rules[i][0]) === 0) return rules[i][1];
+    return null;
+  }
+  var SEL = 'button,a,[role=button],[role=tab],.eb-card-action,.su-logo,.eb-sidebar-logo,.eb-topbar-logo';
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest(SEL);
+    if (!el) return;
+    var t = targetFor(el);
+    if (t) { e.preventDefault(); e.stopPropagation(); go(t); }
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () { // after the screen has rendered
+      var all = document.querySelectorAll(SEL);
+      for (var i = 0; i < all.length; i++) if (targetFor(all[i])) all[i].style.cursor = 'pointer';
+    }, 300);
+    var chip = document.createElement('a');
+    chip.href = './?flow=' + flowId;
+    chip.textContent = '☰ ' + flow.name;
+    chip.setAttribute('aria-label', 'All flows');
+    chip.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 12px;border-radius:999px;background:rgba(41,51,83,.88);color:#fff;font:600 12px/16px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(29,36,59,.25)';
+    document.body.appendChild(chip);
+  });
+})();

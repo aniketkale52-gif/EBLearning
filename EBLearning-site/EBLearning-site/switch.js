@@ -1,0 +1,36 @@
+// Shows the phone or desktop design of the same screen, by window width.
+(function () {
+  var PAIRS = [ // [phone, desktop]
+    ['p6-r01', 'p6-dr01'], ['p6-r04', 'p6-dr02'], ['p6-r05', 'p6-dr03'], ['p6-r02', 'p6-dr04'], ['p6-r03', 'p6-dr05'],
+    ['p6-06', 'p6-d06'], ['p6-07', 'p6-d07'], ['p6-08', 'p6-d01'],
+    ['p6-c1', 'p6-dc1'], ['p6-c3', 'p6-dc3'], ['p6-c4', 'p6-dc4'], ['p6-c2', 'p6-dc2'],
+    ['p6-c5', 'p6-dc5'], ['p6-c6', 'p6-dc6'], ['p6-c7', 'p6-dc7'], ['p6-c8', 'p6-dc8']
+  ];
+  // Desktop-only sign-up steps (ID upload, check details) fall back to the nearest phone step.
+  var PHONE_ONLY_FALLBACK = { 'p6-dr06': 'p6-r05', 'p6-dr07': 'p6-r05' };
+  var BREAK = 1024; // below this the phone design is shown
+  var here = location.pathname.split('/').pop().replace(/\.html$/, '');
+  function target() {
+    var phone = window.innerWidth < BREAK;
+    for (var i = 0; i < PAIRS.length; i++) {
+      if (PAIRS[i][1] === here && phone) return PAIRS[i][0];
+      if (PAIRS[i][0] === here && !phone) return PAIRS[i][1];
+    }
+    if (phone && PHONE_ONLY_FALLBACK[here]) return PHONE_ONLY_FALLBACK[here];
+    return null;
+  }
+  var isDesktopPage = /^p6-d/.test(here);
+  // Laptops (1024-1439px): shrink the 1440 design to fit instead of squeezing its columns.
+  function fit() { if (isDesktopPage && document.body) document.body.style.zoom = Math.min(1, window.innerWidth / 1440); }
+  function go() { var t = target(); if (t) location.replace(t + location.search); else fit(); }
+  go();
+  document.addEventListener('DOMContentLoaded', fit);
+  var timer; window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(go, 250); });
+  // Boards are fixed-size on the canvas; on the site they fill the window.
+  document.write('<meta name="viewport" content="width=device-width, initial-scale=1"><style>' +
+    '.eb-screen.eb-mobile{width:100%!important;max-width:none}' +
+    '.eb-screen.eb-mobile>.p6-ground,.eb-screen.eb-mobile .p4-ground{width:100%!important;min-height:100vh}' +
+    '.eb-screen.eb-desktop{min-width:1440px!important}' +
+    'html,body{margin:0;overflow-x:hidden}' +
+    '</style>');
+})();

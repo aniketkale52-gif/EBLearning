@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1 · VOICE page (from the link)</title>
+<script src="./support.js"></script><script src="./switch.js"></script><script src="./flows.js"></script>
+<link rel="stylesheet" href="ds4-page.css"><style>:root{--font-heading:"Source Serif 4","Hind","Hind Siliguri","Hind Madurai","Hind Guntur","Hind Mysuru","Hind Vadodara","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Gurmukhi","Noto Nastaliq Urdu",Georgia,serif;--font-sans:"Source Sans 3","Hind","Hind Siliguri","Hind Madurai","Hind Guntur","Hind Mysuru","Hind Vadodara","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Gurmukhi","Noto Nastaliq Urdu",system-ui,sans-serif}.p4-p{font-size:14px}.p4-cap,.p4-greet{font-size:12px}</style>
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0} a{color:#5b43b5} a:hover{color:#221f20}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="mobile" style="width: 390px; min-height: 1210px;"><div class="p4-ground" style="position: relative; width: 390px; height: 1210px; display: flex; flex-direction: column; overflow: hidden;">
+
+<div class="p4-rise" style="flex: 1; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><img src="/_blob/f60c516ca40217eff6b6655093d65f10.svg" alt="EduBridge Learning" style="height: 28px; width: auto;"><button class="p4-chip"><x-import component-from-global-scope="EduBridge.Icon" name="journey" size="sm"></x-import>English</button></div>
+<div class="p4-lighthero" style="padding: 22px; display: flex; align-items: center; gap: 0px;">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1;">
+<div style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="p5-pill brand">APEX · Year 1</span><span class="p5-pill gold"><x-import component-from-global-scope="EduBridge.Icon" name="star" size="sm"></x-import>Free for you</span></div>
+<h1 class="p4-h" style="font-size: 26px; line-height: 32px; max-width: 196px;">Speak English with confidence</h1>
+<p class="p4-p" style="max-width: 300px; font-size: 14px; line-height: 22px;">VOICE: not grammar lessons. You speak every day, in class, with your trainer and with Riya.</p>
+</div>
+<img class="p4-hero-riya" src="/_blob/cac75a829468aabc5bd9cc21c0cccbd9.png" alt="" style="width: 92px; right: 10px; top: 72px;"></div><div class="p4-glass" style="padding: 14px; "><div style="display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;"><div style="display: flex; flex-direction: column; gap: 2px; "><strong class="p4-h" style="font-size: 18px; line-height: 22px;">40 days</strong><span class="p4-cap">this year</span></div><div style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(41,51,83,.1);"><strong class="p4-h" style="font-size: 18px; line-height: 22px;">4 h</strong><span class="p4-cap">a day</span></div><div style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(41,51,83,.1);"><strong class="p4-h" style="font-size: 18px; line-height: 22px;">Mon 12 Jan</strong><span class="p4-cap">first class</span></div></div></div>
+<strong style="font-size: 18px;">Your day, 4 hours</strong><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; align-items: stretch;"><div class="p5-step p4-lift"><span class="p4-tile hero" style="width: 40px; height: 40px;"><x-import component-from-global-scope="EduBridge.Icon" name="users" size="sm"></x-import></span><strong style="font-size: 14px;">Today's Class</strong><span class="p4-cap">90 min · with your trainer</span></div><div class="p5-step p4-lift"><span class="p4-tile hero" style="width: 40px; height: 40px;"><x-import component-from-global-scope="EduBridge.Icon" name="mic" size="sm"></x-import></span><strong style="font-size: 14px;">Your Turn</strong><span class="p4-cap">60 min · you speak, trainer nearby</span></div><div class="p5-step p4-lift"><span class="p4-tile hero" style="width: 40px; height: 40px;"><x-import component-from-global-scope="EduBridge.Icon" name="play" size="sm"></x-import></span><strong style="font-size: 14px;">Learn By Yourself</strong><span class="p4-cap">60 min · lessons on your phone</span></div><div class="p5-step p4-lift"><span class="p4-tile hero" style="width: 40px; height: 40px;"><x-import component-from-global-scope="EduBridge.Icon" name="riya" size="sm"></x-import></span><strong style="font-size: 14px;">Riya</strong><span class="p4-cap">30 min · talk with your AI buddy</span></div></div>
+<span class="p4-cap">At your college. Supported by SAP, run by EduBridge.</span><div style="flex: 1;"></div><x-import component-from-global-scope="EduBridge.Button" variant="primary" full-width="{{ true }}" icon-after="arrowRight">Join VOICE</x-import><x-import component-from-global-scope="EduBridge.Button" variant="ghost" full-width="{{ true }}" >I already have an account · Log in</x-import></div>
+
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1210}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navGroups: [
+        { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
+        { label: 'All programs', items: [{ id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'check' }, { id: 'all', label: 'All', icon: 'category' }] },
+        { label: '', items: [{ id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
+      ],
+      navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'all', label: 'Programs', icon: 'category' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      voiceGroups: [{ label: 'VOICE', items: [{ id: 'today', label: 'Today', icon: 'sun' }, { id: 'journey', label: 'Journey', icon: 'journey' }, { id: 'riya', label: 'Riya', icon: 'riya' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }],
+      voiceTabs: [{ id: 'today', label: 'Today', icon: 'sun' }, { id: 'journey', label: 'Journey', icon: 'journey' }, { id: 'riya', label: 'Riya', icon: 'riya' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      chips: [{ icon: 'calendar', label: 'First class', value: 'Mon 12 Jan' }],
+      chipsVoice: [{ icon: 'calendar', label: 'Day', value: '1 of 40' }]
+    };
+  }
+}
+</script>
+</body>
+</html>
