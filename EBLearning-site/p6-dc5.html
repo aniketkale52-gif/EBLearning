@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11 · Desktop · Job detail</title>
+<script src="./support.js"></script><script src="./switch.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 1040px;"><div class="p6-ground" style="height: 1040px;">
+<div class="p6-side"><x-import component-from-global-scope="EduBridge.AppNav" device="desktop" groups="{{ navGroups }}" current="career"></x-import></div>
+<div class="p6-main"><x-import component-from-global-scope="EduBridge.TopBar" device="desktop" chips="{{ chips }}" unread="{{ 1 }}" name="Priya Rao" role="APEX · Graduate" initials="PR"></x-import><div class="p6-cols"><div class="p6-center"><a class="cr-back" href="#"><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import>Back to jobs</a><x-import component-from-global-scope="EduBridge.GlassFrame"><div class="cr-jd-head"><span class="cr-logo is-lg">R</span><div class="cr-jd-title">
+<h1>Customer Support Associate</h1><span class="cr-co">Demo Retail Pvt Ltd · posted 2 days ago</span>
+<span class="cr-facts is-lg"><span><x-import component-from-global-scope="EduBridge.Icon" name="briefcase" size="sm"></x-import>Fresher · Full time</span><span><x-import component-from-global-scope="EduBridge.Icon" name="trendUp" size="sm"></x-import>₹2.4–3 L a year</span><span><x-import component-from-global-scope="EduBridge.Icon" name="home" size="sm"></x-import>Mysuru</span><span><x-import component-from-global-scope="EduBridge.Icon" name="clock" size="sm"></x-import>Start: Immediately</span></span>
+<span class="cr-tags"><span class="eb-pill eb-pill-accent">From EduBridge</span></span></div>
+<div class="cr-jd-btns"><button type="button" class="eb-btn eb-btn-secondary"><x-import component-from-global-scope="EduBridge.Icon" name="star" size="sm"></x-import><span>Save</span></button><button type="button" class="eb-btn eb-btn-primary"><x-import component-from-global-scope="EduBridge.Icon" name="send" size="sm"></x-import><span>Apply</span></button></div></div></x-import><x-import component-from-global-scope="EduBridge.GlassFrame"><div class="p6-head"><h2>Why it fits you</h2><span class="cr-count">3 of 4 match</span></div><ul class="cr-fit"><li class="is-ok"><x-import component-from-global-scope="EduBridge.Icon" name="check" size="sm"></x-import><span>Your degree: B.Com</span></li><li class="is-ok"><x-import component-from-global-scope="EduBridge.Icon" name="check" size="sm"></x-import><span>Near you: Mysuru, 40 km</span></li><li class="is-ok"><x-import component-from-global-scope="EduBridge.Icon" name="check" size="sm"></x-import><span>Spoken English: JRT grade B</span></li><li class=""><x-import component-from-global-scope="EduBridge.Icon" name="mic" size="sm"></x-import><span>Customer calls: try a mock interview first</span></li></ul></x-import><x-import component-from-global-scope="EduBridge.GlassFrame"><div class="p6-head"><h2>About the job</h2></div><div class="cr-text">
+<b>What you'll do</b><ul><li>Answer customer calls and chats about orders and returns</li><li>Note every call in the system and follow up the same day</li><li>Pass hard cases to your team lead</li></ul>
+<b>Who can apply</b><ul><li>Any graduate, freshers welcome</li><li>Speaks clear English and Kannada</li><li>Comfortable with rotating shifts, 6 days a week</li></ul>
+<b>Other details</b><p>Shift 10 am – 7 pm · 1 rotating day off · Office in Mysuru</p></div></x-import></div><div class="p6-right"><x-import component-from-global-scope="EduBridge.GlassFrame"><div class="p6-head"><h2>Similar jobs</h2></div><div class="cr-sim"><button type="button" class="cr-sim-row"><b>Junior Accounts Associate</b><small>Demo Finserv Ltd · ₹2–2.4 L a year</small></button><button type="button" class="cr-sim-row"><b>Store Associate</b><small>Demo Mart · ₹1.8–2.2 L a year</small></button><button type="button" class="cr-sim-row"><b>Telecaller</b><small>Demo Insurance · ₹2–2.6 L a year</small></button></div></x-import><button type="button" class="eb-card eb-card-action cr-help"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="help"></x-import></span><span class="cr-help-text"><b>Talk to the placement team</b><small>Questions about a job or an interview?</small></span><span class="p6-arrow"><x-import component-from-global-scope="EduBridge.Icon" name="arrowRight" size="sm"></x-import></span></button></div></div></div>
+
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navGroups: [
+        { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
+        { label: 'All programs', items: [{ id: 'all', label: 'All', icon: 'category' }, { id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'checkCircle' }] },
+        { label: 'You', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
+      ],
+      navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'all', label: 'Programs', icon: 'category' }, { id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      chips: [{ icon: 'calendar', label: 'Interview', value: 'Mon 10:30 am' }],
+      riyaChips: []
+    };
+  }
+}
+</script>
+</body>
+</html>

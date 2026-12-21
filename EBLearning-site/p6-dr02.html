@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2 · Desktop · About you</title>
+<script src="./support.js"></script><script src="./switch.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<link rel="stylesheet" href="signup.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 1000px;"><div class="p6-ground su-ground" style="height: 1000px;">
+
+<div class="su-split">
+<section class="su-band su-photo" aria-label="EduBridge Learning">
+<span class="su-logo-white" role="img" aria-label="EduBridge Learning"></span>
+<svg class="su-path" viewBox="0 0 600 956" aria-hidden="true"><path d="M570 70 C 500 80, 470 100, 440 124 S 140 170, 170 216 S 440 260, 400 308 S 130 352, 170 400 S 110 480, 60 520" /></svg>
+<ol class="su-journey"><li class="su-jcard su-jcard-1"><span class="su-jicon"><x-import component-from-global-scope="EduBridge.Icon" name="book" size="md"></x-import></span><span><b>Programs</b><small>Free CSR seats or your own course</small></span></li><li class="su-jcard su-jcard-2"><span class="su-jicon"><x-import component-from-global-scope="EduBridge.Icon" name="users" size="md"></x-import></span><span><b>Training</b><small>Trainer-led classes near you</small></span></li><li class="su-jcard su-jcard-3"><span class="su-jicon"><x-import component-from-global-scope="EduBridge.Icon" name="award" size="md"></x-import></span><span><b>Assessment & practice</b><small>Job-readiness test, mock interviews</small></span></li><li class="su-jcard su-jcard-4"><span class="su-jicon"><x-import component-from-global-scope="EduBridge.Icon" name="briefcase" size="md"></x-import></span><span><b>Employment</b><small>Resume, jobs and placement help</small></span></li></ol>
+<div class="su-band-foot"><h2 class="su-band-title">Driving Social Impact<br><em>Through Skills</em></h2>
+<p class="su-band-stats"><span><b>3,00,000+</b> youth trained</span><span><b>72%</b> placed</span><span><b>17 years</b> since 2009</span></p></div>
+</section>
+<main class="su-form">
+<button type="button" class="eb-icon-btn su-back" aria-label="Back"><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></button>
+<div class="su-form-in">
+<x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 4 }}" current="{{ 1 }}" label="Sign up"></x-import>
+<h1 class="su-form-title">About you</h1>
+<p class="su-form-sub">Your certificate and class reminders come here.</p>
+<x-import component-from-global-scope="EduBridge.TextInput" label="Full name" default-value="Priya Rao" hint="As on your college ID" auto-complete="name"></x-import>
+<x-import component-from-global-scope="EduBridge.TextInput" label="Email" default-value="priya.rao@example.com" type="email" auto-complete="email"></x-import>
+<x-import component-from-global-scope="EduBridge.TextInput" label="Password" default-value="••••••••••" auto-complete="new-password" hint="8 or more letters and numbers"></x-import>
+<x-import component-from-global-scope="EduBridge.Button" variant="primary" full-width="{{ true }}" size="lg" icon-after="arrowRight">Send email code</x-import><x-import component-from-global-scope="EduBridge.Button" variant="ghost" full-width="{{ true }}">I don't have an email</x-import><p class="su-terms">By registering, you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>. You choose what we keep on the next screens.</p>
+</div>
+</main>
+</div>
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

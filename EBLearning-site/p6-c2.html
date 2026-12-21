@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 · Mock interview</title>
+<script src="./support.js"></script><script src="./switch.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="mobile" style="width: 390px; min-height: 844px;"><div class="p6-ground is-phone" style="height: 844px;">
+<div class="p6-mtop"><x-import component-from-global-scope="EduBridge.TopBar" device="mobile" unread="{{ 1 }}" initials="PR"></x-import></div>
+<div class="p6-mscroll"><div class="cr-mock is-phone">
+<div class="cr-mock-top"><span class="cr-bar"><i style="width:25%"></i></span><button type="button" class="eb-btn eb-btn-ghost"><x-import component-from-global-scope="EduBridge.Icon" name="close" size="sm"></x-import><span>Exit</span></button></div>
+<section class="cr-q" aria-label="Question 1 of 4">
+<div class="cr-q-who"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="" width="48" height="39"><span><b>Riya · HR interviewer</b><small>Question 1 of 4 · Customer Support Associate</small></span></div>
+<h2>Tell me about yourself, and why you want to work in customer support.</h2>
+<div class="cr-q-tools"><button type="button" class="eb-btn eb-btn-ghost"><x-import component-from-global-scope="EduBridge.Icon" name="play" size="sm"></x-import><span>Hear it again</span></button><button type="button" class="eb-btn eb-btn-ghost"><x-import component-from-global-scope="EduBridge.Icon" name="lightning" size="sm"></x-import><span>Show a sample answer</span></button></div>
+<div class="cr-mic"><button type="button" class="cr-mic-btn" aria-label="Tap to speak"><x-import component-from-global-scope="EduBridge.Icon" name="mic"></x-import></button><span>Tap to speak your answer</span><small>Take your time. Speak in English, it's okay to pause.</small></div>
+<button type="button" class="eb-btn eb-btn-ghost cr-type"><x-import component-from-global-scope="EduBridge.Icon" name="file" size="sm"></x-import><span>Type instead</span></button></section>
+<p class="cr-mock-note"><x-import component-from-global-scope="EduBridge.Icon" name="info" size="sm"></x-import><span>Practice only. No score is saved, and recruiters never see it.</span></p></div></div><div class="p6-mnav"><x-import component-from-global-scope="EduBridge.AppNav" device="mobile" items="{{ navTabs }}" current="career"></x-import></div>
+
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navGroups: [
+        { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
+        { label: 'All programs', items: [{ id: 'all', label: 'All', icon: 'category' }, { id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'checkCircle' }] },
+        { label: 'You', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
+      ],
+      navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'all', label: 'Programs', icon: 'category' }, { id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      chips: [{ icon: 'calendar', label: 'Interview', value: 'Mon 10:30 am' }],
+      riyaChips: []
+    };
+  }
+}
+</script>
+</body>
+</html>

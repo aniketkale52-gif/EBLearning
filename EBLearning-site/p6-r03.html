@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3 · Enter SMS code</title>
+<script src="./support.js"></script><script src="./switch.js"></script>
+<link rel="stylesheet" href="ds4-page.css"><style>:root{--font-heading:"Source Serif 4","Hind","Hind Siliguri","Hind Madurai","Hind Guntur","Hind Mysuru","Hind Vadodara","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Gurmukhi","Noto Nastaliq Urdu",Georgia,serif;--font-sans:"Source Sans 3","Hind","Hind Siliguri","Hind Madurai","Hind Guntur","Hind Mysuru","Hind Vadodara","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Gurmukhi","Noto Nastaliq Urdu",system-ui,sans-serif}.p4-p{font-size:14px}.p4-cap,.p4-greet{font-size:12px}</style>
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0} a{color:#5b43b5} a:hover{color:#221f20}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="mobile" style="width: 390px; min-height: 844px;"><div class="p4-ground" style="position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;">
+
+<div class="p4-rise" style="flex: 1; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px;"><div class="p5-back"><x-import component-from-global-scope="EduBridge.Button" variant="ghost" icon-before="arrowRight">Back</x-import></div><x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 4 }}" current="{{ 1 }}" label="Sign up"></x-import><h1 class="p4-h p5-tt" style="">Enter the code</h1><p class="p4-p">Sent to <strong style="color: var(--content-primary);">+91 98765 43210</strong> · <a href="#">Change</a></p>
+<x-import component-from-global-scope="EduBridge.OtpInput" label="Code from SMS" length="{{ 6 }}" default-value="4821"></x-import><span class="p4-cap">Didn't get it? Resend in 0:24</span><x-import component-from-global-scope="EduBridge.Toast" tone="info" icon="info">Codes can take a minute on slow networks.</x-import><div style="flex: 1;"></div><x-import component-from-global-scope="EduBridge.Button" variant="primary" full-width="{{ true }}" >Verify</x-import></div>
+
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navGroups: [
+        { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
+        { label: 'All programs', items: [{ id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'check' }, { id: 'all', label: 'All', icon: 'category' }] },
+        { label: '', items: [{ id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
+      ],
+      navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'all', label: 'Programs', icon: 'category' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      voiceGroups: [{ label: 'VOICE', items: [{ id: 'today', label: 'Today', icon: 'sun' }, { id: 'journey', label: 'Journey', icon: 'journey' }, { id: 'riya', label: 'Riya', icon: 'riya' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }],
+      voiceTabs: [{ id: 'today', label: 'Today', icon: 'sun' }, { id: 'journey', label: 'Journey', icon: 'journey' }, { id: 'riya', label: 'Riya', icon: 'riya' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      chips: [{ icon: 'calendar', label: 'First class', value: 'Mon 12 Jan' }],
+      chipsVoice: [{ icon: 'calendar', label: 'Day', value: '1 of 40' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

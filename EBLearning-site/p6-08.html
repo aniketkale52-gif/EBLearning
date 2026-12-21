@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8 · Day 4 dashboard</title>
+<script src="./support.js"></script><script src="./switch.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="mobile" style="width: 390px; min-height: 1360px;"><div class="p6-ground is-phone" style="height: 1360px;">
+
+<div class="p6-mtop"><x-import component-from-global-scope="EduBridge.TopBar" device="mobile" unread="{{ 1 }}" initials="PR"></x-import></div>
+<div class="p6-mscroll">
+<section class="eb-brand-card eb-hero is-voice p6-hero" aria-label="Today">
+<x-import component-from-global-scope="EduBridge.BridgeBand" part="upper"></x-import>
+<img class="eb-banner-riya" src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="" width="120" height="97">
+<x-import component-from-global-scope="EduBridge.BridgeBand" part="lower"></x-import>
+<div class="eb-banner-body">
+<div class="eb-banner-badges"><span class="eb-pill eb-pill-glass">Thu 15 Jan · Day 4 of 40</span></div>
+<h2 class="eb-hero-title">Hey Priya, good to see you</h2>
+<p class="eb-banner-desc">Today's Class is at 4 pm. You've been to every class so far. Lovely work.</p>
+</div>
+</section><div class="eb-stat-tiles"><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="book"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">3<small>/40</small></h3><p class="eb-text-small">Days done</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="clock"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">9<small>h</small></h3><p class="eb-text-small">Learning</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="mic"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">42<small> min</small></h3><p class="eb-text-small">Spoken</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="award"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">12<small></small></h3><p class="eb-text-small">Stars</p></div></div></div></div>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="p6-head"><h2>My courses</h2>
+<div class="p6-seg" role="group" aria-label="Filter"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">In progress</button><button type="button" aria-pressed="false">Coming up</button></div>
+<a class="p6-link" href="#">View all<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a></div>
+<div class="p6-courses">
+<div class="p6-shimmer"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ 8 }}" action="Continue"></x-import></div>
+<x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 2" title="AI:RISE" description="Build small AI projects with SAP mentors. Opens after VOICE." duration="From Jun 2027" place="Same batch" tag="Opens in Year 2" tone="digital" action="See details"></x-import>
+<x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 3" title="EDGE · Job skills" description="Interviews, resume and your first job. Opens after AI:RISE." duration="From Jun 2028" place="Same batch" tag="Opens in Year 3" tone="career" action="See details"></x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<button type="button" class="p6-mprofile"><div class="p6-ring" style="--p6-size: 76px;">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="p6rg76" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B43B5"></stop><stop offset=".6" stop-color="#7F77DD"></stop><stop offset="1" stop-color="#E2B964"></stop></linearGradient></defs>
+<g transform="rotate(135 60 60)"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(41,51,83,.1)" stroke-width="8" stroke-linecap="round" stroke-dasharray="235.62 314.16"></circle>
+<circle class="p6-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="url(#p6rg76)" stroke-width="8" stroke-linecap="round" stroke-dasharray="188.5 314.16" style="--p6-len: 188.5;"></circle></g></svg>
+<span class="p6-avatar">PR</span><span class="p6-ring-pill">80%</span></div><span class="p6-mprofile-text"><b>Your profile</b><span>1 thing left: add your marks memo</span><span class="p6-steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span><span class="p6-arrow"><x-import component-from-global-scope="EduBridge.Icon" name="arrowRight" size="sm"></x-import></span></button>
+</x-import><x-import component-from-global-scope="EduBridge.RiyaGuide" says="Class is at 4 pm, Priya. Want a 5-minute speaking warm-up first?" chips="{{ riyaChips }}"></x-import></div>
+<div class="p6-mnav"><x-import component-from-global-scope="EduBridge.AppNav" device="mobile" items="{{ navTabs }}" current="home"></x-import></div>
+<button class="p6-fab is-phone" aria-label="Chat with Riya"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt=""></button>
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navGroups: [
+        { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
+        { label: 'All programs', items: [{ id: 'all', label: 'All', icon: 'category' }, { id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'checkCircle' }] },
+        { label: 'You', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
+      ],
+      navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'all', label: 'Programs', icon: 'category' }, { id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      chips: [{ icon: 'calendar', label: "Today's Class", value: '4:00 pm' }],
+      riyaChips: ['Warm up now', "See today's plan", 'Later']
+    };
+  }
+}
+</script>
+</body>
+</html>
