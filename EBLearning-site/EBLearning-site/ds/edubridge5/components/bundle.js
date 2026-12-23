@@ -68,9 +68,11 @@
     var vals = st[0], setVals = st[1];
     var refs = useRef([]);
     function onChange(i, e) {
-      var v = e.target.value.replace(/\D/g, '').slice(-1);
-      var next = vals.slice(); next[i] = v; setVals(next);
-      if (v && refs.current[i + 1]) refs.current[i + 1].focus();
+      // one digit typed, or a whole code pasted / autofilled: spread it over the boxes
+      var d = e.target.value.replace(/\D/g, '').slice(0, length - i);
+      var next = vals.slice(); next[i] = '';
+      d.split('').forEach(function (c, k) { next[i + k] = c; }); setVals(next);
+      if (d) refs.current[Math.min(i + d.length, length - 1)].focus();
     }
     function onKey(i, e) { if (e.key === 'Backspace' && !vals[i] && refs.current[i - 1]) refs.current[i - 1].focus(); }
     return h('div', { className: 'eb-field' },
@@ -79,7 +81,7 @@
         vals.map(function (v, i) {
           return h('input', {
             key: i, ref: function (el) { refs.current[i] = el; }, className: cx('eb-otp-box', v && 'is-filled'),
-            inputMode: 'numeric', autoComplete: i === 0 ? 'one-time-code' : 'off', maxLength: 1, value: v,
+            inputMode: 'numeric', autoComplete: i === 0 ? 'one-time-code' : 'off', value: v, onFocus: function (e) { e.target.select(); },
             'aria-label': 'Digit ' + (i + 1) + ' of ' + length, onChange: function (e) { onChange(i, e); }, onKeyDown: function (e) { onKey(i, e); }
           });
         })),
