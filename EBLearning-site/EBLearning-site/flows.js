@@ -76,9 +76,11 @@
     }, 300);
     var chip = document.createElement('a');
     chip.href = './?flow=' + flowId;
-    chip.textContent = '☰ ' + flow.name;
-    chip.setAttribute('aria-label', 'All flows');
-    chip.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 12px;border-radius:999px;background:rgba(41,51,83,.88);color:#fff;font:600 12px/16px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(29,36,59,.25)';
+    chip.textContent = '☰';
+    chip.title = 'All flows · now in: ' + flow.name;
+    chip.setAttribute('aria-label', chip.title);
+    // Right edge, half way down: clear of the menus, Riya and the bottom buttons.
+    chip.style.cssText = 'position:fixed;right:0;top:50%;z-index:99;display:grid;place-items:center;width:28px;height:44px;border-radius:12px 0 0 12px;background:rgba(41,51,83,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none';
     document.body.appendChild(chip);
   });
 })();

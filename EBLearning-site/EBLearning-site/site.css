@@ -1,0 +1,70 @@
+/* Site only: turns the fixed-size canvas boards into real pages. The canvas doesn't load this file. */
+/* --zoom is set by switch.js (laptops under 1440px); --full = the real window height inside that zoom. */
+:root { --zoom: 1; --full: calc(100vh / var(--zoom)); --glass-h: 72px; }
+/* clip, not hidden: hidden makes a scroll box, and sticky stops working inside one. */
+html, body { margin: 0; overflow-x: clip; }
+
+/* 1. Page height follows the content, never a board height */
+.eb-screen { min-height: var(--full) !important; }
+.eb-screen.eb-desktop { min-width: 1440px !important; }
+.eb-screen.eb-mobile { width: 100% !important; max-width: none; }
+.eb-screen .p6-ground, .eb-screen .p4-ground { height: auto !important; min-height: var(--full); overflow: clip !important; }
+.eb-mobile .p6-ground, .eb-mobile .p4-ground { width: 100% !important; }
+.p6-mscroll { overflow: visible; }
+
+/* 2. Sticky top bar. The glass is invisible at the top and fades in once content goes behind it. */
+body::before {
+  content: ""; position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: var(--glass-h); pointer-events: none; opacity: 0; transition: opacity 200ms ease;
+  background: linear-gradient(180deg, rgba(247, 246, 253, 0.72), rgba(247, 246, 253, 0.5)); border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+}
+.is-scrolled body::before { opacity: 1; }
+.su-top, .p6-mtop, .eb-topbar:not(.is-mobile), .p5-back, .r01-top { position: sticky; z-index: 31; }
+.su-top { top: 12px; }
+.eb-topbar:not(.is-mobile) { top: 12px; }
+.p6-mtop, .p5-back, .r01-top { top: 8px; }
+.eb-desktop { --glass-h: 72px; }
+@media (prefers-reduced-transparency: reduce) { body::before { background: #f7f6fd; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { body::before { transition: none; } }
+
+/* 3. Side menu, bottom menu, Riya button and bottom actions stay in the window */
+.p6-side { position: sticky; z-index: 32; top: 20px; align-self: flex-start; height: calc(var(--full) - 40px); }
+.p6-mnav, .p6-fab, .cr-sticky { position: fixed; z-index: 31; }
+
+@media (max-height: 820px) { /* keep Log out inside the window */
+  .eb-nav-top { min-height: 0; padding-block: 12px; }
+  .eb-nav-top .eb-nav-logo { height: 46px; }
+  .eb-nav-top .eb-nav-brand { margin-bottom: 8px; padding-bottom: 8px; }
+  .eb-nav-top .eb-nav-item { height: 34px; min-height: 34px; }
+  .eb-nav-group { margin-bottom: 4px; }
+  .eb-nav-foot { margin: 0; }
+}
+
+/* 4. Popups centre in the window; long ones scroll inside */
+.p6-scrim { position: fixed; z-index: 40; }
+.p6-modal { position: fixed; z-index: 41; max-height: calc(var(--full) - 48px); }
+.p6-modal-body { overflow-y: auto; min-height: 0; }
+
+/* 5. Welcome: the banner gives up height first, so the title and text are on the first screen */
+.su-course { --band: clamp(150px, calc(var(--full) * 0.24), 280px); max-width: 100%; }
+.su-course-band { height: var(--band); }
+.su-course .su-course-riya { width: calc(var(--band) * 0.82); }
+@media (max-height: 820px) {
+  .su-course-body { padding: 16px 32px 24px; }
+  .su-course-meta { padding-bottom: 14px; }
+  .su-title { margin-top: 14px; }
+  .su-h2 { margin: 16px 0 6px; }
+  .su-cta { margin-top: 18px; padding-top: 16px; }
+}
+
+/* 6. Sign-up steps: the two columns fill the window; the photo stays while a long form scrolls */
+.su-split { flex: 1; height: auto; overflow: visible; }
+.su-photo { position: sticky; top: 22px; align-self: flex-start; height: calc(var(--full) - 44px); }
+@media (max-height: 820px) {
+  .su-jcard-1 { top: 84px; } .su-jcard-2 { top: 154px; } .su-jcard-3 { top: 224px; } .su-jcard-4 { top: 294px; }
+  .su-jcard { padding: 8px 12px; }
+  .su-photo .su-band-title { font-size: 36px; line-height: 42px; }
+}
+
+/* 7. Tablets: phone sign-up screens keep a readable width instead of stretching */
+.p4-rise { width: 100%; max-width: 600px; margin-inline: auto; }

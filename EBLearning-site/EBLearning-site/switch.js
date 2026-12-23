@@ -21,16 +21,19 @@
   }
   var isDesktopPage = /^p6-d/.test(here);
   // Laptops (1024-1439px): shrink the 1440 design to fit instead of squeezing its columns.
-  function fit() { if (isDesktopPage && document.body) document.body.style.zoom = Math.min(1, window.innerWidth / 1440); }
+  function fit() {
+    if (!isDesktopPage || !document.body) return;
+    var z = Math.min(1, document.documentElement.clientWidth / 1440); // clientWidth: leaves room for the scrollbar
+    document.body.style.zoom = z;
+    document.documentElement.style.setProperty('--zoom', z);
+  }
   function go() { var t = target(); if (t) location.replace(t + location.search); else fit(); }
   go();
   document.addEventListener('DOMContentLoaded', fit);
   var timer; window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(go, 250); });
-  // Boards are fixed-size on the canvas; on the site they fill the window.
-  document.write('<meta name="viewport" content="width=device-width, initial-scale=1"><style>' +
-    '.eb-screen.eb-mobile{width:100%!important;max-width:none}' +
-    '.eb-screen.eb-mobile>.p6-ground,.eb-screen.eb-mobile .p4-ground{width:100%!important;min-height:100vh}' +
-    '.eb-screen.eb-desktop{min-width:1440px!important}' +
-    'html,body{margin:0;overflow-x:hidden}' +
-    '</style>');
+  // site.css fades in the glass behind the sticky top bar once the page is scrolled.
+  function mark() { document.documentElement.classList.toggle('is-scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+  document.write('<meta name="viewport" content="width=device-width, initial-scale=1">');
 })();
