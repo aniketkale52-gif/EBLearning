@@ -19,6 +19,7 @@ body::before {
   -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
 }
 .is-scrolled body::before { opacity: 1; }
+body:has(.eb-topbar)::before { content: none; } /* sign-up steps only: the dashboard top bar has its own glass */
 .su-top, .p6-mtop, .eb-topbar:not(.is-mobile), .p5-back, .r01-top { position: sticky; z-index: 31; }
 .su-top { top: 12px; }
 .eb-topbar:not(.is-mobile) { top: 12px; }

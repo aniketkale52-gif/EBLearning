@@ -10,6 +10,9 @@
 .p6-side { flex: 0 0 248px; display: flex; }
 .p6-side > x-import { flex: 1; display: flex; }
 .p6-side .eb-nav-top { flex: 1; height: auto; }
+.p6-side:has(.is-collapsed) { flex-basis: 76px; } /* the column closes with the menu */
+.p6-side .is-collapsed .eb-nav-divider { display: none; }
+.p6-side .is-collapsed .eb-nav-group:has(+ .eb-nav-spacer) { border-bottom: 0; }
 
 .p6-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .p6-cols { display: flex; gap: 24px; align-items: flex-start; }
