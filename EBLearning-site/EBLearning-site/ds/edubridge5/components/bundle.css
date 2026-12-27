@@ -947,3 +947,35 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 /* Code boxes look like the text boxes: same height, line, white fill and text, and they fill the row */
 .eb-otp .eb-otp-box { flex: 1; width: 0; min-width: 0; height: auto; min-height: var(--eb-control-height); padding: 0; font-size: 18px; font-weight: 600; }
 .eb-otp .eb-otp-box:not(:focus) { border-color: var(--border-control); background: var(--background-surface); }
+
+/* Side nav tree (27 Dec): a place with its own page and a list under it. The line curves into the last option. */
+.eb-nav-tree { display: flex; flex-direction: column; gap: 2px; }
+.eb-nav-tree-head { position: relative; display: flex; }
+.eb-nav-tree-head .eb-nav-item { flex: 1; padding-right: 48px; }
+.eb-nav-chevron { position: absolute; z-index: 1; right: 0; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: transparent; color: var(--ink-700); display: grid; place-items: center; cursor: pointer; }
+.eb-nav-chevron::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; }
+.eb-nav-chevron:hover::before { background: rgba(41, 51, 83, 0.08); }
+.eb-nav-chevron:focus-visible { outline: 2px solid var(--violet-600); outline-offset: -4px; border-radius: 12px; }
+.eb-nav-chevron .eb-icon { position: relative; transform: rotate(90deg); transition: transform var(--duration-normal) var(--easing-standard); }
+.eb-nav-tree.is-open .eb-nav-chevron .eb-icon { transform: rotate(-90deg); }
+.eb-nav-sub { --row: 40px; position: relative; margin-left: 21px; padding-left: 14px; display: flex; flex-direction: column; gap: 2px; animation: eb-nav-drop var(--duration-normal) var(--easing-standard); }
+.eb-nav-sub::before { content: ""; position: absolute; left: 0; top: -4px; bottom: calc(var(--row) / 2); width: 14px; box-sizing: border-box; border: solid var(--lavender-400); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 12px; opacity: 0.7; pointer-events: none; }
+.eb-nav-tree.has-current .eb-nav-tree-head .eb-nav-item, .eb-nav-top.is-collapsed .eb-nav-tree:has(.eb-nav-sub [aria-current]) .eb-nav-tree-head .eb-nav-item { color: var(--content-primary); background: rgba(255, 255, 255, 0.75); }
+.eb-nav-top.is-collapsed .eb-nav-sub, .eb-nav-top.is-collapsed .eb-nav-chevron { display: none; }
+.eb-nav-top.is-collapsed .eb-nav-tree-head .eb-nav-item { padding: 0; }
+@keyframes eb-nav-drop { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-height: 820px) { .eb-nav-sub { --row: 34px; } }
+
+/* Side nav icons grow a little on hover */
+.eb-nav-top .eb-nav-item > .eb-icon { transition: transform var(--duration-pop) var(--easing-spring); }
+.eb-nav-top .eb-nav-item:hover > .eb-icon { transform: scale(1.2); }
+
+/* Clicked place: a soft light sweeps through it once (transform only) */
+.eb-nav-top .eb-nav-item.is-sweep { overflow: hidden; isolation: isolate; }
+.eb-nav-top .eb-nav-item.is-sweep::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; bottom: 0; width: auto; border-radius: 0; background: linear-gradient(100deg, transparent, rgba(127, 119, 221, 0.38) 45%, rgba(226, 185, 100, 0.34) 65%, transparent); transform: translateX(-100%); animation: eb-nav-sweep 800ms var(--easing-standard) forwards; }
+@keyframes eb-nav-sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .eb-nav-sub, .eb-nav-top .eb-nav-item.is-sweep::before { animation: none; }
+  .eb-nav-chevron .eb-icon, .eb-nav-top .eb-nav-item > .eb-icon { transition: none; }
+  .eb-nav-top .eb-nav-item:hover > .eb-icon { transform: none; }
+}

@@ -29,7 +29,7 @@
 </div>
 </section><div class="eb-stat-tiles is-empty"><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="book"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">0<small>/40</small></h3><p class="eb-text-small">Days done</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="clock"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">0<small>h</small></h3><p class="eb-text-small">Learning</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="mic"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">0<small> min</small></h3><p class="eb-text-small">Spoken</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="award"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">0<small></small></h3><p class="eb-text-small">Stars</p></div></div></div></div>
 <x-import component-from-global-scope="EduBridge.GlassFrame">
-<div class="p6-head" id="programme"><h2>My programme: APEX</h2><span class="eb-pill eb-pill-success">Free for you</span>
+<div class="p6-head" id="programme"><h2>My program: APEX</h2><span class="eb-pill eb-pill-success">Free for you</span>
 <div class="p6-seg" role="group" aria-label="Filter"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">In progress</button><button type="button" aria-pressed="false">Coming up</button></div>
 <a class="p6-link" href="#">View all<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a></div>
 <p class="p6-path-sum">Year 1 · 0 of 4 steps done</p>
@@ -72,7 +72,7 @@ class Component extends DCLogic {
     return {
       navGroups: [
         { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
-        { label: 'Learn', items: [{ id: 'programme', label: 'My programme', icon: 'category' }, { id: 'tests', label: 'Assessments', icon: 'award' }] },
+        { label: 'Learn', items: [{ id: 'programs', label: 'Programs', icon: 'category', children: [{ id: 'all', label: 'All programs', icon: 'book' }, { id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'checkCircle' }] }, { id: 'tests', label: 'Assessments', icon: 'award' }] },
         { label: 'You', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
       ],
       navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'tests', label: 'Tests', icon: 'award' }, { id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],

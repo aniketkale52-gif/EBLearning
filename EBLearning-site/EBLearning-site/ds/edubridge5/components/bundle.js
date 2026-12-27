@@ -168,12 +168,24 @@
         desktop ? h(Icon, { name: t.icon, size: 'sm' }) : h('span', { className: 'eb-nav-iconwrap' }, h(Icon, { name: t.icon })),
         h('span', { className: 'eb-nav-label' }, t.label));
     }
+    /* Item with children: the label opens its page, the chevron only shows or hides the list (remembered between pages). */
+    var kids = [].concat.apply([], groups.map(function (g) { return g.items; })).filter(function (t) { return t.children; });
+    var os = useState(function () { var o = {}; kids.forEach(function (t) { try { o[t.id] = localStorage.getItem('eb-nav-' + t.id) !== 'closed'; } catch (e) { o[t.id] = true; } }); return o; });
+    var open = os[0];
+    function toggleTree(id) { var o = Object.assign({}, open); o[id] = !o[id]; os[1](o); try { localStorage.setItem('eb-nav-' + id, o[id] ? 'open' : 'closed'); } catch (e) {} }
+    function tree(t) {
+      var isOpen = open[t.id], inside = t.children.some(function (c) { return c.id === current; });
+      return h('div', { key: t.id, className: cx('eb-nav-tree', isOpen && 'is-open', !isOpen && inside && 'has-current') },
+        h('div', { className: 'eb-nav-tree-head' }, item(t, true),
+          h('button', { type: 'button', className: 'eb-nav-chevron', 'aria-label': (isOpen ? 'Hide ' : 'Show ') + t.label + ' list', 'aria-expanded': isOpen, onClick: function () { toggleTree(t.id); } }, h(Icon, { name: 'chevronRight', size: 'sm' }))),
+        isOpen ? h('div', { className: 'eb-nav-sub', role: 'group', 'aria-label': t.label }, t.children.map(function (c) { return item(c, true); })) : null);
+    }
     if (props.device === 'desktop') {
       /* Collapsed = 76px icon rail (Veylix). Width snaps, labels fade back in on open: no width animation, so it stays smooth on low-end PCs. */
       return h('nav', { className: cx('eb-nav-top', collapsed && 'is-collapsed'), 'aria-label': 'Main' },
         h('span', { className: 'eb-nav-brand' }, props.brand ? [h('i', { key: 'i', 'aria-hidden': 'true' }), props.brand] : [h('img', { key: 'l', className: 'eb-nav-logo', src: LOGO_SRC, alt: 'EduBridge Learning' }), h('img', { key: 'm', className: 'eb-nav-mark', src: LOGO_MARK_SRC, alt: 'EduBridge Learning' })],
           h('button', { type: 'button', className: 'eb-nav-toggle', 'aria-label': collapsed ? 'Expand menu' : 'Collapse menu', 'aria-expanded': !collapsed, onClick: toggle }, h(Icon, { name: 'chevronRight', size: 'sm' }))),
-        groups.map(function (g, i) { return h('div', { key: i, className: 'eb-nav-group', role: 'group', 'aria-label': g.label || undefined }, g.label ? h('span', { className: 'eb-nav-group-label', 'aria-hidden': 'true' }, g.label) : null, g.items.map(function (t) { return item(t, true); })); }),
+        groups.map(function (g, i) { return h('div', { key: i, className: 'eb-nav-group', role: 'group', 'aria-label': g.label || undefined }, g.label ? h('span', { className: 'eb-nav-group-label', 'aria-hidden': 'true' }, g.label) : null, g.items.map(function (t) { return t.children ? tree(t) : item(t, true); })); }),
         /* Settings + Support sit under a divider after the last group; Log out stays pinned at the bottom. */
         h('hr', { className: 'eb-nav-divider' }),
         h('div', { className: 'eb-nav-group', role: 'group', 'aria-label': 'Account' }, (props.footer || DEFAULT_FOOTER).filter(function (t) { return t.id !== 'logout'; }).map(function (t) { return item(t, true); })),

@@ -562,3 +562,20 @@
 #programme .eb-pill, #programme .p6-link { white-space: nowrap; }
 .is-phone .p6-path { grid-template-columns: 1fr; gap: 8px; }
 #soon { position: fixed; z-index: 98; left: 50%; bottom: 112px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 48px); box-sizing: border-box; margin: 0; padding: 12px 18px; border-radius: 12px; background: var(--navy-800); color: #fff; font: 600 14px/20px var(--font-sans); }
+
+/* Programs page (27 Dec): programs.js sets the view and the day on <html> */
+html[data-programs="overview"] [data-in]:not([data-in~="overview"]), html[data-programs="all"] [data-in]:not([data-in~="all"]),
+html[data-programs="progress"] [data-in]:not([data-in~="progress"]), html[data-programs="done"] [data-in]:not([data-in~="done"]),
+html[data-day="day0"] [data-stage="day4"], html[data-day="day4"] [data-stage="day0"] { display: none; }
+html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display: none; } /* the page title already says it */
+.p6-phead { padding: 4px 8px 0; }
+.p6-phead h1 { margin: 0; font: 600 32px/40px var(--font-heading); color: var(--content-primary); }
+.p6-phead p { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; font: 400 16px/22px var(--font-sans); color: var(--content-secondary); }
+.is-phone .p6-phead h1 { font-size: 26px; line-height: 32px; }
+.p6-views { box-sizing: border-box; width: 100%; background: rgba(255, 255, 255, 0.7); }
+.is-phone .p6-seg.p6-views { display: flex; order: 0; }
+.p6-psec .eb-empty { background: none; border: 0; box-shadow: none; }
+.is-phone .p6-psec .p6-courses { flex-direction: column; overflow: visible; }
+.is-phone .p6-psec .p6-courses > *, .is-phone .p6-psec .p6-courses .eb-course { flex: none; width: 100%; }
+.p6-views a { flex: 1 1 auto; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font: 600 14px/18px var(--font-sans); color: var(--content-secondary); text-decoration: none; white-space: nowrap; }
+.p6-views a[aria-current="page"] { background: var(--navy-800); color: #fff; }
