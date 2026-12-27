@@ -27,7 +27,7 @@
     document.body.style.zoom = z;
     document.documentElement.style.setProperty('--zoom', z);
   }
-  function go() { var t = target(); if (t) location.replace(t + location.search); else fit(); }
+  function go() { var t = target(); if (t) location.replace(t + location.search + location.hash); else fit(); }
   go();
   document.addEventListener('DOMContentLoaded', fit);
   var timer; window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(go, 250); });

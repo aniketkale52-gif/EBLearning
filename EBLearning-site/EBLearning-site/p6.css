@@ -545,3 +545,20 @@
 /* Full-size view: desktop boards fill any window width (1440 is the minimum, so the canvas is unchanged). */
 .eb-screen.eb-desktop { width: auto !important; min-width: 1440px; }
 .eb-desktop > .p6-ground { min-height: 100vh; }
+
+/* APEX programme steps (27 Dec): first test, VOICE, final test, certificate */
+#programme { scroll-margin-top: 110px; }
+.p6-next { margin-top: 14px; align-self: flex-start; }
+.p6-path-sum { margin: -8px 0 12px; font: 400 14px/20px var(--font-sans); color: var(--content-secondary); }
+.p6-path { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.p6-path-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--navy-50); }
+.p6-path-mark { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--content-secondary); font: 600 13px/1 var(--font-sans); }
+.p6-path-step b { font: 600 14px/20px var(--font-sans); color: var(--content-primary); }
+.p6-path-step small { font: 400 12px/16px var(--font-sans); color: var(--content-secondary); }
+.p6-path-step.is-now { background: #fff; box-shadow: inset 0 0 0 2px var(--violet-600); }
+.p6-path-step.is-now .p6-path-mark, .p6-path-step.is-done .p6-path-mark { background: var(--violet-600); color: #fff; }
+.is-phone #programme { flex-wrap: wrap; }
+.is-phone #programme h2 { flex: 1 0 100%; }
+#programme .eb-pill, #programme .p6-link { white-space: nowrap; }
+.is-phone .p6-path { grid-template-columns: 1fr; gap: 8px; }
+#soon { position: fixed; z-index: 98; left: 50%; bottom: 112px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 48px); box-sizing: border-box; margin: 0; padding: 12px 18px; border-radius: 12px; background: var(--navy-800); color: #fff; font: 600 14px/20px var(--font-sans); }

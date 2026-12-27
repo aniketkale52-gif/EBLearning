@@ -29,7 +29,7 @@
     'p6-dr06': [['continue', 'p6-dr07'], ['take a photo', 'p6-dr07'], ['choose from', 'p6-dr07'], ["i don't have it", 'p6-dr07']],
     'p6-dr07': [['verify and go', 'HOME']],
     // dashboards
-    'dash': [['see details', 'p6-07'], ['view profile', 'HOME']],
+    'dash': [['give consent', 'SOON'], ['see details', 'p6-07'], ['view profile', 'HOME']],
     'p6-07': [['close', 'BACK'], ['got it', 'BACK']],
     // career
     'career': [['try a practice', 'p6-c2'], ['practise', 'p6-c2'], ['mock', 'p6-c2'], ['view', 'p6-c5'], ['apply', 'p6-c6'],
@@ -43,11 +43,25 @@
   var ALIAS = { 'p6-08': 'dash', 'p6-06': 'dash', 'p6-d06': 'dash', 'p6-d01': 'dash', 'p6-d07': 'p6-07',
     'p6-c1': 'career', 'p6-c3': 'career', 'p6-c4': 'career', 'p6-dc1': 'career', 'p6-dc3': 'career', 'p6-dc4': 'career',
     'p6-dc2': 'p6-c2', 'p6-dc5': 'p6-c5', 'p6-dc6': 'p6-c6', 'p6-dc7': 'p6-c7', 'p6-dc8': 'p6-c8' };
-  var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
+  var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['my programme', 'PROGRAMME'], ['assessments', 'PROGRAMME'], ['tests', 'PROGRAMME'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
   var rules = (PAGE[here] || PAGE[ALIAS[here]] || []).concat(EVERYWHERE);
 
+  // My programme and Assessments: the steps on Home, until they have their own pages.
+  function showProgramme() {
+    var el = document.getElementById('programme');
+    if (el) el.scrollIntoView({ block: 'start' });
+    return !!el;
+  }
+  function soon() {
+    var n = document.getElementById('soon');
+    if (!n) { n = document.createElement('p'); n.id = 'soon'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.textContent = 'The consent and documents screens come next.';
+    clearTimeout(soon.timer); soon.timer = setTimeout(function () { n.remove(); }, 4000);
+  }
   function go(t) {
     if (t === 'BACK') return history.back();
+    if (t === 'SOON') return soon();
+    if (t === 'PROGRAMME') { if (!showProgramme()) location.href = flow.home + '?flow=' + flowId + '#programme'; return; }
     if (t === 'HOME') t = flow.home;
     if (t === 'CAREER') t = flow.career;
     location.href = t + '?flow=' + flowId;
@@ -71,6 +85,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     setTimeout(function () { // after the screen has rendered
+      if (location.hash === '#programme') showProgramme();
       var all = document.querySelectorAll(SEL);
       for (var i = 0; i < all.length; i++) if (targetFor(all[i])) all[i].style.cursor = 'pointer';
     }, 300);
