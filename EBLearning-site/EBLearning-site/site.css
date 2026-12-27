@@ -19,13 +19,14 @@ body::before {
   -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
 }
 .is-scrolled body::before { opacity: 1; }
-/* Dashboards: the glass also covers the gap above the floating top bar, and fades out just below it */
+/* Dashboards: the glass also covers the gap above the floating top bar, and ends behind the bar so content below it stays sharp */
 body:has(.eb-topbar)::before {
-  height: 96px; border-bottom: 0; background: rgba(247, 246, 253, 0.94);
+  height: 36px; border-bottom: 0; background: #f7f6fd;
   -webkit-backdrop-filter: none; backdrop-filter: none;
-  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent);
+  -webkit-mask: linear-gradient(#000 50%, transparent); mask: linear-gradient(#000 50%, transparent);
 }
-@media (min-width: 1024px) { body:has(.eb-topbar)::before { background: rgba(247, 246, 253, 0.8); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); } }
+.is-scrolled .p6-ground.is-phone .eb-topbar { background: #fff; } /* no blur on phones, so solid keeps the logo readable */
+@media (min-width: 1024px) { body:has(.eb-topbar)::before { background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.28)); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); } }
 .su-top, .p6-mtop, .eb-topbar:not(.is-mobile), .p5-back, .r01-top { position: sticky; z-index: 31; }
 .su-top { top: 12px; }
 .eb-topbar:not(.is-mobile) { top: 12px; }
