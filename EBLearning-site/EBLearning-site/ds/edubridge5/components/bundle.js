@@ -109,12 +109,20 @@
       head, props.children);
   }
 
+  /* Same course picture as the landing page (edubridgelearning-landing/site/shared/banner.css): short name, a few words, Riya's pose, two faded icons */
+  var COURSE_ART = {
+    voice: ['VOICE', 'speak English', 'wave', 'mic', 'star'],
+    digital: ['AI:RISE', 'build with AI', 'think', 'lightning', 'trendUp'],
+    career: ['EDGE', 'get job-ready', 'happy', 'briefcase', 'award']
+  };
   function CourseCard(props) {
+    var art = COURSE_ART[props.tone] || COURSE_ART.voice;
     return h('article', { className: 'eb-card eb-course' },
-      h('div', { className: cx('eb-course-band', props.tone && 'is-' + props.tone) },
-        h(BridgeBand, null),
-        props.tag ? h('span', { className: cx('eb-pill', props.tagTone && props.tagTone !== 'brand' && 'eb-pill-' + props.tagTone) }, props.tag) : null,
-        null),
+      h('div', { className: cx('eb-course-art', 'is-' + props.tone) },
+        h(Icon, { name: art[3] }), h(Icon, { name: art[4] }),
+        h('span', { className: 'eb-course-art-text', 'aria-hidden': 'true' }, h('b', null, art[0]), h('i', null, art[1])),
+        h('img', { src: 'img/riya/' + art[2] + '.webp', alt: '', width: 512, height: 380 }),
+        props.tag ? h('span', { className: 'eb-pill' }, props.tag) : null),
       h('div', { className: 'eb-course-body' },
         props.programme ? h('span', { className: 'eb-course-year' }, props.programme) : null,
         h('h3', { className: 'eb-text-heading' }, props.title),

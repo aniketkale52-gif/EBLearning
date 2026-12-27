@@ -1,5 +1,5 @@
 /* Indian-language fonts are split by script, so a browser only downloads one when that language is on screen. */
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Hind:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Hind+Madurai:wght@400;600&family=Hind+Guntur:wght@400;600&family=Hind+Mysuru:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Poppins:wght@600&family=Caveat:wght@600&family=Hind:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Hind+Madurai:wght@400;600&family=Hind+Guntur:wght@400;600&family=Hind+Mysuru:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
 
 /* ---------- Modes: Mobile (default) and Desktop ---------- */
 .eb-mobile, .eb-auto {
@@ -135,9 +135,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 
 /* ---------- Course card ---------- */
 .eb-course { padding: 0; overflow: hidden; gap: 0; }
-.eb-course-band { height: 88px; background: var(--background-brand); color: var(--content-on-brand); display: flex; align-items: flex-end; padding: var(--space-3) var(--eb-card-padding); position: relative; }
-.eb-course-band.is-accent { background: var(--action-accent); color: var(--content-on-accent); }
-.eb-course-band .eb-pill { position: absolute; top: var(--space-3); left: var(--eb-card-padding); }
 .eb-course-body { padding: var(--eb-card-padding); display: flex; flex-direction: column; gap: var(--space-3); }
 .eb-course-meta { display: flex; flex-wrap: wrap; gap: var(--space-4); color: var(--content-secondary); font-size: var(--eb-small); line-height: var(--eb-small-lh); }
 .eb-course-meta span { display: inline-flex; align-items: center; gap: var(--space-1); }
@@ -293,9 +290,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 .eb-card { border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: var(--shadow-card); transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); }
 .eb-card-action:hover { background-image: none; transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .eb-card-icon { border-radius: var(--radius-control); }
-.eb-course-band { height: 112px; background: linear-gradient(135deg, var(--violet-600) 0%, var(--ink-950) 100%); overflow: hidden; font-weight: 700; }
-.eb-course-band::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; border: 22px solid rgba(255, 255, 255, 0.10); }
-.eb-course-band .eb-pill { background: var(--background-highlight); color: var(--content-on-highlight); }
 
 /* Progress: accent fill */
 .eb-progress-track { background: var(--background-subtle); }
@@ -376,7 +370,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 
 /* Cards: Fleetora white cards with a hairline edge */
 .eb-card, .eb-stat { border-radius: var(--radius-card); border: 1px solid rgba(34, 31, 32, 0.06); }
-.eb-course-band { background: linear-gradient(135deg, var(--violet-600) 0%, var(--ink-950) 100%); }
 
 /* Sidebar: Veylix floating panel, grouped, glossy active pill with a left indicator */
 .eb-nav-top { width: var(--nav-width-desktop); min-height: 540px; padding: var(--space-5) var(--space-4); gap: 0; border-radius: var(--radius-panel);
@@ -531,8 +524,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 
 /* Progress and course band: logo gradients */
 .eb-progress-fill { background: var(--eb-grad-ring); }
-.eb-course-band { background: radial-gradient(70% 90% at 100% 0%, rgba(236, 179, 82, 0.45) 0, transparent 60%), var(--eb-grad-brand); }
-.eb-course-band .eb-pill { background: var(--gold-300); }
 
 /* Riya's hint: warm aurora glass (the Leanship AI Tutor card) */
 .eb-hint-card.is-riya { background: linear-gradient(150deg, rgba(255, 255, 255, 0.7), rgba(253, 243, 223, 0.75) 55%, rgba(255, 220, 200, 0.7)); }
@@ -613,7 +604,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 .eb-stat-spark polyline { stroke: var(--lavender-400); }
 .eb-stat-ring .arc { stroke: var(--violet-600); }
 .eb-progress-fill { background: var(--eb-grad-ring); }
-.eb-course-band { background: radial-gradient(70% 90% at 100% 0%, rgba(238, 181, 78, 0.35) 0, transparent 60%), var(--eb-grad-brand); }
 .eb-topbar .eb-avatar { background: var(--eb-grad-brand); }
 .eb-topbar-bell i { background: var(--gold-400); }
 .eb-hint-card.is-riya { background: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(253, 244, 226, 0.9) 55%, rgba(246, 220, 236, 0.85)); }
@@ -702,10 +692,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 .eb-chip.is-primary:hover { background: var(--navy-700); }
 
 /* Bridge inside the small course card and the brand stat card */
-.eb-course-band { overflow: hidden; background: var(--eb-tone, linear-gradient(135deg, var(--navy-800) 0%, var(--violet-600) 72%, var(--lavender-400) 100%)); }
-.eb-course-band::after { display: none; }
-.eb-course-band > :not(.eb-bridge) { position: relative; z-index: 1; }
-.eb-course-band .eb-pill { position: absolute; }
 .eb-stat.is-brand { position: relative; overflow: hidden; isolation: isolate; }
 .eb-stat.is-brand > :not(.eb-bridge) { position: relative; z-index: 1; }
 .eb-stat-bridge { opacity: 0.7; }
@@ -801,7 +787,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 .eb-pill { gap: 6px; padding: 5px 12px; font-size: 12px; line-height: 16px; letter-spacing: 0.01em; }
 .eb-pill-glass { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .eb-banner-badges { gap: var(--space-2); margin-bottom: var(--space-2); }
-.eb-course-band .eb-pill { top: var(--space-4); left: var(--space-4); }
 
 .eb-hero .eb-banner-riya { width: clamp(96px, 24%, 200px); }
 .eb-mobile .eb-hero .eb-banner-riya { width: 104px; }
@@ -890,8 +875,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 
 /* Course card: 12px inside padding on every side (body and band), so text, badge and button share one edge. */
 .eb-course-body { padding: 12px; }
-.eb-course-band { padding-left: 12px; padding-right: 12px; }
-.eb-course-band .eb-pill { left: 12px; top: 12px; }
 
 /* Side nav footer: Settings, Support, Log out under the Riya help card. */
 .eb-nav-foot { margin-top: var(--space-3); }
@@ -987,3 +970,24 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 .eb-topbar-hello b { font-weight: 600; }
 .eb-topbar-hello small { display: block; font-size: 12px; line-height: 16px; color: var(--content-secondary); }
 @media (max-width: 350px) { .eb-stat-tiles .eb-card-icon { width: 32px; height: 32px; } .eb-stat-tiles .eb-card-head { gap: 6px; } .eb-stat-tiles .eb-text-heading { font-size: 16px; } }
+
+/* Course card picture (27 Dec): the landing page's course card. --o is 0 at rest and 1 on hover; sizes follow the picture's own width */
+.eb-course { padding: 10px 10px 4px; }
+.eb-course-art { --o: 0; --note: #f0c46a; position: relative; flex: none; container-type: inline-size; height: 168px; border-radius: calc(var(--radius-card) - 8px); overflow: hidden; background: linear-gradient(115deg, #4a3599, #7860cf); color: #fff; }
+.eb-course-art.is-digital { --note: #4e38a3; background: linear-gradient(115deg, #edbb58, #f5d083); color: #293353; }
+.eb-course-art.is-career { --note: #4e38a3; background: linear-gradient(115deg, #bdd13f, #d3e36c); color: #293353; }
+.eb-course:hover .eb-course-art, .eb-course:focus-within .eb-course-art { --o: 1; }
+.eb-course-art::before { content: ""; position: absolute; right: -44px; bottom: -64px; width: min(218px, 63cqw); height: min(212px, 61cqw); border-radius: 58% 42% 38% 62% / 52% 60% 40% 48%; background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 80%); transform: rotate(calc(var(--o) * 14deg)); transition: transform 0.8s var(--easing-standard); }
+.eb-course-art > img { position: absolute; right: -34px; bottom: 0; width: min(200px, 61cqw); max-width: none; height: auto; transform-origin: 50% 100%; transform: translate(calc(var(--o) * -10px), calc(8px - var(--o) * 8px)) scale(calc(1 + var(--o) * 0.1)); transition: transform 0.5s var(--easing-standard); }
+.eb-course-art-text { position: absolute; z-index: 1; left: 16px; top: 58%; width: min-content; transform: translateY(-50%); }
+.eb-course-art-text b { display: block; font: 600 clamp(18px, 7.4cqw, 24px)/1.15 Poppins, sans-serif; letter-spacing: -0.02em; }
+.eb-course-art-text i { display: block; width: max-content; max-width: 40cqw; margin-top: 6px; font: 600 clamp(17px, 6.6cqw, 22px)/1 Caveat, cursive; color: var(--note); transform: rotate(-3deg); }
+.eb-course-art > .eb-icon { position: absolute; width: 24px; height: 24px; opacity: 0.32; color: inherit; }
+.eb-course-art > .eb-icon:nth-child(1) { left: 142px; top: 16px; transform: rotate(8deg); }
+.eb-course-art > .eb-icon:nth-child(2) { left: 42%; bottom: 14px; transform: rotate(12deg); }
+.eb-course-art > .eb-pill { position: absolute; z-index: 1; left: 12px; top: 12px; background: #fff; color: var(--navy-800); border-color: transparent; }
+@container (max-width: 250px) { .eb-course-art > .eb-icon:nth-child(1) { left: auto; right: 20px; } .eb-course-art > .eb-icon:nth-child(2) { display: none !important; } .eb-course-art > img { right: -22px; } .eb-course-art::before { right: -26px; bottom: -34px; } }
+.eb-course-body { padding: 14px 10px 10px; }
+.eb-course-body > .eb-text-heading { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.01em; }
+.eb-course-meta { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+@media (prefers-reduced-motion: reduce) { .eb-course-art::before, .eb-course-art > img { transition: none; } }
