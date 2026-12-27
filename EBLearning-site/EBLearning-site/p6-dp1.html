@@ -23,7 +23,7 @@
 <p>APEX · Year 1 <span class="eb-pill eb-pill-success">Free for you</span></p></header>
 <div class="p6-psec" data-in="overview progress"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>In progress</h2></div>
-<div data-stage="day0"><x-import component-from-global-scope="EduBridge.EmptyState" icon="clock" title="Nothing in progress yet" text="VOICE starts on Mon 12 Jan. It will show here from your first class."></x-import></div><div data-stage="day4"><div class="p6-courses"><div class="p6-shimmer"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ 8 }}" action="Continue"></x-import></div></div></div>
+<div data-stage="day0"><x-import component-from-global-scope="EduBridge.EmptyState" icon="clock" title="Nothing in progress yet" text="VOICE starts on Mon 12 Jan. It will show here from your first class."></x-import></div><div data-stage="day4"><div class="p6-courses"><div class="p6-shimmer"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ progress }}" action="Continue"></x-import></div></div></div>
 </x-import></div>
 <div class="p6-psec" data-in="overview"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>Coming up</h2><a class="p6-link" href="#" aria-label="All programs">View all<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a></div>
@@ -31,7 +31,7 @@
 </x-import></div>
 <div class="p6-psec" data-in="all"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>All programs</h2></div>
-<div class="p6-courses"><div data-stage="day0"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="Starts 12 Jan" tone="voice" action="See details"></x-import></div><div data-stage="day4"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ 8 }}" action="Continue"></x-import></div><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 2" title="VOICE + AI:RISE" description="Keep speaking English, and build small AI projects with SAP mentors." duration="From Jun 2027" place="Same batch" tag="Opens in Year 2" tone="digital" action="See details"></x-import><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 3" title="VOICE + EDGE" description="Keep speaking English, and get ready for interviews and your first job." duration="From Jun 2028" place="Same batch" tag="Opens in Year 3" tone="career" action="See details"></x-import></div>
+<div class="p6-courses"><div data-stage="day0"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="Starts 12 Jan" tone="voice" action="See details"></x-import></div><div data-stage="day4"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ progress }}" action="Continue"></x-import></div><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 2" title="VOICE + AI:RISE" description="Keep speaking English, and build small AI projects with SAP mentors." duration="From Jun 2027" place="Same batch" tag="Opens in Year 2" tone="digital" action="See details"></x-import><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 3" title="VOICE + EDGE" description="Keep speaking English, and get ready for interviews and your first job." duration="From Jun 2028" place="Same batch" tag="Opens in Year 3" tone="career" action="See details"></x-import></div>
 </x-import></div>
 <div class="p6-psec" data-in="overview done"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>Completed</h2></div>
@@ -46,6 +46,7 @@
 class Component extends DCLogic {
   renderVals() {
     return {
+      progress: { day1: 0, day1a: 0, day1b: 0, day1c: 0, day1d: 3 }[window.flowId] ?? 8,
       current: window.programsView === 'overview' ? 'programs' : window.programsView,
       navGroups: [
         { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
@@ -53,7 +54,7 @@ class Component extends DCLogic {
         { label: 'You', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
       ],
       navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'tests', label: 'Tests', icon: 'award' }, { id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
-      chips: [document.documentElement.dataset.day === 'day0' ? { icon: 'calendar', label: 'First class', value: 'Mon 12 Jan' } : { icon: 'calendar', label: "Today's Class", value: '4:00 pm' }],
+      chips: window.flowNow,
       riyaChips: ['Take the tour', 'See my courses', 'Later']
     };
   }

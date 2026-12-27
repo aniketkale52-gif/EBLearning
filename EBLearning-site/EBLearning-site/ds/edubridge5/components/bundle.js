@@ -372,7 +372,7 @@
         h('label', { className: 'eb-topbar-search' }, h(Icon, { name: 'search', size: 'sm' }),
           h('input', { ref: input, type: 'search', placeholder: props.placeholder || 'Search courses, tests, jobs', 'aria-label': 'Search' }),
           h('kbd', null, 'Ctrl K')),
-      !mobile && props.chips ? h('div', { className: 'eb-topbar-chips' }, props.chips.map(function (c, i) { return h('span', { key: i, className: 'eb-topbar-chip' }, c.icon ? h(Icon, { name: c.icon, size: 'sm' }) : null, h('span', null, h('small', null, c.label), h('b', null, c.value))); })) : null,
+      !mobile && props.chips ? h('div', { className: 'eb-topbar-chips' }, props.chips.map(function (c, i) { return c.hello ? h('span', { key: i, className: 'eb-topbar-hello' }, h('img', { src: /Evening/.test(c.hello) ? 'img/moon.svg' : 'img/sun-behind-cloud.svg', alt: '', width: 40, height: 40 }), h('span', null, h('span', null, c.hello + ', ', h('b', null, c.name)), h('small', null, c.when))) : h('span', { key: i, className: 'eb-topbar-chip' }, c.icon ? h(Icon, { name: c.icon, size: 'sm' }) : null, h('span', null, h('small', null, c.label), h('b', null, c.value))); })) : null,
       h('span', { className: 'eb-nav-spacer' }),
       mobile ? h('button', { type: 'button', className: 'eb-icon-btn', 'aria-label': 'Search' }, h(Icon, { name: 'search' })) : null,
       h('button', { type: 'button', className: 'eb-icon-btn eb-topbar-bell', 'aria-label': props.unread ? 'Notifications, ' + props.unread + ' new' : 'Notifications' }, h(Icon, { name: 'bell' }), props.unread ? h('i', { 'aria-hidden': 'true' }) : null),

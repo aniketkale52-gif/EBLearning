@@ -4,7 +4,7 @@
   if (['all', 'progress', 'done'].indexOf(view) < 0) view = 'overview';
   window.programsView = view;
   document.documentElement.dataset.programs = view;
-  document.documentElement.dataset.day = flow === 'new' ? 'day0' : 'day4';
+  document.documentElement.dataset.day = /^(new|ready|tested|day0)$/.test(flow) ? 'day0' : 'day4';
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.p6-views a').forEach(function (a) {
       a.href = 'p6-p1?view=' + a.dataset.view + '&flow=' + flow;

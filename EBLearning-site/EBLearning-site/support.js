@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const comp = el => window.EduBridge[el.getAttribute('component-from-global-scope').split('.')[1]];
   const root = document.querySelector('x-dc');
   root.querySelector('helmet') && document.head.append(...root.querySelector('helmet').children);
+  // {{ name }} in plain text and in plain elements' attributes (x-import attributes are props, handled below)
+  const fill = t => t.replace(/\{\{\s*(\w+)\s*\}\}/g, (all, k) => k in vals ? vals[k] : all);
+  for (const el of root.querySelectorAll('*')) {
+    if (el.localName !== 'x-import') for (const at of el.attributes) if (at.value.includes('{{')) at.value = fill(at.value);
+    for (const n of el.childNodes) if (n.nodeType === 3 && n.data.includes('{{')) n.data = fill(n.data);
+  }
   // leaves first (everything but Screen), then Screen with the rendered DOM moved inside
   const all = [...root.querySelectorAll('x-import')].reverse();
   for (const el of all) {

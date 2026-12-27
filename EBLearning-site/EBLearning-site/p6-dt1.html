@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First test · start · desktop</title>
+<script src="./support.js"></script><script src="./switch.js"></script><script src="./flows.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<link rel="stylesheet" href="voice-home.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 900px;"><div class="p6-ground" style="width: 1440px; height: 900px;">
+<div class="vh-wiz"><div class="vh-wiz-top"><button type="button" class="eb-icon-btn vh-back" aria-label="Back"><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="md"></x-import></button><div class="vh-prog"><x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 3 }}" current="{{ 1 }}" label="First test"></x-import></div><button type="button" class="vh-later">Finish later<x-import component-from-global-scope="EduBridge.Icon" name="close" size="sm"></x-import></button></div>
+<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="Riya"><p><b>Riya</b>Just be yourself. I only want to know where to begin.</p></div>
+<h1>Your first test</h1><p class="vh-sub">It helps us start at the right place for you. You can’t fail it.</p><ul class="vh-know"><li><span class="vh-ic"><x-import component-from-global-scope="EduBridge.Icon" name="mic" size="sm"></x-import></span><span><b>Speak a little</b><small>Tell me about yourself in English</small></span></li><li><span class="vh-ic"><x-import component-from-global-scope="EduBridge.Icon" name="play" size="sm"></x-import></span><span><b>Listen and tap</b><small>Hear a short message, then choose an answer</small></span></li><li><span class="vh-ic"><x-import component-from-global-scope="EduBridge.Icon" name="sun" size="sm"></x-import></span><span><b>Find a quiet spot</b><small>Earphones help, if you have them</small></span></li></ul></div>
+<div class="vh-wiz-foot has-quiet"><x-import component-from-global-scope="EduBridge.Button" variant="ghost" size="lg">Take it later</x-import><x-import component-from-global-scope="EduBridge.Button" variant="primary" size="lg" icon-after="arrowRight">Start</x-import></div></div></div>
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

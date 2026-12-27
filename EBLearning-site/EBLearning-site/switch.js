@@ -16,6 +16,8 @@
       if (PAIRS[i][1] === here && phone) return PAIRS[i][0];
       if (PAIRS[i][0] === here && !phone) return PAIRS[i][1];
     }
+    var m = here.match(/^p6-(d?)([agtv]\d[bc]?)$/); // consent, test, VOICE: p6-v1 (phone) and p6-dv1 (desktop)
+    if (m && phone === !!m[1]) return 'p6-' + (phone ? '' : 'd') + m[2];
     if (phone && PHONE_ONLY_FALLBACK[here]) return PHONE_ONLY_FALLBACK[here];
     return null;
   }
