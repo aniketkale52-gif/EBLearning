@@ -61,7 +61,7 @@
     'p6-v5c': [['save my letter', 'p6-v6'], ['say it again', 'p6-v5']],
     'p6-v6': [['next', 'p6-v7'], ['i’m done', 'p6-v7'], ["i can't", 'p6-v7']],
     'p6-v7': [['go to my dashboard', 'p6-v8?flow=day0'], ['i’m done', 'p6-v8?flow=day0'], ["i can't", 'p6-v8?flow=day0']],
-    'p6-v8': [['edubridge home', 'HOME'], ['back to edubridge', 'HOME'], ['today', 'VOICE'], ['journey', 'SOON:Journey comes next.'], ['riya', 'SOON:Riya’s own page comes next.'], ['profile', 'SOON:The VOICE profile comes next.']],
+    'p6-v8': [['edubridge home', 'HOME'], ['back to edubridge', 'HOME'], ['today', 'VOICE'], ['journey', 'p6-v9'], ['riya', 'SOON:Riya’s own page comes next.'], ['profile', 'SOON:The VOICE profile comes next.']],
     // VOICE Day 1
     'p6-a1': [['finish later', 'VOICE'], ['leave class', 'VOICE'], ['finish class', 'p6-v8?flow=day1a']],
     'p6-a2': [['finish later', 'VOICE'], ['start talking', 'p6-a2b'], ["i can't", 'VOICE']],
@@ -81,7 +81,7 @@
     'p6-c7': JOB,
     'p6-c8': [["i'll go", 'CAREER']].concat(JOB)
   };
-  var ALIAS = { 'p6-p1': 'dash', 'p6-dp1': 'dash', 'p6-08': 'dash', 'p6-06': 'dash', 'p6-d06': 'dash', 'p6-d01': 'dash', 'p6-d07': 'p6-07',
+  var ALIAS = { 'p6-v9': 'p6-v8', 'p6-p1': 'dash', 'p6-dp1': 'dash', 'p6-08': 'dash', 'p6-06': 'dash', 'p6-d06': 'dash', 'p6-d01': 'dash', 'p6-d07': 'p6-07',
     'p6-c1': 'career', 'p6-c3': 'career', 'p6-c4': 'career', 'p6-dc1': 'career', 'p6-dc3': 'career', 'p6-dc4': 'career',
     'p6-dc2': 'p6-c2', 'p6-dc5': 'p6-c5', 'p6-dc6': 'p6-c6', 'p6-dc7': 'p6-c7', 'p6-dc8': 'p6-c8' };
   var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['assessments', 'PROGRAMME'], ['tests', 'PROGRAMME'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
@@ -132,7 +132,7 @@
     if (t.indexOf('SOON:') === 0) return soon(t.slice(5));
     if (t.indexOf('OPEN:') === 0) return popup(t.slice(5));
     if (t === 'CLOSE') return popup();
-    if (t === 'VOICE') { if (!/^day[01]/.test(flowId)) return soon(/^(new|ready|tested)$/.test(flowId) ? 'Opens after Day 0.' : 'Day 4 in VOICE isn\u2019t drawn yet.'); t = 'p6-v8'; }
+    if (t === 'VOICE') { if (!/^day/.test(flowId)) return soon(/^(new|ready|tested)$/.test(flowId) ? 'Opens after Day 0.' : 'VOICE isn\u2019t part of this story.'); t = 'p6-v8'; }
     if (t.indexOf('?') > 0) { location.href = t; return; }
     if (t === 'PROGRAMME') { if (!showProgramme()) location.href = flow.home + '?flow=' + flowId + '#programme'; return; }
     if (t.indexOf('PROGRAMS') === 0) { location.href = 'p6-p1?flow=' + flowId + '&view=' + (t.split(':')[1] || 'overview'); return; }

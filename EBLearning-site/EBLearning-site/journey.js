@@ -1,6 +1,6 @@
 // What Home (p6-06) and VOICE Today (p6-v8) say at each point of the flow. Loaded after flows.js.
 (function () {
-  var F = window.flowId, d1 = /^day1/.test(F), done = { day1a: 1, day1b: 2, day1c: 3, day1d: 4 }[F] || 0;
+  var F = window.flowId, d1 = /^day1/.test(F), d4 = F === 'day4', done = { day1a: 1, day1b: 2, day1c: 3, day1d: 4 }[F] || 0;
   var desktop = /^p6-d/.test(location.pathname.split('/').pop());
   var HOME = {
     'new': { title: desktop ? 'Welcome to APEX' : 'Good morning, Priya', next: 'give your consent and add your documents to open your first test.', cta: 'Give consent', go: 'p6-g1' },
@@ -17,7 +17,6 @@
   var PARTS = [["Today\u2019s Class", 'Join Today\u2019s Class', 'p6-a1'], ['Your Turn', 'Start Your Turn', 'p6-a2'], ['Learn By Yourself', 'Start Learn By Yourself', 'p6-a3'], ['Riya', 'Talk with Riya', 'p6-a4']];
   var now = PARTS[done], J = {
     badge: d1 ? 'Mon 12 Jan \u00b7 Day 1 of 40' : 'Fri 9 Jan',
-    days: full ? 1 : 0, hours: full ? 3 : 0, spoken: full ? 14 : 0, stars: full ? 4 : 0,
     steps: early ? 0 : 1, testNote: F === 'ready' ? 'Open now' : 'Opens after your documents',
     voiceNote: d1 ? 'Day 1 of 40' : F === 'day0' ? 'Starts 12 Jan' : 'Day 0 is next',
     tag: d1 ? 'In progress' : 'Starts 12 Jan', action: early ? 'See details' : F === 'tested' ? 'Start Day 0' : 'Open VOICE',
@@ -25,7 +24,7 @@
     left: F === 'new' ? '3 things left' : '1 thing left', leftWhat: F === 'new' ? 'Consent, documents, face photo' : 'Add your face photo', profileGo: F === 'new' ? 'p6-g1' : 'SOON:The face photo screen comes next.',
     d1: full ? 'is-done' : d1 ? 'is-today' : 'is-next', calNote: full ? 'Your first tick! 1 of 1 classes so far.' : 'Your ticks start on Monday. Every class you join gets one.',
     vBadge: d1 ? (full ? 'Day 1 done' : 'Day 1 of 40 \u00b7 ' + done + ' of 4 done') : 'Day 0 done',
-    vTitle: !d1 ? 'You\u2019re all set, Priya' : full ? 'What a first day, Priya' : done ? 'Next: ' + now[0] : 'Your first class is live',
+    vTitle: !d1 ? 'You\u2019re all set, Priya' : full ? 'What a first day, Priya' : done ? 'Continue: ' + now[0] : 'Your first class is live',
     vText: !d1 ? 'Your first class is on Mon 12 Jan at 4 pm.' : full ? 'You came, you spoke, you did it. See you tomorrow at 4 pm.' : ['Ms Kavya and your batch are waiting for you.', 'You speak, we listen. Take it slow.', 'One short lesson to watch in your own time.', 'Tell me about your day.'][done],
     vCta: !d1 || full ? 'Back to EduBridge Home' : now[1], vGo: !d1 || full ? 'HOME' : now[2]
   };
@@ -33,7 +32,37 @@
     var n = i + 1, state = !d1 ? 'later' : i < done ? 'done' : i === done ? 'now' : 'later';
     J['e' + n] = state === 'done' ? 'is-done' : state === 'now' || (!d1 && !i) ? 'is-live' : i > 1 ? 'is-self' : '';
     J['m' + n] = state === 'done' ? 'Done' : state === 'now' ? (i ? 'Next' : 'Live now') : !d1 && !i ? 'First class' : '';
-    J['g' + n] = state === 'now' ? p[2] : 'SOON:' + (state === 'done' ? 'You\u2019ve done this one today.' : !d1 ? 'Opens on Mon 12 Jan at 4 pm.' : 'Opens after ' + PARTS[i - 1][0] + '.');
+    J['g' + n] = state === 'now' ? p[2] : 'SOON:' + (state === 'done' ? 'You\u2019ve done this one today.' : !d1 && !d4 ? 'Opens on Mon 12 Jan at 4 pm.' : 'Opens after ' + (PARTS[i - 1] || PARTS[0])[0] + '.');
   });
+
+  // Stats: every finished thing adds its minutes, minutes spoken and one star.
+  var LOG = [[10, 2], [40, 8], [90, 3], [60, 6], [60, 0], [30, 5]]; // first test, Day 0, then the four parts of a day
+  var count = early ? 0 : F === 'tested' ? 1 : 2 + done, min = 0, spoke = 0;
+  LOG.slice(0, count).forEach(function (l) { min += l[0]; spoke += l[1]; });
+  if (d4) { min += 3 * 240; spoke += 3 * 14; count += 12; } // three full days
+  var h = Math.floor(min / 60), days = d4 ? 3 : full ? 1 : 0, day0 = count > 1 && !days;
+  Object.assign(J, {
+    empty: count ? '' : 'is-empty', dayCount: days, days: day0 ? 'Day 0' : days, daysOf: day0 ? '' : '/40', daysLabel: day0 ? 'Done' : 'Days done',
+    hours: h ? h + 'h ' + (min % 60) + 'm' : min + ' min', spoken: spoke, stars: count
+  });
+
+  // Journey: 40 days. The next day to do is today, or marked as next.
+  var today = d1 || d4, next = days + 1;
+  J.jPct = days / 40 * 100;
+  J.jSum = d4 || (d1 && !full) ? 'Day ' + next + ' of 40' : days ? days + ' of 40 days done' : 'Starts Mon 12 Jan';
+  for (var n = 1; n <= 40; n++) {
+    var st = n <= days ? 'done' : n > next ? '' : today && !full ? 'today' : 'next';
+    J['j' + n] = st && 'is-' + st;
+    J['a' + n] = 'Day ' + n + (st ? ', ' + (st === 'next' ? 'up next' : st) : '');
+    J['t' + n] = st === 'today' ? 'VOICE' : 'SOON:' + (st === 'done' ? 'You\u2019ve done Day ' + n + '.' : n === 40 ? 'Day 40 is your Checkpoint with Riya.' : st === 'next' ? 'Day ' + n + ' opens at 4 pm on ' + (n === 1 ? 'Mon 12' : 'Tue 13') + ' Jan.' : 'Day ' + n + ' opens after Day ' + (n - 1) + '.');
+  }
+  J.dayHead = !today ? 'Your first day' : 'Today\u2019s journey'; J.dayDate = d4 ? 'Day 4 \u00b7 Thu 15 Jan' : 'Day 1 \u00b7 Mon 12 Jan'; J.lesson = d4 ? 'Lesson 4 video' : 'Lesson 1 video';
+  if (!d1 || full) { // nothing to start right now: say what comes next
+    J.vBadge = d4 ? 'Day 4 of 40' : full ? 'Day 1 done' : 'Day 0 done';
+    J.vTitle = d4 ? 'Up next: Today\u2019s Class' : full ? 'Up next: Day 2' : 'Up next: Day 1';
+    J.vText = d4 ? 'Day 4 starts at 4 pm with Ms Kavya and your batch.' : full ? 'What a first day, Priya! See you tomorrow, Tue 13 Jan at 4 pm.' : 'Your first class is on Mon 12 Jan at 4 pm.';
+    J.vCta = 'See your journey'; J.vGo = 'p6-v9';
+  }
+  if (d4) { J.m1 = 'At 4 pm'; J.g1 = 'SOON:Today\u2019s Class opens at 4 pm.'; }
   window.J = Object.assign(J, home);
 })();

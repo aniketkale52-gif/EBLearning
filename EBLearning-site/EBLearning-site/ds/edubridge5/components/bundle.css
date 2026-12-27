@@ -981,7 +981,9 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background-pa
 }
 
 /* Top bar greeting (27 Dec, from the Figma design): weather icon, greeting, day and time */
-.eb-topbar-hello { display: flex; align-items: center; gap: 12px; padding-left: 14px; white-space: nowrap; }
-.eb-topbar-hello span span { display: block; font-size: 15px; line-height: 20px; color: var(--content-primary); }
+.eb-topbar-hello { display: flex; align-items: center; gap: 10px; padding-left: 10px; white-space: nowrap; }
+.eb-topbar-hello img { width: 28px; height: 28px; }
+.eb-topbar-hello span span { display: block; font-size: 14px; line-height: 18px; color: var(--content-primary); }
 .eb-topbar-hello b { font-weight: 600; }
-.eb-topbar-hello small { display: block; font-size: 13px; line-height: 18px; color: var(--content-secondary); }
+.eb-topbar-hello small { display: block; font-size: 12px; line-height: 16px; color: var(--content-secondary); }
+@media (max-width: 350px) { .eb-stat-tiles .eb-card-icon { width: 32px; height: 32px; } .eb-stat-tiles .eb-card-head { gap: 6px; } .eb-stat-tiles .eb-text-heading { font-size: 16px; } }

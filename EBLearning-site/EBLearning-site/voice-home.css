@@ -195,3 +195,19 @@ html[data-open="riya"] [data-pop="riya"],html[data-open="leave"] [data-pop="leav
 .p6-tag:empty{display:none}
 .proto-jump{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px;border:1.5px dashed var(--lavender-400);border-radius:14px;background:none;font:600 14px/20px var(--font-sans);color:#4A3599;cursor:pointer}
 .proto-jump:focus-visible,.vh-evs button.p6-ev:focus-visible{outline:3px solid #7F77DD;outline-offset:2px}
+/* ---- VOICE dashboard and Journey ---- */
+.vh-jsum{margin:0;font:400 14px/20px var(--font-sans);color:var(--content-secondary)}
+.vh-bar{height:8px;margin:10px 0 16px;border-radius:999px;background:#E9E6F6;overflow:hidden}
+.vh-bar i{display:block;height:100%;min-width:8px;border-radius:999px;background:linear-gradient(90deg,#5B43B5,#7F77DD)}
+.p6-dt:not(.is-done) .vh-tick,.vh-day:not(.is-done) .vh-tick,.vh-day.is-done .vh-num{display:none}
+/* a finished part turns green */
+.vh-evs .p6-ev.is-done .p6-ev-bar{background:#2F8F6B}
+.vh-weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.is-phone .vh-weeks{grid-template-columns:minmax(0,1fr);gap:16px}
+.vh-week>b{display:block;margin-bottom:8px;font:600 14px/20px var(--font-sans);color:var(--content-secondary)}
+.vh-week>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.vh-day{display:grid;place-items:center;height:48px;padding:0;border:1px solid #E4E0F4;border-radius:14px;background:#fff;font:600 16px/1 var(--font-sans);color:#5D5866;cursor:pointer}
+.vh-day.is-done{border-color:#CDE9DD;background:#E6F5EE;color:#1F6B4F}
+.vh-day.is-today{border:2px solid #5B43B5;background:#F1EEFF;color:#4A3599}
+.vh-day.is-next{border:2px dashed #7F77DD;color:#4A3599}
+.vh-day:focus-visible{outline:3px solid #7F77DD;outline-offset:2px}

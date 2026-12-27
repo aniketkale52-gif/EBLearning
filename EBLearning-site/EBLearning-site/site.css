@@ -9,7 +9,7 @@ html, body { margin: 0; overflow-x: clip; }
 .eb-screen.eb-desktop { min-width: 1440px !important; }
 .eb-screen.eb-mobile { width: 100% !important; max-width: none; }
 .eb-screen .p6-ground, .eb-screen .p4-ground { height: auto !important; min-height: var(--full); overflow: clip !important; }
-.eb-mobile .p6-ground, .eb-mobile .p4-ground { width: 100% !important; }
+.eb-mobile .p6-ground, .eb-mobile .p4-ground, .eb-desktop .p6-ground { width: 100% !important; } /* no board width, so wide screens fill end to end */
 .p6-mscroll { overflow: visible; }
 
 /* 2. Sticky top bar. The glass is invisible at the top and fades in once content goes behind it. */
@@ -19,7 +19,13 @@ body::before {
   -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
 }
 .is-scrolled body::before { opacity: 1; }
-body:has(.eb-topbar)::before { content: none; } /* sign-up steps only: the dashboard top bar has its own glass */
+/* Dashboards: the glass also covers the gap above the floating top bar, and fades out just below it */
+body:has(.eb-topbar)::before {
+  height: 96px; border-bottom: 0; background: rgba(247, 246, 253, 0.94);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent);
+}
+@media (min-width: 1024px) { body:has(.eb-topbar)::before { background: rgba(247, 246, 253, 0.8); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); } }
 .su-top, .p6-mtop, .eb-topbar:not(.is-mobile), .p5-back, .r01-top { position: sticky; z-index: 31; }
 .su-top { top: 12px; }
 .eb-topbar:not(.is-mobile) { top: 12px; }
