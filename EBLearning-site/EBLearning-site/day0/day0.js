@@ -2,7 +2,7 @@
 // Phone or desktop layout, moving between steps, choosing answers, popups.
 // The page never reloads inside Day 0: the next screen is fetched and only what differs is changed.
 (function () {
-  var LEAVE = {'done': 'p6-v8?flow=day0', 'start': 'p6-06?flow=tested'};
+  var LEAVE = {'done': 'p6-v8?flow=day0#done', 'start': 'p6-06?flow=tested'};
   function here() { return location.pathname.split('/').pop().replace(/^day0-|\.html$/g, ''); }
   var BREAK = 1024; // narrower than this = phone layout
   var html = document.documentElement, body = document.body, shown;
@@ -35,7 +35,7 @@
   function popup(name) {
     var el = document.querySelector('[data-pop="' + (name || html.dataset.open) + '"]');
     if (!el) return;
-    if (name) { cameFrom = document.activeElement; html.dataset.open = name; } else delete html.dataset.open;
+    if (name) { cameFrom = document.activeElement; html.dataset.open = name; } else { delete html.dataset.open; if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
     Array.prototype.forEach.call(el.parentElement.children, function (c) { if (c !== el) c.inert = !!name; });
     var focus = name ? el.querySelector('.eb-btn-primary, .vh-play') : cameFrom;
     if (focus) focus.focus();
@@ -167,7 +167,7 @@
       if (saved) key = saved.key;
       if (LEAVE[key]) { // back to the rest of the site
         if (w) { w.style.setProperty('--way', 1); w.querySelector('.vh-panel').classList.add('is-leaving'); await wait(130); }
-        location.href = LEAVE[key];
+        location.href = LEAVE[key]; // #done opens Riya's cheer
         return;
       }
       var doc = new DOMParser().parseFromString(await get(key), 'text/html'), next = doc.querySelector('.vh-wiz');
@@ -198,6 +198,7 @@
   });
   if (wiz()) { wiz().querySelector('.vh-wiz-mid').classList.add('is-coming'); start(wiz()); }
   if (!document.getElementById('phone')) getReady();
+  else if (location.hash === '#done') popup('done');
 
   var timer;
   function note(text) { // says what a part that isn't connected yet will do

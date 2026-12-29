@@ -77,7 +77,7 @@
   var rules = (PAGE[here] || PAGE[ALIAS[here]] || []).concat(EVERYWHERE);
 
   // Inside a popup (Riya's welcome, leaving Day 0 early).
-  var POP = { "let's start": 'day0-1', 'maybe later': 'CLOSE', 'close': 'CLOSE' };
+  var POP = { "let's start": 'day0-1', 'maybe later': 'CLOSE', 'close': 'CLOSE', 'thank you, riya!': 'CLOSE' };
 
   // Side menu only: the same words are also used on filters and cards.
   var MENU = { 'programs': 'PROGRAMS', 'all programs': 'PROGRAMS:all', 'in progress': 'PROGRAMS:progress', 'completed': 'PROGRAMS:done' };
@@ -169,7 +169,7 @@
     setTimeout(function () { // after the screen has rendered
       if (location.hash === '#programme') showProgramme();
       sweepOnArrival();
-      if (location.hash === '#riya') popup('riya');
+      if (/^#(riya|done)$/.test(location.hash)) popup(location.hash.slice(1)); // Riya's invite, or her cheer after Day 0
       var all = document.querySelectorAll(SEL);
       for (var i = 0; i < all.length; i++) if (targetFor(all[i])) all[i].style.cursor = 'pointer';
     }, 300);

@@ -1846,7 +1846,7 @@ html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display:
 /* A step always fits the window: only the middle scrolls, the buttons stay in view */
 .eb-screen .p6-ground:has(>.vh-wiz){height:var(--full)!important;min-height:0}
 .eb-screen .p6-ground.is-phone:has(>.vh-wiz){height:100dvh!important}
-html[data-open="riya"] [data-pop="riya"],html[data-open="leave"] [data-pop="leave"],html[data-open="video"] [data-pop="video"]{display:contents}
+html[data-open="riya"] [data-pop="riya"],html[data-open="leave"] [data-pop="leave"],html[data-open="video"] [data-pop="video"],html[data-open="done"] [data-pop="done"]{display:contents}
 .vh-wiz .vh-know{margin-top:22px;gap:18px}
 .vh-wiz .vh-know b{font-size:16px;line-height:22px}
 .vh-wiz .vh-know small{font-size:15px;line-height:21px}
@@ -2107,3 +2107,7 @@ body:has(.eb-topbar)::before {
 /* On the Today card */
 .eb-banner-riya.riya { position: absolute; height: var(--riya); width: var(--riya); bottom: 20%; --riya: 128px; -webkit-mask-image: none; mask-image: none; }
 .is-phone .eb-banner-riya.riya { left: 83%; --riya: 84px; }
+/* Confetti when she celebrates in a popup: over the dimmed page, behind the card (41) */
+.riya-confetti { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.riya-confetti i { position: absolute; }
+[data-pop="done"] :is(h2, p) { text-wrap: balance; }

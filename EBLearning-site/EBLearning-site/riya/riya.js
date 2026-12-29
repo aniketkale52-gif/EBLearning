@@ -232,6 +232,22 @@ window.Riya = (cv, { files = n => `parts/${n}.webp`, start = 'idle', all = true,
       riya.look((e.clientX - b.left - b.width / 2) / 400, (e.clientY - b.top - b.height / 2) / 400);
     });
   }
+  function confetti() { // one burst from behind her, across the whole screen
+    if (!cv.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var b = spot.getBoundingClientRect(), box = document.createElement('div'), colours = ['#5B43B5', '#A99BFF', '#C9DC53', '#FFC93C', '#FFFFFF'];
+    box.className = 'riya-confetti'; box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 70; i++) {
+      var bit = box.appendChild(document.createElement('i')), side = (Math.random() - .5) * Math.min(innerWidth, 1100) * 1.1, up = 60 + Math.random() * Math.min(b.top, 260), turn = Math.random() * 900 - 450;
+      bit.style.cssText = 'left:' + (b.left + b.width / 2) + 'px;top:' + (b.top + b.height / 2) + 'px;background:' + colours[i % 5] + ';width:' + (7 + i % 3 * 3) + 'px;height:' + (i % 4 ? 12 : 7) + 'px;border-radius:' + (i % 4 ? 2 : 9) + 'px';
+      bit.animate([
+        { transform: 'translate(0,0) rotate(0) scale(.3)', opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' },
+        { transform: 'translate(' + side * .75 + 'px,' + -up + 'px) rotate(' + turn * .4 + 'deg) scale(1)', opacity: 1, offset: .28, easing: 'cubic-bezier(.4,0,.8,.7)' },
+        { transform: 'translate(' + side + 'px,' + (innerHeight - b.top) + 'px) rotate(' + turn + 'deg) scale(1)', opacity: .9 }
+      ], { duration: 2600 + Math.random() * 1600, delay: 250 + Math.random() * 200, fill: 'both' });
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 4800);
+  }
   function place() {
     var showing = Array.prototype.filter.call(document.querySelectorAll('.riya'), function (s) { return RIYA_RIG.poses[s.dataset.mood] && s.getClientRects().length; });
     var now = showing.pop();
@@ -239,6 +255,7 @@ window.Riya = (cv, { files = n => `parts/${n}.webp`, start = 'idle', all = true,
     spot = now; mood = now.dataset.mood;
     if (!cv) start();
     else { if (cv.parentNode !== spot) spot.prepend(cv); riya.set(mood).catch(function () {}); }
+    if (mood === 'celebrate' && spot.closest('[data-pop]')) confetti();
     clearTimeout(timer);
     if (THEN[mood]) timer = setTimeout(function () { riya.set(THEN[mood]).catch(function () {}); }, mood === 'talk' ? 800 + 55 * spot.parentNode.textContent.length : 4500);
   }
