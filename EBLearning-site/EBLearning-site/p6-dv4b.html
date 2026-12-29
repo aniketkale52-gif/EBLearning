@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VOICE Day 0 · Letter · listening · desktop</title>
+<script src="./support.js"></script><script src="./switch.js"></script><script src="./flows.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<link rel="stylesheet" href="voice-home.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 900px;"><div class="p6-ground" style="width: 1440px; height: 900px;">
+<div class="vh-wiz"><div class="vh-wiz-top"><button type="button" class="eb-icon-btn vh-back" aria-label="Back to step 3"><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="md"></x-import></button><div class="vh-prog"><x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 7 }}" current="{{ 4 }}" label="Day 0"></x-import></div><button type="button" class="vh-later">Finish later<x-import component-from-global-scope="EduBridge.Icon" name="close" size="sm"></x-import></button></div>
+<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="Riya"><p><b>Riya</b>Take your time. I'm just listening.</p></div>
+<h1>A letter to myself</h1><p class="vh-sub">It's private. No one else reads it.</p><div class="vh-write is-talk is-letter"><span class="vh-dear">Dear Priya,</span><div class="vh-rec"><div class="vh-wave" aria-hidden="true"><i style="height: 10px;"></i><i style="height: 18px;"></i><i style="height: 26px;"></i><i style="height: 14px;"></i><i style="height: 32px;"></i><i style="height: 22px;"></i><i style="height: 12px;"></i><i style="height: 28px;"></i><i style="height: 36px;"></i><i style="height: 20px;"></i><i style="height: 14px;"></i><i style="height: 30px;"></i><i style="height: 24px;"></i><i style="height: 16px;"></i><i style="height: 34px;"></i><i style="height: 22px;"></i><i style="height: 12px;"></i><i style="height: 26px;"></i><i style="height: 18px;"></i><i style="height: 30px;"></i><i style="height: 14px;"></i><i style="height: 22px;"></i><i style="height: 28px;"></i><i style="height: 16px;"></i></div><span>0:14</span></div></div><div class="vh-talk"><button type="button" class="vh-mic is-on" aria-label="I’m done talking"><i></i></button><b>I’m listening…</b><small>Tap when you’re done.</small></div></div>
+<div class="vh-wiz-foot has-quiet"><x-import component-from-global-scope="EduBridge.Button" variant="ghost" size="lg">Start again</x-import></div></div></div>
+<div data-pop="leave"><div class="p6-scrim"></div>
+<div class="p6-modal vh-pop vh-leave" role="dialog" aria-modal="true" aria-labelledby="vh-leave-t" aria-describedby="vh-leave-d">
+<div class="eb-brand-card is-voice p6-modal-band vh-pop-band"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="Riya"><p class="vh-leave-say">Hey Priya, leaving so soon? I was enjoying our chat!</p></div>
+<div class="vh-pop-body"><h2 id="vh-leave-t">Finish Day 0 later?</h2>
+<p id="vh-leave-d">Your answers so far are saved. Just come back before 12 Jan, because your first class opens only when Day 0 is done.</p>
+<div class="vh-pop-btns"><x-import component-from-global-scope="EduBridge.Button" variant="primary" full-width="{{ true }}" size="lg">Keep going</x-import><x-import component-from-global-scope="EduBridge.Button" variant="ghost" full-width="{{ true }}">Finish later</x-import></div></div></div></div>
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

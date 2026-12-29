@@ -76,3 +76,62 @@ body:has(.eb-topbar)::before {
 
 /* 7. Tablets: phone sign-up screens keep a readable width instead of stretching */
 .p4-rise { width: 100%; max-width: 600px; margin-inline: auto; }
+
+/* 8. VOICE Day 0 lines up on one centre line, and the title stays in the same place on every step */
+.vh-wiz-mid::before { flex: 0 1 8px; margin: 0; }
+.vh-ask { justify-content: center; }
+.vh-wiz h1, .vh-sub { text-align: center; }
+.vh-wiz .vh-boxes { margin-inline: 0; }
+.vh-box[aria-pressed="true"] { transform: none; }
+.vh-replay { align-self: center; }
+@media (min-height: 801px) { .is-phone .vh-wiz:has(.vh-talk, .vh-replay) .vh-ask { min-height: 101px; } } /* room for Riya's longest line, so tapping the mic doesn't move the title */
+.p6-ground:not(.is-phone) .has-quiet > :first-child .eb-btn { margin-left: -24px; }
+.p6-right { gap: 24px; } /* same gap as the middle column */
+
+/* 9. Motion. The site renders each <x-import> as a <span>, so the "> x-import" rules in p6.css never match here.
+   Transform and opacity only, for cheap phones. Nothing here runs under Reduce Motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* dashboards: panels rise one after another */
+  :is(.p6-center, .p6-right, .p6-mscroll) > span > *, .p6-center > .eb-stat-tiles > *, .p6-courses > span > *, .vh-week { animation: p6-rise 560ms var(--p6-ease) backwards; }
+  .p6-center > .eb-stat-tiles > :nth-child(1) { animation-delay: 100ms; }
+  .p6-center > .eb-stat-tiles > :nth-child(2) { animation-delay: 150ms; }
+  .p6-center > .eb-stat-tiles > :nth-child(3) { animation-delay: 200ms; }
+  .p6-center > .eb-stat-tiles > :nth-child(4) { animation-delay: 250ms; }
+  :is(.p6-center, .p6-mscroll) > span > * { animation-delay: 220ms; }
+  .p6-right > span > *, .p6-courses > :nth-child(2) > *, .vh-week:nth-child(n+3) { animation-delay: 160ms; }
+  .p6-right > span ~ span > *, .p6-courses > :nth-child(3) > *, .vh-week:nth-child(n+5) { animation-delay: 280ms; }
+  .vh-week:nth-child(n+7) { animation-delay: 360ms; }
+  .vh-bar i, .eb-progress-fill { transform-origin: left; animation: eb-grow 900ms var(--p6-ease) 400ms backwards; }
+
+  /* Day 0: a new step comes in once. The listening and "your words" states are the same step, so only the changed part moves. */
+  .vh-wiz:not(:has(.vh-rec, .vh-replay)) .vh-ask img { animation: eb-riya-in 600ms var(--p6-spring) backwards; }
+  .vh-wiz:not(:has(.vh-rec, .vh-replay)) .vh-ask p { transform-origin: left bottom; animation: p6-pop 420ms var(--p6-spring) 180ms backwards; }
+  .vh-wiz:not(:has(.vh-rec, .vh-replay)) .vh-wiz-mid > :not(.vh-ask) { animation: p6-rise 480ms var(--p6-ease) 260ms backwards; }
+  .vh-wiz:not(:has(.vh-rec, .vh-replay)) .vh-wiz-mid > .vh-sub ~ * { animation-delay: 340ms; }
+  .vh-wiz:not(:has(.vh-rec, .vh-replay)) .eb-steps .is-done:not(:has(+ .is-done)) { transform-origin: left; animation: eb-grow 600ms var(--p6-ease) 200ms backwards; }
+  .vh-wiz:has(.vh-rec, .vh-replay) .vh-ask p, .vh-rec, .vh-replay, .vh-wiz:has(.vh-replay) .vh-write p { animation: p6-rise 420ms var(--p6-ease) backwards; }
+  .vh-replay { animation-delay: 200ms; }
+
+  /* talking: a soft ring while she can start, stronger rings and moving sound bars while Riya listens */
+  .vh-mic { position: relative; }
+  .vh-mic::before, .vh-mic.is-on::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: #7F77DD; pointer-events: none; animation: eb-ring-out 2.8s ease-out 900ms infinite backwards; }
+  .vh-mic.is-on::before, .vh-mic.is-on::after { animation-duration: 2s; animation-delay: 0s; }
+  .vh-mic.is-on::after { animation-delay: 1s; }
+  .vh-talk, .vh-stage { isolation: isolate; }
+  :is(.vh-rec, .vh-stage) .vh-wave i { animation: eb-sound 900ms ease-in-out infinite alternate; }
+  :is(.vh-rec, .vh-stage) .vh-wave i:nth-child(3n) { animation-duration: 620ms; animation-delay: -200ms; }
+  :is(.vh-rec, .vh-stage) .vh-wave i:nth-child(4n+1) { animation-duration: 760ms; animation-delay: -450ms; }
+  :is(.vh-rec, .vh-stage) .vh-wave i:nth-child(5n+2) { animation-duration: 1080ms; animation-delay: -700ms; }
+
+  /* popups and presses */
+  [data-pop] .p6-scrim { animation: eb-fade 200ms linear; }
+  [data-pop] .p6-modal { animation: eb-fade 220ms linear; }
+  .vh-leave-say { transform-origin: left bottom; animation: p6-pop 420ms var(--p6-spring) 200ms backwards; }
+  .vh-box, .vh-opt, .vh-mic, .vh-play, .vh-day { transition: transform 150ms var(--p6-ease); }
+  :is(.vh-box, .vh-opt, .vh-mic, .vh-play, .vh-day):active { transform: scale(0.96); }
+}
+@keyframes eb-fade { from { opacity: 0; } }
+@keyframes eb-grow { from { transform: scaleX(0); } }
+@keyframes eb-riya-in { from { opacity: 0; transform: translateY(-20px) scale(0.9); } }
+@keyframes eb-ring-out { from { opacity: 0.45; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes eb-sound { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
