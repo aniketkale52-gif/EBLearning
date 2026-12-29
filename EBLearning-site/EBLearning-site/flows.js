@@ -49,18 +49,7 @@
     'p6-t2': [['next', 'p6-t3'], ['i’m done', 'p6-t3'], ['i can’t', 'p6-t3'], ['finish later', 'HOME']],
     'p6-t3': [['finish later', 'HOME'], ['finish', 'p6-t4?flow=tested'], ['i’m not sure', 'p6-t4?flow=tested']],
     'p6-t4': [['go to my home', 'p6-06?flow=tested#riya'], ['finish later', 'HOME']],
-    // VOICE Day 0
-    'p6-v1': [['next', 'p6-v2']],
-    'p6-v2': [['next', 'p6-v3']],
-    'p6-v3': [['start talking', 'p6-v3b'], ["i can't", 'p6-v4']],
-    'p6-v3b': [['i’m done', 'p6-v3c'], ['start again', 'p6-v3']],
-    'p6-v3c': [['next', 'p6-v4'], ['say it again', 'p6-v3']],
-    'p6-v4': [['start talking', 'p6-v4b'], ["i can't", 'p6-v5']],
-    'p6-v4b': [['i’m done', 'p6-v4c'], ['start again', 'p6-v4']],
-    'p6-v4c': [['save my letter', 'p6-v5'], ['say it again', 'p6-v4']],
-    'p6-v5': [['next', 'p6-v6'], ['i’m done', 'p6-v6'], ["i can't", 'p6-v6']],
-    'p6-v6': [['next', 'p6-v7'], ['i’m done', 'p6-v7'], ["i can't", 'p6-v7']],
-    'p6-v7': [['i\'ve watched', 'p6-v8?flow=day0'], ['watch later', 'p6-v8?flow=day0'], ['play', 'SOON:The welcome video goes here.']],
+    // VOICE. Day 0 itself is day0-*.html with its own script.
     'p6-v8': [['edubridge home', 'HOME'], ['back to edubridge', 'HOME'], ['today', 'VOICE'], ['journey', 'p6-v9'], ['riya', 'SOON:Riya’s own page comes next.'], ['profile', 'SOON:The VOICE profile comes next.']],
     // VOICE Day 1
     'p6-a1': [['finish later', 'VOICE'], ['leave class', 'VOICE'], ['finish class', 'p6-v8?flow=day1a']],
@@ -87,9 +76,8 @@
   var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['assessments', 'PROGRAMME'], ['tests', 'PROGRAMME'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
   var rules = (PAGE[here] || PAGE[ALIAS[here]] || []).concat(EVERYWHERE);
 
-  if (/^p6-v[1-7]/.test(here)) rules.unshift(['finish later', 'OPEN:leave']);
   // Inside a popup (Riya's welcome, leaving Day 0 early).
-  var POP = { "let's start": 'p6-v1', 'maybe later': 'CLOSE', 'close': 'CLOSE', 'keep going': 'CLOSE', 'finish later': 'HOME' };
+  var POP = { "let's start": 'day0-1', 'maybe later': 'CLOSE', 'close': 'CLOSE' };
 
   // Side menu only: the same words are also used on filters and cards.
   var MENU = { 'programs': 'PROGRAMS', 'all programs': 'PROGRAMS:all', 'in progress': 'PROGRAMS:progress', 'completed': 'PROGRAMS:done' };
