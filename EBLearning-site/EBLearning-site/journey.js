@@ -16,6 +16,7 @@
   // VOICE Today: four parts, one after the other.
   var PARTS = [["Today\u2019s Class", 'Join Today\u2019s Class', 'p6-a1'], ['Your Turn', 'Start Your Turn', 'p6-a2'], ['Learn By Yourself', 'Start Learn By Yourself', 'p6-a3'], ['Riya', 'Talk with Riya', 'p6-a4']];
   var now = PARTS[done], J = {
+    vMood: F === 'day0' || full ? 'celebrate' : done ? 'thumbsup' : 'wave', // Riya on the Today card
     badge: d1 ? 'Mon 12 Jan \u00b7 Day 1 of 40' : 'Fri 9 Jan',
     steps: early ? 0 : 1, testNote: F === 'ready' ? 'Open now' : 'Opens after your documents',
     voiceNote: d1 ? 'Day 1 of 40' : F === 'day0' ? 'Starts 12 Jan' : 'Day 0 is next',

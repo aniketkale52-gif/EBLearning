@@ -21,10 +21,10 @@
 .vh-wiz-top{display:flex;align-items:center;gap:20px;width:100%;max-width:720px;margin:0 auto}
 .vh-prog{flex:1;min-width:0}
 .vh-later{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid rgba(41,51,83,.12);border-radius:999px;background:#fff;font:600 14px/20px var(--font-sans);color:#293353;cursor:pointer}
-.vh-wiz-mid{flex:1;min-height:0;width:100%;max-width:720px;margin:0 auto;padding:12px 0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none;box-sizing:border-box}
+.vh-wiz-mid{flex:1;min-height:0;width:100%;max-width:720px;margin:0 auto;padding:12px 0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:none;box-sizing:border-box}
 .vh-wiz-mid::before,.vh-wiz-mid::after{content:"";margin:auto}
 .vh-ask{display:flex;align-items:center;gap:12px}
-.vh-ask img{flex:none;width:76px;height:auto}
+.vh-ask>img{flex:none;width:76px;height:auto}
 .vh-ask p{margin:0;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#F1EEFF;font:400 15px/21px var(--font-sans);color:#221F20}
 .vh-ask b{display:block;font-size:13px;line-height:18px;color:#5B43B5}
 .vh-wiz h1{margin:18px 0 0;font:600 30px/36px var(--font-heading);letter-spacing:-.01em;color:#221F20;text-wrap:balance}
@@ -44,7 +44,7 @@
 .vh-wiz-foot .eb-btn{min-width:180px}
 .is-phone>.vh-wiz{padding:14px 16px 20px}
 .is-phone .vh-wiz-top{gap:8px}
-.is-phone .vh-ask img{width:60px}
+.is-phone .vh-ask>img{width:60px}
 .is-phone .vh-wiz h1{margin-top:14px;font-size:24px;line-height:30px}
 .is-phone .vh-boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-inline:4px}
 .is-phone .vh-box{gap:8px;padding:10px}
@@ -163,11 +163,11 @@
 .vh-wiz-top>.vh-x{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#293353}
 /* leaving early: Riya asks from the band, her words in a bubble */
 .vh-leave .vh-pop-band{display:block}
-.vh-leave .vh-pop-band img{position:absolute;z-index:1;left:20px;bottom:4px;width:158px;height:auto}
+.vh-leave .vh-pop-band>img{position:absolute;z-index:1;left:20px;bottom:4px;width:158px;height:auto}
 .vh-leave-say{position:absolute;z-index:1;left:186px;right:24px;bottom:28px;margin:0;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#fff;box-shadow:0 14px 26px -14px rgba(29,36,59,.6);font:600 16px/22px var(--font-sans);color:#221F20;text-wrap:balance}
-.is-phone .vh-leave .vh-pop-band img{left:10px;width:138px}
+.is-phone .vh-leave .vh-pop-band>img{left:10px;width:138px}
 .is-phone .vh-leave-say{left:152px;right:16px}
-@media (max-width:350px){.is-phone .vh-leave .vh-pop-band img{left:6px;width:112px}.is-phone .vh-leave-say{left:122px;right:12px;bottom:18px;font-size:15px;line-height:20px;padding:10px 12px}}
+@media (max-width:350px){.is-phone .vh-leave .vh-pop-band>img{left:6px;width:112px}.is-phone .vh-leave-say{left:122px;right:12px;bottom:18px;font-size:15px;line-height:20px;padding:10px 12px}}
 /* ---- clickable flow (27 Dec) ---- */
 [data-pop]{display:none}
 /* A step always fits the window: only the middle scrolls, the buttons stay in view */

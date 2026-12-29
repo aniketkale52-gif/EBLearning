@@ -118,6 +118,7 @@
     var ask = w.querySelector('.vh-ask');
     ask.style.minHeight = ask.offsetHeight + 'px'; // a shorter line from Riya must not pull the title up
     w.dataset.state = state;
+    w.querySelector('.riya').replaceWith(next.querySelector('.riya'));
     swap(w.querySelector('.vh-ask p'), next.querySelector('.vh-ask p'));
     ['class', 'aria-label', 'data-go'].forEach(function (a) { mic.setAttribute(a, nextMic.getAttribute(a)); });
     mic.disabled = nextMic.disabled;

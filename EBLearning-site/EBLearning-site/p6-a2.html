@@ -10,13 +10,15 @@
 <link rel="stylesheet" href="voice-home.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
 </head>
 <body>
 <x-dc>
 <helmet><style>body{margin:0}</style></helmet>
 <x-import component-from-global-scope="EduBridge.Screen" device="mobile" style="width: 390px; min-height: 844px;"><div class="p6-ground is-phone" style="width: 390px; height: 844px;">
 <div class="vh-wiz"><div class="vh-wiz-top"><div class="vh-prog"><x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 4 }}" current="{{ 2 }}" label="Day 1"></x-import></div><button type="button" class="eb-icon-btn vh-x" aria-label="Finish later"><x-import component-from-global-scope="EduBridge.Icon" name="close" size="md"></x-import></button></div>
-<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="Riya"><p><b>Riya</b>Say it the way you did in class. You can start with “Hello, I’m…”</p></div>
+<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><span class="riya" data-mood="talk"><img src="riya/talk.webp" alt="Riya"></span><p><b>Riya</b>Say it the way you did in class. You can start with “Hello, I’m…”</p></div>
 <h1>Say hello and tell me your name</h1><p class="vh-sub">Your Turn · You speak, we listen.</p><div class="vh-write is-talk"><p class="vh-ghost">Your words will appear here.</p></div><div class="vh-talk"><button type="button" class="vh-mic" aria-label="Start talking"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /> </svg></button><b>Tap and start talking</b><small>Kannada or English, both are fine.</small></div></div>
 <div class="vh-wiz-foot has-quiet"><x-import component-from-global-scope="EduBridge.Button" variant="ghost" full-width="{{ true }}" size="lg">I can't talk right now</x-import></div></div></div>
 </div></x-import>

@@ -1694,10 +1694,10 @@ html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display:
 .vh-wiz-top{display:flex;align-items:center;gap:20px;width:100%;max-width:720px;margin:0 auto}
 .vh-prog{flex:1;min-width:0}
 .vh-later{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid rgba(41,51,83,.12);border-radius:999px;background:#fff;font:600 14px/20px var(--font-sans);color:#293353;cursor:pointer}
-.vh-wiz-mid{flex:1;min-height:0;width:100%;max-width:720px;margin:0 auto;padding:12px 0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none;box-sizing:border-box}
+.vh-wiz-mid{flex:1;min-height:0;width:100%;max-width:720px;margin:0 auto;padding:12px 0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:none;box-sizing:border-box}
 .vh-wiz-mid::before,.vh-wiz-mid::after{content:"";margin:auto}
 .vh-ask{display:flex;align-items:center;gap:12px}
-.vh-ask img{flex:none;width:76px;height:auto}
+.vh-ask>img{flex:none;width:76px;height:auto}
 .vh-ask p{margin:0;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#F1EEFF;font:400 15px/21px var(--font-sans);color:#221F20}
 .vh-ask b{display:block;font-size:13px;line-height:18px;color:#5B43B5}
 .vh-wiz h1{margin:18px 0 0;font:600 30px/36px var(--font-heading);letter-spacing:-.01em;color:#221F20;text-wrap:balance}
@@ -1717,7 +1717,7 @@ html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display:
 .vh-wiz-foot .eb-btn{min-width:180px}
 .is-phone>.vh-wiz{padding:14px 16px 20px}
 .is-phone .vh-wiz-top{gap:8px}
-.is-phone .vh-ask img{width:60px}
+.is-phone .vh-ask>img{width:60px}
 .is-phone .vh-wiz h1{margin-top:14px;font-size:24px;line-height:30px}
 .is-phone .vh-boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-inline:4px}
 .is-phone .vh-box{gap:8px;padding:10px}
@@ -1836,11 +1836,11 @@ html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display:
 .vh-wiz-top>.vh-x{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#293353}
 /* leaving early: Riya asks from the band, her words in a bubble */
 .vh-leave .vh-pop-band{display:block}
-.vh-leave .vh-pop-band img{position:absolute;z-index:1;left:20px;bottom:4px;width:158px;height:auto}
+.vh-leave .vh-pop-band>img{position:absolute;z-index:1;left:20px;bottom:4px;width:158px;height:auto}
 .vh-leave-say{position:absolute;z-index:1;left:186px;right:24px;bottom:28px;margin:0;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#fff;box-shadow:0 14px 26px -14px rgba(29,36,59,.6);font:600 16px/22px var(--font-sans);color:#221F20;text-wrap:balance}
-.is-phone .vh-leave .vh-pop-band img{left:10px;width:138px}
+.is-phone .vh-leave .vh-pop-band>img{left:10px;width:138px}
 .is-phone .vh-leave-say{left:152px;right:16px}
-@media (max-width:350px){.is-phone .vh-leave .vh-pop-band img{left:6px;width:112px}.is-phone .vh-leave-say{left:122px;right:12px;bottom:18px;font-size:15px;line-height:20px;padding:10px 12px}}
+@media (max-width:350px){.is-phone .vh-leave .vh-pop-band>img{left:6px;width:112px}.is-phone .vh-leave-say{left:122px;right:12px;bottom:18px;font-size:15px;line-height:20px;padding:10px 12px}}
 /* ---- clickable flow (27 Dec) ---- */
 [data-pop]{display:none}
 /* A step always fits the window: only the middle scrolls, the buttons stay in view */
@@ -2089,3 +2089,21 @@ body:has(.eb-topbar)::before {
 @keyframes d0-sound { from { transform: scaleY(0.25); } to { transform: scaleY(1.1); } }
 @keyframes d0-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes d0-step { from { opacity: 0; transform: translateX(calc(var(--way, 0) * 28px)); } }
+
+/* Riya's spot. The canvas is bigger than the spot, so a raised wing or a jump is never cut. */
+.riya { position: relative; display: block; flex: none; width: var(--riya, 92px); height: var(--riya, 92px); pointer-events: none; }
+.riya > canvas, .riya > img { position: absolute; left: -30%; bottom: -14%; width: 160%; height: 160%; max-width: none; }
+.riya > canvas { opacity: 0; }
+.riya > canvas.is-on { opacity: 1; }
+.riya > canvas.is-on + img { opacity: 0; }
+/* Beside her words: she fits inside the spot, because the box around her cuts off anything above it */
+.vh-ask .riya { --riya: 100px; }
+.is-phone .vh-ask .riya { --riya: 76px; }
+.vh-ask .riya > canvas, .vh-ask .riya > img { left: -16%; bottom: -10%; width: 132%; height: 132%; }
+.riya.vh-pop-riya { position: absolute; --riya: 146px; width: var(--riya); height: var(--riya); }
+.vh-leave .vh-pop-band .riya { --riya: 150px; position: absolute; z-index: 1; left: 24px; bottom: 6px; }
+.is-phone .vh-leave .vh-pop-band .riya { --riya: 124px; left: 16px; }
+@media (max-width: 350px) { .is-phone .vh-leave .vh-pop-band .riya { --riya: 100px; left: 12px; } }
+/* On the Today card */
+.eb-banner-riya.riya { position: absolute; height: var(--riya); width: var(--riya); bottom: 20%; --riya: 128px; -webkit-mask-image: none; mask-image: none; }
+.is-phone .eb-banner-riya.riya { left: 83%; --riya: 84px; }

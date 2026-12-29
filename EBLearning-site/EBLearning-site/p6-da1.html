@@ -10,13 +10,15 @@
 <link rel="stylesheet" href="voice-home.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
 </head>
 <body>
 <x-dc>
 <helmet><style>body{margin:0}</style></helmet>
 <x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 900px;"><div class="p6-ground" style="width: 1440px; height: 900px;">
 <div class="vh-wiz"><div class="vh-wiz-top"><div class="vh-prog"><x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 4 }}" current="{{ 1 }}" label="Day 1"></x-import></div><button type="button" class="vh-later">Finish later<x-import component-from-global-scope="EduBridge.Icon" name="close" size="sm"></x-import></button></div>
-<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="Riya"><p><b>Riya</b>You’re in! Say hello when Ms Kavya calls your name.</p></div>
+<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><span class="riya" data-mood="wave"><img src="riya/wave.webp" alt="Riya"></span><p><b>Riya</b>You’re in! Say hello when Ms Kavya calls your name.</p></div>
 <h1>Say hello in English</h1><p class="vh-sub">Today’s Class · 90 min</p><div class="vh-video vh-class"><span class="vh-live">Live</span><span class="vh-trainer" aria-hidden="true">MK</span><b>Ms Kavya, your trainer</b></div><div class="vh-batch"><i>PR</i><i>AN</i><i>SM</i><i>RK</i><span>You and 24 others are here</span></div></div>
 <div class="vh-wiz-foot has-quiet"><x-import component-from-global-scope="EduBridge.Button" variant="ghost" size="lg">Leave class</x-import><x-import component-from-global-scope="EduBridge.Button" variant="primary" size="lg" icon-after="arrowRight">Finish class</x-import></div></div></div>
 </div></x-import>
