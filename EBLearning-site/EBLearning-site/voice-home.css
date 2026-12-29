@@ -173,7 +173,7 @@
 /* A step always fits the window: only the middle scrolls, the buttons stay in view */
 .eb-screen .p6-ground:has(>.vh-wiz){height:var(--full)!important;min-height:0}
 .eb-screen .p6-ground.is-phone:has(>.vh-wiz){height:100dvh!important}
-html[data-open="riya"] [data-pop="riya"],html[data-open="leave"] [data-pop="leave"]{display:contents}
+html[data-open="riya"] [data-pop="riya"],html[data-open="leave"] [data-pop="leave"],html[data-open="video"] [data-pop="video"]{display:contents}
 .vh-wiz .vh-know{margin-top:22px;gap:18px}
 .vh-wiz .vh-know b{font-size:16px;line-height:22px}
 .vh-wiz .vh-know small{font-size:15px;line-height:21px}
@@ -211,3 +211,11 @@ html[data-open="riya"] [data-pop="riya"],html[data-open="leave"] [data-pop="leav
 .vh-day.is-today{border:2px solid #5B43B5;background:#F1EEFF;color:#4A3599}
 .vh-day.is-next{border:2px dashed #7F77DD;color:#4A3599}
 .vh-day:focus-visible{outline:3px solid #7F77DD;outline-offset:2px}
+/* the welcome video again, from the dashboard: for anyone who tapped "Watch later" */
+.vh-watch{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 12px;border:0;border-radius:14px;background:none;font:600 14px/20px var(--font-sans);color:#5B43B5;cursor:pointer}
+.vh-watch svg{width:18px;height:18px}
+.vh-watch small{font:400 14px/20px var(--font-sans);color:var(--content-secondary)}
+.vh-watch:hover{background:#F1EEFF}
+.vh-watch:focus-visible,.vh-film .p6-close:focus-visible{outline:3px solid #7F77DD;outline-offset:2px}
+.p6-modal.vh-film:not(.is-sheet){width:640px}
+.p6-ground .p6-modal.vh-film .vh-video{width:100%;margin:0;border-radius:28px 28px 0 0;box-shadow:none}

@@ -107,7 +107,7 @@
     if (name) { document.documentElement.dataset.open = name; cameFrom = document.activeElement; }
     else { delete document.documentElement.dataset.open; history.replaceState(null, '', location.pathname + location.search); }
     [].forEach.call(el.parentElement.children, function (c) { if (c !== el) c.inert = !!name; });
-    var f = name ? el.querySelector('.eb-btn-primary') : cameFrom;
+    var f = name ? el.querySelector('.eb-btn-primary, .vh-play') : cameFrom;
     if (f) f.focus();
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.dataset.open) popup(); });
