@@ -16,7 +16,7 @@
   // VOICE Today: four parts, one after the other.
   var PARTS = [["Today\u2019s Class", 'Join Today\u2019s Class', 'p6-a1'], ['Your Turn', 'Start Your Turn', 'p6-a2'], ['Learn By Yourself', 'Start Learn By Yourself', 'p6-a3'], ['Riya', 'Talk with Riya', 'p6-a4']];
   var now = PARTS[done], J = {
-    vMood: F === 'day0' || full ? 'celebrate' : done ? 'thumbsup' : 'wave', // Riya on the Today card
+    vMood: full ? 'celebrate' : 'wave', // Riya on the streak card
     badge: d1 ? 'Mon 12 Jan \u00b7 Day 1 of 40' : 'Fri 9 Jan',
     steps: early ? 0 : 1, testNote: F === 'ready' ? 'Open now' : 'Opens after your documents',
     voiceNote: d1 ? 'Day 1 of 40' : F === 'day0' ? 'Starts 12 Jan' : 'Day 0 is next',
@@ -24,15 +24,19 @@
     riyaSays: early ? 'Hi Priya, I\u2019m Riya. Your first class is on Monday. Want a 1-minute tour of your dashboard?' : full ? 'You did it, Priya! See you tomorrow at 4 pm.' : d1 ? 'Your batch is waiting, Priya. Shall we go?' : F === 'tested' ? 'Shall we do Day 0 together? It\u2019s only a few small steps.' : 'See you on Monday at 4 pm, Priya.',
     left: F === 'new' ? '3 things left' : '1 thing left', leftWhat: F === 'new' ? 'Consent, documents, face photo' : 'Add your face photo', profileGo: F === 'new' ? 'p6-g1' : 'SOON:The face photo screen comes next.',
     d1: full ? 'is-done' : d1 ? 'is-today' : 'is-next', calNote: full ? 'Your first tick! 1 of 1 classes so far.' : 'Your ticks start on Monday. Every class you join gets one.',
-    vBadge: d1 ? (full ? 'Day 1 done' : 'Day 1 of 40 \u00b7 ' + done + ' of 4 done') : 'Day 0 done',
+    vBadge: d1 ? (full ? 'Day 1 done' : 'Now \u00b7 ' + [90, 60, 60, 30][done] + ' min') : 'Day 0 done',
     vTitle: !d1 ? 'You\u2019re all set, Priya' : full ? 'What a first day, Priya' : done ? 'Continue: ' + now[0] : 'Your first class is live',
-    vText: !d1 ? 'Your first class is on Mon 12 Jan at 4 pm.' : full ? 'You came, you spoke, you did it. See you tomorrow at 4 pm.' : ['Ms Kavya and your batch are waiting for you.', 'You speak, we listen. Take it slow.', 'One short lesson to watch in your own time.', 'Tell me about your day.'][done],
+    vText: !d1 ? 'Your first class is on Mon 12 Jan at 4 pm.' : full ? 'You came, you spoke, you did it. See you tomorrow at 4 pm.' : ['Ms Kavya and your batch are waiting for you.', 'You speak, we listen. Take it slow.', 'Lesson 1: Saying hello. Watch it in your own time.', 'Tell me about your day.'][done],
     vCta: !d1 || full ? 'Back to EduBridge Home' : now[1], vGo: !d1 || full ? 'HOME' : now[2]
   };
+  // What each part of the day is about: [topic, words]. Sample words until the real task catalogue is connected.
+  var TOPICS = d4 ? [['Order a cup of tea', 'One tea, please. How much is it?'], ['Ask for your own tea', 'Can I have one tea, please?'], ['Lesson 4: Ordering tea', 'Here you go. That\u2019s ten rupees.'], ['Tell me about your day', 'What did you drink today?']]
+    : [['Say hello in English', 'Hello, I\u2019m Priya. I\u2019m from Hubballi.'], ['Say hello and tell me your name', 'Hello, I\u2019m Priya. I\u2019m happy to be here.'], ['Lesson 1: Saying hello', 'Nice to meet you, Priya!'], ['Tell me about your first day', 'How was your first day?']];
   PARTS.forEach(function (p, i) {
     var n = i + 1, state = !d1 ? 'later' : i < done ? 'done' : i === done ? 'now' : 'later';
-    J['e' + n] = state === 'done' ? 'is-done' : state === 'now' || (!d1 && !i) ? 'is-live' : i > 1 ? 'is-self' : '';
-    J['m' + n] = state === 'done' ? 'Done' : state === 'now' ? (i ? 'Next' : 'Live now') : !d1 && !i ? 'First class' : '';
+    J['p' + n] = TOPICS[i][0]; J['q' + n] = TOPICS[i][1];
+    J['e' + n] = state === 'done' ? 'is-done' : state === 'now' ? 'is-live is-now' : !d1 && !i ? 'is-live' : '';
+    J['m' + n] = state === 'done' ? 'Done' : state === 'now' ? (i ? 'Now' : 'Live now') : !i ? 'At 4 pm' : 'After ' + PARTS[i - 1][0];
     J['g' + n] = state === 'now' ? p[2] : 'SOON:' + (state === 'done' ? 'You\u2019ve done this one today.' : !d1 && !d4 ? 'Opens on Mon 12 Jan at 4 pm.' : 'Opens after ' + (PARTS[i - 1] || PARTS[0])[0] + '.');
   });
 
@@ -57,13 +61,17 @@
     J['a' + n] = 'Day ' + n + (st ? ', ' + (st === 'next' ? 'up next' : st) : '');
     J['t' + n] = st === 'today' ? 'VOICE' : 'SOON:' + (st === 'done' ? 'You\u2019ve done Day ' + n + '.' : n === 40 ? 'Day 40 is your Checkpoint with Riya.' : st === 'next' ? 'Day ' + n + ' opens at 4 pm on ' + (n === 1 ? 'Mon 12' : 'Tue 13') + ' Jan.' : 'Day ' + n + ' opens after Day ' + (n - 1) + '.');
   }
-  J.dayHead = !today ? 'Your first day' : 'Today\u2019s journey'; J.dayDate = d4 ? 'Day 4 \u00b7 Thu 15 Jan' : 'Day 1 \u00b7 Mon 12 Jan'; J.lesson = d4 ? 'Lesson 4 video' : 'Lesson 1 video';
+  J.dayHead = !today ? 'Your first day' : 'Your day';
+  J.dayCountText = !today ? 'Mon 12 Jan' : done + ' of 4 done';
+  // Streak: class days in a row, Monday to Friday. shortcut: a missed day isn't shown yet, add "Good to see you again" when real attendance comes in.
+  J.sTitle = days > 1 ? days + ' days in a row' : days ? 'Day 1 is lit!' : d1 ? 'Your streak starts today' : 'Your streak starts on Monday';
+  J.sText = days > 1 ? 'You\u2019re on fire, Priya!' : days ? 'What a start, Priya! Come back tomorrow to keep it going.' : d1 ? 'Finish your four parts to light up your first day.' : 'Come to class and light up your first day, Priya.';
   if (!d1 || full) { // nothing to start right now: say what comes next
     J.vBadge = d4 ? 'Day 4 of 40' : full ? 'Day 1 done' : 'Day 0 done';
     J.vTitle = d4 ? 'Up next: Today\u2019s Class' : full ? 'Up next: Day 2' : 'Up next: Day 1';
     J.vText = d4 ? 'Day 4 starts at 4 pm with Ms Kavya and your batch.' : full ? 'What a first day, Priya! See you tomorrow, Tue 13 Jan at 4 pm.' : 'Your first class is on Mon 12 Jan at 4 pm.';
     J.vCta = 'See your journey'; J.vGo = 'p6-v9';
   }
-  if (d4) { J.m1 = 'At 4 pm'; J.g1 = 'SOON:Today\u2019s Class opens at 4 pm.'; }
+  if (d4) { J.g1 = 'SOON:Today\u2019s Class opens at 4 pm.'; }
   window.J = Object.assign(J, home);
 })();

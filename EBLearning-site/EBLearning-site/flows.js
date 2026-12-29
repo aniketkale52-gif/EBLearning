@@ -50,7 +50,7 @@
     'p6-t3': [['finish later', 'HOME'], ['finish', 'p6-t4?flow=tested'], ['i’m not sure', 'p6-t4?flow=tested']],
     'p6-t4': [['go to my home', 'p6-06?flow=tested#riya'], ['finish later', 'HOME']],
     // VOICE. Day 0 itself is day0-*.html with its own script.
-    'p6-v8': [['edubridge home', 'HOME'], ['back to edubridge', 'HOME'], ['today', 'VOICE'], ['journey', 'p6-v9'], ['riya', 'SOON:Riya’s own page comes next.'], ['profile', 'SOON:The VOICE profile comes next.']],
+    'p6-v8': [['edubridge home', 'HOME'], ['back to edubridge', 'HOME'], ['nest', 'VOICE'], ['journey', 'p6-v9'], ['riya', 'SOON:Riya’s own page comes next.'], ['profile', 'SOON:The VOICE profile comes next.']],
     // VOICE Day 1
     'p6-a1': [['finish later', 'VOICE'], ['leave class', 'VOICE'], ['finish class', 'p6-v8?flow=day1a']],
     'p6-a2': [['finish later', 'VOICE'], ['start talking', 'p6-a2b'], ["i can't", 'VOICE']],
@@ -169,6 +169,7 @@
     setTimeout(function () { // after the screen has rendered
       if (location.hash === '#programme') showProgramme();
       sweepOnArrival();
+      var part = document.querySelector('.vh-part.is-live details'); if (part) part.open = true; // VOICE: the current part starts open
       if (/^#(riya|done)$/.test(location.hash)) popup(location.hash.slice(1)); // Riya's invite, or her cheer after Day 0
       var all = document.querySelectorAll(SEL);
       for (var i = 0; i < all.length; i++) if (targetFor(all[i])) all[i].style.cursor = 'pointer';
