@@ -12,6 +12,7 @@
     'day1c':  { name: 'VOICE Day 1 · lesson done',    home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Monday, Jan 12 7:55 PM'] },
     'day1d':  { name: 'VOICE Day 1 done',             home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Monday, Jan 12 8:30 PM'] },
     'day4':   { name: 'Already studying · Day 4',     home: 'p6-08', career: 'p6-c1', now: ['Good Morning', 'Thursday, Jan 15 11:52 AM'] },
+    'day4b':  { name: 'Day 4 · missed one class',    home: 'p6-08', career: 'p6-c1', now: ['Good Morning', 'Thursday, Jan 15 11:52 AM'] },
     'year3':  { name: 'Year 3 · Getting ready',       home: 'p6-08', career: 'p6-c3', now: ['Good Morning', 'Tuesday, Jun 10 11:52 AM'] },
     'seeker': { name: 'Job seeker',                   home: 'p6-08', career: 'p6-c4', now: ['Good Morning', 'Tuesday, Jun 10 11:52 AM'] }
   };
@@ -110,7 +111,7 @@
   }
   function soon(text) {
     var n = document.getElementById('soon');
-    if (!n) { n = document.createElement('p'); n.id = 'soon'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    if (!n) { n = document.createElement('p'); n.id = 'soon'; n.setAttribute('role', 'status'); (document.querySelector('dialog:modal') || document.body).appendChild(n); }
     n.textContent = text;
     clearTimeout(soon.timer); soon.timer = setTimeout(function () { n.remove(); }, 4000);
   }

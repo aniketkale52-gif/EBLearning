@@ -19,6 +19,7 @@
 .vh-dot svg{width:18px;height:18px;opacity:0}
 .is-done>.vh-dot svg{opacity:1}
 .vh-dots .is-done .vh-dot{border-color:#FFC93C;background:#FFD66B}
+.vh-dots .is-missed .vh-dot{border-style:solid;background:#E4E1EC;border-color:#E4E1EC}
 .vh-dots .is-today .vh-dot{border:2px solid #5B43B5;background:#F1EEFF}
 .vh-dots .is-today{color:#4A3599}
 .vh-dots .is-next .vh-dot{border:2px dashed #7F77DD}

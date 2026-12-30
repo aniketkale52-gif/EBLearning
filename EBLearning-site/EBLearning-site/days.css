@@ -1,0 +1,103 @@
+/* Journey: 40 days, one tile each, and the card that shows what is inside a day */
+voice-days{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 10px;padding-top:12px}
+.is-p1{--soft:#EFECFF;--mid:#CFC7F8;--ink:#4A3599}
+.is-p2{--soft:#FFF4D9;--mid:#FFDF93;--ink:#6B4A00}
+.is-p3{--soft:#E6F0FF;--mid:#BAD5FB;--ink:#234A85}
+.is-p4{--soft:#FBEAF6;--mid:#F2C6E4;--ink:#7A2F66}
+.vj-day{position:relative;display:grid;place-content:center;justify-items:center;min-width:0;height:58px;padding:0;box-sizing:border-box;border:1.5px solid #fff;border-radius:18px;background:#fff;box-shadow:0 10px 22px -18px rgba(29,36,59,.55),0 0 0 1px rgba(91,67,181,.07);color:#4A3599;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.vj-day b{font:600 17px/1 var(--font-sans);font-variant-numeric:tabular-nums}
+.vj-day.is-p2{border-color:var(--mid);background:var(--soft);color:var(--ink)}
+.vj-day:hover,.vj-day[aria-expanded="true"]{transform:translateY(-3px);border-color:var(--mid);box-shadow:0 18px 28px -18px rgba(74,53,153,.6)}
+.vj-day:focus-visible,.vj-pop button:focus-visible{outline:3px solid #7F77DD;outline-offset:2px}
+.vj-day.is-done{border-color:var(--mid);background:var(--soft)}
+.vj-ring{position:absolute;inset:0;margin:auto;width:40px;height:40px;rotate:-90deg}
+.vj-ring circle{stroke:rgba(91,67,181,.16)}
+.vj-ring circle+circle{stroke:#2F8F6B}
+.vj-day.is-today .vj-ring circle{stroke:rgba(255,255,255,.28)}
+.vj-day.is-today .vj-ring circle+circle{stroke:#fff}
+/* a missed day: quiet, never red */
+.vj-day.is-missed{border:1.5px solid #D9D5E8;background:#F6F5FA;box-shadow:none;color:#5D5866}
+/* what the marks mean */
+.vj-hint{grid-column:1/-1;margin:-10px 0 0;font:400 14px/21px var(--font-sans);color:var(--content-secondary)}
+.vj-key{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;margin:-4px 0 6px;padding:0;list-style:none;font:400 14px/22px var(--font-sans);color:var(--content-secondary)}
+.vj-key li{display:flex;align-items:center;gap:8px}
+.vj-key b{font-weight:600;color:var(--content-primary)}
+.vj-key .vj-check{position:static}
+.vj-key .vj-ring{position:static;margin:0;width:22px;height:22px}
+.vj-check{position:absolute;right:-7px;top:-7px;display:grid;place-items:center;width:22px;height:22px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#2F8F6B;color:#fff}
+.vj-check.is-gap{background:#625C78}
+.vj-check svg{width:13px;height:13px;stroke-width:3}
+.vj-day.is-today{z-index:1;border-color:#fff;background:linear-gradient(150deg,#5B43B5,#7F77DD);color:#fff;box-shadow:0 0 0 3px #CFC7F8,0 18px 28px -16px rgba(74,53,153,.8)}
+.vj-day.is-next{border:2px dashed #7F77DD}
+.vj-pill{position:absolute;top:-15px;left:50%;translate:-50%;padding:1px 10px;border:2px solid #fff;border-radius:999px;background:#FFD66B;font:600 13px/18px var(--font-sans);color:#5C4000}
+/* today, once she has come to class: opens to the right, so it never covers yesterday's tick */
+.vj-pill.is-in{left:-5px;translate:none;display:flex;align-items:center;gap:3px;padding:1px 9px 1px 6px;background:#2F8F6B;color:#fff}
+.vj-pill svg{width:12px;height:12px;stroke-width:3.4}
+/* the card */
+.vj-pop{position:absolute;inset:auto;z-index:20;margin:0;border:0;width:min(100%,372px);overflow:visible;padding:16px;box-sizing:border-box;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(91,67,181,.12),0 30px 60px -20px rgba(41,31,90,.5);font-family:var(--font-sans);color:var(--content-primary);pointer-events:none;scroll-margin:84px 0 24px;transform-origin:var(--arrow) 0}
+.vj-pop.is-up{transform-origin:var(--arrow) 100%}
+.vj-pop.is-kept,.vj-pop.has-go{pointer-events:auto}
+.vj-pop::before{content:"";position:absolute;left:clamp(16px,calc(var(--arrow) - 8px),calc(100% - 32px));top:-8px;width:16px;height:16px;rotate:45deg;border-radius:4px 0 0;background:#fff;box-shadow:-1px -1px 0 rgba(91,67,181,.12)}
+.vj-pop.is-up::before{top:auto;bottom:-8px;border-radius:0 0 4px;box-shadow:1px 1px 0 rgba(91,67,181,.12)}
+.vj-top{display:flex;align-items:center;gap:10px;min-height:28px;font:600 14px/20px var(--font-sans);color:var(--content-secondary)}
+.vj-top em{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:3px 12px;border-radius:999px;background:var(--soft);font-style:normal;color:var(--ink)}
+.vj-top em svg{width:14px;height:14px;stroke-width:3}
+.vj-top .is-done{background:#E4F5EC;color:#1F6B4F}
+.vj-top .is-missed{background:#625C78;color:#fff}
+.vj-x{display:none;place-items:center;width:44px;height:44px;margin:-8px -10px -8px -6px;padding:0;border:0;border-radius:50%;background:none;color:#293353;cursor:pointer}
+.is-kept .vj-x{display:grid}
+.vj-x svg{width:20px;height:20px}
+.vj-pop h3{margin:2px 0 8px;font:600 22px/28px var(--font-heading);letter-spacing:-.01em}
+.vj-say{position:relative;display:flex;align-items:center;min-height:82px;padding:10px 104px 10px 16px;box-sizing:border-box;border-radius:18px;background:linear-gradient(100deg,var(--soft),var(--mid));color:var(--ink)}
+.vj-say p{margin:0}
+.vj-say small{display:block;font:600 14px/20px var(--font-sans)}
+.vj-say :is(q,strong){display:block;margin-top:2px;font:600 17px/23px var(--font-heading);color:#293353;quotes:"“" "”";text-wrap:balance}
+.vj-say img{position:absolute;right:8px;bottom:0;width:86px;height:86px;object-fit:contain;object-position:bottom}
+.vj-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.vj-parts li{display:flex;align-items:center;gap:10px;min-width:0}
+.vj-parts li>span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.vj-parts .is-on>span{background:#2F8F6B;color:#fff}
+.vj-parts .is-on small{font-weight:600;color:#1F6B4F}
+.vj-parts em{display:none}
+.vj-parts svg{width:19px;height:19px}
+.vj-parts b{display:block;font-size:14px;line-height:18px;font-weight:600}
+.vj-parts small{display:block;font-size:14px;line-height:18px;color:var(--content-secondary)}
+.vj-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(41,51,83,.08);font-size:14px;line-height:20px;color:var(--content-secondary)}
+.vj-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:999px;background:linear-gradient(100deg,#293353,#5B43B5);font:600 16px/1 var(--font-sans);color:#fff;cursor:pointer}
+.vj-go svg{width:18px;height:18px}
+/* more than 4 parts: the card grows wider, not taller; more than 6: the parts take the quote's place */
+@media (min-width:640px){
+.vj-pop:has(.vj-parts li:nth-child(5)){width:min(100%,560px)}
+.vj-pop:has(.vj-parts li:nth-child(5)) .vj-parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vj-pop:has(.vj-parts li:nth-child(7)) .vj-say{display:none}
+}
+@media (max-width:639px){voice-days{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 7px}
+.vj-day{height:54px;border-radius:16px}
+.vj-ring{width:36px;height:36px}
+.vj-key{gap:6px 18px}
+/* phones: a drawer from the bottom */
+html:has(dialog.vj-pop:modal){overflow:hidden}
+.vj-pop:modal{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;overflow:auto;scrollbar-width:none;padding:26px 20px max(20px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;box-shadow:0 -20px 50px -20px rgba(41,31,90,.5)}
+.vj-pop:modal::before{left:50%;top:10px;translate:-50%;width:44px;height:5px;rotate:none;border-radius:999px;background:#D5CEF0;box-shadow:none}
+.vj-pop::backdrop{background:rgba(29,36,59,.45)}
+.vj-pop:modal .vj-x{display:grid}
+.vj-pop:modal h3{font-size:25px;line-height:31px}
+.vj-pop:modal .vj-parts{grid-template-columns:minmax(0,1fr);gap:0;margin-top:10px}
+.vj-pop:modal .vj-parts li{gap:14px;padding:11px 0}
+.vj-pop:modal .vj-parts li+li{border-top:1px solid rgba(41,51,83,.08)}
+.vj-pop:modal .vj-parts li>span{width:42px;height:42px;border-radius:14px}
+.vj-pop:modal .vj-parts li>div{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.vj-pop:modal .vj-parts b{font-size:16px;line-height:21px}
+.vj-pop:modal .vj-parts em{display:block;grid-column:1;font-style:normal;font-size:14px;line-height:19px;color:var(--content-secondary)}
+.vj-pop:modal .vj-parts small{grid-column:2;grid-row:1/3}
+.vj-pop:modal .vj-note{margin-top:4px}
+}
+@media (prefers-reduced-motion:no-preference){
+.vj-day{animation:p6-rise 480ms var(--p6-ease) calc(120ms + var(--row)*70ms) backwards}
+.vj-pop{animation:vj-in 180ms var(--p6-ease) backwards}
+@keyframes vj-in{from{opacity:0;transform:scale(.96)}}
+}
+@media (prefers-reduced-motion:reduce){.vj-day{transition:none}}
+@media (max-width:639px) and (prefers-reduced-motion:no-preference){.vj-pop:modal{animation:vj-up 300ms var(--p6-ease)}@keyframes vj-up{from{transform:translateY(100%)}}}
+/* smallest phones: open to the right, so it never covers yesterday's tick */
+@media (max-width:359px){.vj-pill{left:-3px;translate:none}}

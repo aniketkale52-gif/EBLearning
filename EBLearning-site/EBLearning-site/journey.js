@@ -1,6 +1,6 @@
 // What Home (p6-06) and VOICE Today (p6-v8) say at each point of the flow. Loaded after flows.js.
 (function () {
-  var F = window.flowId, d1 = /^day1/.test(F), d4 = F === 'day4', done = { day1a: 1, day1b: 2, day1c: 3, day1d: 4 }[F] || 0;
+  var F = window.flowId, d1 = /^day1/.test(F), d4 = /^day4/.test(F), done = { day1a: 1, day1b: 2, day1c: 3, day1d: 4 }[F] || 0;
   var desktop = /^p6-d/.test(location.pathname.split('/').pop());
   var HOME = {
     'new': { title: desktop ? 'Welcome to APEX' : 'Good morning, Priya', next: 'give your consent to open your first test.', cta: 'Give consent', go: 'p6-g1' },
@@ -42,12 +42,16 @@
 
   // Stats: every finished thing adds its minutes, minutes spoken and one star.
   var LOG = [[10, 2], [40, 8], [90, 3], [60, 6], [60, 0], [30, 5]]; // first test, Day 0, then the four parts of a day
+  // The register. came = the trainer marked her present in Today\u2019s Class; parts = which of the four she finished.
+  var ALL = [1, 1, 1, 1], ONE = { came: true, parts: ALL };
+  var log = F === 'day4b' ? [ONE, { came: false, parts: [0, 0, 1, 0] }, { came: true, parts: [1, 1, 1, 0] }] : d4 ? [ONE, ONE, ONE] : full ? [ONE] : [];
+  var came = log.filter(function (l) { return l.came; }).length, missed = log.length - came;
   var count = early ? 0 : F === 'tested' ? 1 : 2 + done, min = 0, spoke = 0;
   LOG.slice(0, count).forEach(function (l) { min += l[0]; spoke += l[1]; });
-  if (d4) { min += 3 * 240; spoke += 3 * 14; count += 12; } // three full days
-  var h = Math.floor(min / 60), days = d4 ? 3 : full ? 1 : 0, day0 = count > 1 && !days;
+  if (d4) log.forEach(function (l) { l.parts.forEach(function (on, i) { if (on) { min += LOG[i + 2][0]; spoke += LOG[i + 2][1]; count++; } }); });
+  var h = Math.floor(min / 60), days = log.length, day0 = count > 1 && !days;
   Object.assign(J, {
-    empty: count ? '' : 'is-empty', dayCount: days, days: day0 ? 'Day 0' : days, daysOf: day0 ? '' : '/40', daysLabel: day0 ? 'Done' : 'Days done',
+    empty: count ? '' : 'is-empty', dayCount: came, days: day0 ? 'Day 0' : came, daysOf: day0 ? '' : '/40', daysLabel: day0 ? 'Done' : 'Days in class',
     hours: h ? h + 'h ' + (min % 60) + 'm' : min + ' min', spoken: spoke, stars: count
   });
 
@@ -56,16 +60,18 @@
   J.jPct = days / 40 * 100;
   J.jSum = d4 || (d1 && !full) ? 'Day ' + next + ' of 40' : days ? days + ' of 40 days done' : 'Starts Mon 12 Jan';
   for (var n = 1; n <= 40; n++) {
-    var st = n <= days ? 'done' : n > next ? '' : today && !full ? 'today' : 'next';
+    var st = n <= days ? (log[n - 1].came ? 'done' : 'missed') : n > next ? '' : today && !full ? 'today' : 'next';
     J['j' + n] = st && 'is-' + st;
-    J['a' + n] = 'Day ' + n + (st ? ', ' + (st === 'next' ? 'up next' : st) : '');
-    J['t' + n] = st === 'today' ? 'VOICE' : 'SOON:' + (st === 'done' ? 'You\u2019ve done Day ' + n + '.' : n === 40 ? 'Day 40 is your Checkpoint with Riya.' : st === 'next' ? 'Day ' + n + ' opens at 4 pm on ' + (n === 1 ? 'Mon 12' : 'Tue 13') + ' Jan.' : 'Day ' + n + ' opens after Day ' + (n - 1) + '.');
+    J['a' + n] = 'Day ' + n + (st ? ', ' + ({ next: 'up next', done: 'you came', missed: 'missed class' }[st] || st) : '');
+    J['t' + n] = st === 'today' ? 'VOICE' : 'SOON:' + (st === 'done' || st === 'missed' ? 'You\u2019ve finished Day ' + n + '.' : n === 40 ? 'Day 40 is your Checkpoint with Riya.' : st === 'next' ? 'Day ' + n + ' opens at 4 pm on ' + (n === 1 ? 'Mon 12' : 'Tue 13') + ' Jan.' : 'Day ' + n + ' opens after Day ' + (n - 1) + '.');
   }
+  J.log = log.concat(today && !full ? [{ came: done > 0, today: true, parts: ALL.map(function (x, i) { return i < done ? 1 : 0; }) }] : []);
+  J.came = came; J.missed = missed;
   J.dayHead = !today ? 'Your first day' : 'Your day';
   J.dayCountText = !today ? 'Mon 12 Jan' : done + ' of 4 done';
-  // Streak: class days in a row, Monday to Friday. shortcut: a missed day isn't shown yet, add "Good to see you again" when real attendance comes in.
-  J.sTitle = days > 1 ? days + ' days in a row' : days ? 'Day 1 is lit!' : d1 ? 'Your streak starts today' : 'Your streak starts on Monday';
-  J.sText = days > 1 ? 'You\u2019re on fire, Priya!' : days ? 'What a start, Priya! Come back tomorrow to keep it going.' : d1 ? 'Finish your four parts to light up your first day.' : 'Come to class and light up your first day, Priya.';
+  // Streak: class days in a row, Monday to Friday.
+  J.sTitle = missed ? 'You\u2019re back, Priya!' : days > 1 ? days + ' days in a row' : days ? 'Day 1 is lit!' : d1 ? 'Your streak starts today' : 'Your streak starts on Monday';
+  J.sText = missed ? 'So good to see you again. Come today and keep it going.' : days > 1 ? 'You\u2019re on fire, Priya!' : days ? 'What a start, Priya! Come back tomorrow to keep it going.' : d1 ? 'Finish your four parts to light up your first day.' : 'Come to class and light up your first day, Priya.';
   if (!d1 || full) { // nothing to start right now: say what comes next
     J.vBadge = d4 ? 'Day 4 of 40' : full ? 'Day 1 done' : 'Day 0 done';
     J.vTitle = d4 ? 'Up next: Today\u2019s Class' : full ? 'Up next: Day 2' : 'Up next: Day 1';
