@@ -111,9 +111,9 @@
 
   /* Same course picture as the landing page (edubridgelearning-landing/site/shared/banner.css): short name, a few words, Riya's pose, two faded icons */
   var COURSE_ART = {
-    voice: ['VOICE', 'speak English', 'wave', 'mic', 'star'],
-    digital: ['AI:RISE', 'build with AI', 'think', 'lightning', 'trendUp'],
-    career: ['EDGE', 'get job-ready', 'happy', 'briefcase', 'award']
+    voice: ['VOICE', 'speak English', 'talk', 'mic', 'star'],
+    digital: ['AI:RISE', 'build with AI', 'laptop', 'lightning', 'trendUp'],
+    career: ['EDGE', 'get job-ready', 'thumbsup', 'briefcase', 'award']
   };
   function CourseCard(props) {
     var art = COURSE_ART[props.tone] || COURSE_ART.voice;
@@ -121,7 +121,7 @@
       h('div', { className: cx('eb-course-art', 'is-' + props.tone) },
         h(Icon, { name: art[3] }), h(Icon, { name: art[4] }),
         h('span', { className: 'eb-course-art-text', 'aria-hidden': 'true' }, h('b', null, art[0]), h('i', null, art[1])),
-        h('img', { src: 'img/riya/' + art[2] + '.webp', alt: '', width: 512, height: 380 }),
+        h('img', { src: 'img/riya/' + art[2] + '.webp', alt: '' }),
         props.tag ? h('span', { className: 'eb-pill' }, props.tag) : null),
       h('div', { className: 'eb-course-body' },
         props.programme ? h('span', { className: 'eb-course-year' }, props.programme) : null,
@@ -243,7 +243,7 @@
 
   function EmptyState(props) {
     return h('div', { className: 'eb-empty' },
-      h('span', { className: 'eb-empty-art' }, h(Icon, { name: props.icon || 'clock' })),
+      props.riya ? h('img', { className: 'eb-empty-riya', src: 'img/riya/' + props.riya + '.webp', alt: '' }) : h('span', { className: 'eb-empty-art' }, h(Icon, { name: props.icon || 'clock' })),
       h('h3', { className: 'eb-text-heading' }, props.title),
       props.text ? h('p', { className: 'eb-text-small' }, props.text) : null,
       props.action ? h(Button, { variant: 'secondary', onClick: props.onAction }, props.action) : null);
@@ -252,7 +252,7 @@
   var LOGO_SRC = '/_blob/472f2e904c0e5a2130e807ac18619d11.svg';
   /* EB Learning mark (EB + swoosh + Learning) from the official logo kit's Watermark file, for the collapsed sidebar. */
   var LOGO_MARK_SRC = 'data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA2OSA2NS4wOSI+CiAgCiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICMyMTFlMWY7CiAgICAgIH0KCiAgICAgIC5zdDEgewogICAgICAgIGZpbGw6ICMyOTMzNTM7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnPgogICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTU5LjA5LDM3LjQzbDEuODcsNS4yM3MtMzAuOTItMTEuNzQtNTYuNTUsNS44YzAsMCwyMS43MS0xOC41Miw1NC42OC0xMS4wMyIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTY0LjcyLDU0LjQybC0zLjY0LTcuODhzLTM1LjE4LTE1LjA2LTU2LjgxLDEuOTZjMCwwLDIzLjU5LTE2LjQ1LDYwLjQ1LDUuOTIiLz4KICA8L2c+CiAgPGc+CiAgICA8cG9seWdvbiBjbGFzcz0ic3QxIiBwb2ludHM9IjMyLjYgMzIuMDMgMTkuNjMgMzIuMDMgMTkuNjMgMTAuNjcgMzIuNiAxMC42NyAzMi42IDEzLjQ1IDIyLjU4IDEzLjQ1IDIyLjU4IDIwLjAxIDMxLjY3IDIwLjAxIDMxLjY3IDIyLjc4IDIyLjU4IDIyLjc4IDIyLjU4IDI5LjMxIDMyLjYzIDI5LjMxIDMyLjYgMzIuMDMiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNS4zNSwxMC43aDYuOTFjMS43Mi0uMDksMy40LjQ4LDQuNzEsMS42LDEuMTYsMS4wOCwxLjc5LDIuNiwxLjczLDQuMTguMDMsMS4wMi0uMjgsMi4wMy0uODcsMi44Ni0uNTguOC0xLjM5LDEuNDEtMi4zMiwxLjc1LDEuMTQuMjcsMi4xNC45NCwyLjgxLDEuODguNjkuOTUsMS4wNiwyLjA5LDEuMDQsMy4yNy4wNCwxLjYtLjY0LDMuMTMtMS44NCw0LjE3LTEuMzIsMS4xMi0zLjAyLDEuNjktNC43NCwxLjYxaC03LjQzVjEwLjdaTTM4LjMsMjAuMDRoMy42OGMxLC4wNSwxLjk4LS4yOSwyLjc0LS45NS42OC0uNjMsMS4wNS0xLjUzLDEuMDItMi40Ni4wNC0uOTMtLjM1LTEuODMtMS4wNi0yLjQ0LS44MS0uNjQtMS44My0uOTYtMi44Ni0uOWgtMy41NmwuMDMsNi43NVpNMzguMywyOS40Nmg0LjFjMS4wNS4wNSwyLjA4LS4yOCwyLjkxLS45NC43My0uNjEsMS4xMy0xLjUyLDEuMS0yLjQ3LjA0LS45NC0uMzMtMS44NS0xLTIuNTEtLjgtLjY4LTEuODQtMS4wMi0yLjg5LS45NWgtNC4yNWwuMDMsNi44N1oiLz4KICA8L2c+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTIuMzEsNTEuNjNoMS44OXYuNzFoLTMuMDR2LTQuNjZoMS4xNXYzLjk0WiIvPgogICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTE5LjEyLDUwLjc1aC0zLjMyYy4wMi4yNy4xMy40OC4zNC42NC4yLjE2LjQ1LjIzLjc2LjIzLjQzLDAsLjczLS4xNS45MS0uNDVoMS4yNGMtLjEzLjM2LS4zOC42NS0uNzYuODgtLjM3LjIzLS44My4zNC0xLjM3LjM0LS40NCwwLS44My0uMDgtMS4xOC0uMjQtLjM1LS4xNi0uNjItLjM4LS44MS0uNjctLjE5LS4yOS0uMjktLjYyLS4yOS0xcy4xLS43Mi4yOS0xLjAxYy4xOS0uMjkuNDYtLjUxLjgtLjY3LjM0LS4xNi43NC0uMjMsMS4xOS0uMjNzLjgyLjA4LDEuMTYuMjNjLjM0LjE1LjYxLjM2LjguNjQuMTkuMjguMjguNTkuMjguOTUsMCwuMTItLjAxLjI0LS4wMy4zNVpNMTcuOTcsNTAuMTljMC0uMjYtLjExLS40Ni0uMzItLjYxLS4yMS0uMTUtLjQ2LS4yMi0uNzctLjIyLS4yOSwwLS41My4wNy0uNzMuMjItLjIuMTUtLjMxLjM1LS4zNS42MWgyLjE3WiIvPgogICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTE5Ljk3LDQ5LjQ5Yy4xOC0uMjkuNDMtLjUxLjc1LS42Ny4zMS0uMTYuNjctLjIzLDEuMDUtLjIzLjM0LDAsLjY0LjA2Ljg5LjE3LjI1LjExLjQ2LjI1LjYxLjQydi0uNTNoMS4xNnYzLjdoLTEuMTZ2LS41NGMtLjE1LjE3LS4zNS4zMi0uNjEuNDMtLjI2LjExLS41Ni4xNy0uOS4xNy0uMzgsMC0uNzMtLjA4LTEuMDUtLjI0cy0uNTYtLjM5LS43NS0uNjhjLS4xOC0uMjktLjI3LS42My0uMjctMXMuMDktLjcuMjctLjk5Wk0yMy4xMSw0OS45MWMtLjExLS4xNi0uMjYtLjI5LS40NC0uMzctLjE5LS4wOS0uMzktLjEzLS42LS4xM3MtLjQxLjA0LS41OS4xM2MtLjE4LjA4LS4zMy4yMS0uNDQuMzctLjExLjE2LS4xNy4zNS0uMTcuNThzLjA2LjQyLjE3LjU4Yy4xMS4xNy4yNi4yOS40NC4zOHMuMzguMTMuNTkuMTMuNDEtLjA0LjYtLjEzLjMzLS4yMS40NC0uMzdjLjExLS4xNi4xNi0uMzYuMTYtLjU4cy0uMDUtLjQyLS4xNi0uNThaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjcuMjksNDguNzhjLjI0LS4xMi41MS0uMTkuODItLjE5di45OGgtLjNjLS4zNiwwLS42My4wNy0uODIuMjEtLjE4LjE0LS4yNy4zOC0uMjcuNzJ2MS44NGgtMS4xNXYtMy43aDEuMTV2LjY1Yy4xNS0uMjIuMzQtLjQuNTgtLjUyWiIvPgogICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTMyLjcxLDQ5LjAxYy4zMy4yOC41LjY3LjUsMS4xNnYyLjE3aC0xLjE1di0yLjA0YzAtLjI5LS4wOS0uNTItLjI3LS42OC0uMTgtLjE2LS40My0uMjQtLjc0LS4yNHMtLjU3LjA4LS43NS4yNGMtLjE4LjE2LS4yNy4zOC0uMjcuNjh2Mi4wNGgtMS4xNXYtMy43aDEuMTV2LjQ2Yy4xNS0uMTYuMzUtLjI5LjU5LS4zOC4yNC0uMDkuNS0uMTQuNzgtLjE0LjU0LDAsLjk4LjE0LDEuMzEuNDJaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQuMzgsNDguMDVjLS4xMy0uMS0uMi0uMjMtLjItLjM5cy4wNy0uMjkuMi0uMzljLjEzLS4xLjMtLjE2LjUtLjE2cy4zNy4wNS41LjE2Yy4xMy4xLjIuMjMuMi4zOXMtLjA3LjI5LS4yLjM5Yy0uMTMuMS0uMy4xNi0uNS4xNnMtLjM3LS4wNS0uNS0uMTZaTTM1LjQ1LDQ4LjY1djMuN2gtMS4xNXYtMy43aDEuMTVaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNNDAuNDIsNDkuMDFjLjMzLjI4LjUuNjcuNSwxLjE2djIuMTdoLTEuMTV2LTIuMDRjMC0uMjktLjA5LS41Mi0uMjctLjY4LS4xOC0uMTYtLjQzLS4yNC0uNzQtLjI0cy0uNTcuMDgtLjc1LjI0Yy0uMTguMTYtLjI3LjM4LS4yNy42OHYyLjA0aC0xLjE1di0zLjdoMS4xNXYuNDZjLjE1LS4xNi4zNS0uMjkuNTktLjM4LjI0LS4wOS41LS4xNC43OC0uMTQuNTQsMCwuOTguMTQsMS4zMS40MloiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik00NC42OSw0OC43NWMuMjYuMTEuNDYuMjUuNjEuNDJ2LS41M2gxLjE2djMuNzJjMCwuMzQtLjA5LjY1LS4yNS45Mi0uMTcuMjctLjQyLjQ4LS43Ni42NC0uMzQuMTYtLjc1LjI0LTEuMjMuMjQtLjY1LDAtMS4xOC0uMTItMS41OS0uMzctLjQxLS4yNC0uNjUtLjU4LS43LTFoMS4xNGMuMDYuMTcuMTkuMy4zOS40LjIuMS40NC4xNS43My4xNS4zMywwLC42LS4wOC44MS0uMjQuMjEtLjE2LjMxLS40MS4zMS0uNzR2LS41N2MtLjE1LjE3LS4zNS4zMi0uNjEuNDNzLS41Ni4xNy0uODkuMTdjLS4zOCwwLS43My0uMDgtMS4wNS0uMjRzLS41Ny0uMzktLjc1LS42OGMtLjE4LS4yOS0uMjctLjYzLS4yNy0xcy4wOS0uNy4yNy0uOTkuNDMtLjUxLjc1LS42N2MuMzEtLjE2LjY3LS4yMywxLjA1LS4yMy4zNCwwLC42NC4wNS44OS4xNlpNNDUuMTMsNDkuOTFjLS4xMS0uMTYtLjI2LS4yOS0uNDQtLjM3LS4xOS0uMDktLjM5LS4xMy0uNi0uMTNzLS40MS4wNC0uNTkuMTNjLS4xOC4wOC0uMzMuMjEtLjQ0LjM3cy0uMTcuMzUtLjE3LjU4LjA2LjQyLjE3LjU4LjI2LjI5LjQ0LjM4Yy4xOC4wOS4zOC4xMy41OS4xM3MuNDEtLjA0LjYtLjEzYy4xOS0uMDkuMzMtLjIxLjQ0LS4zN3MuMTYtLjM2LjE2LS41OC0uMDUtLjQyLS4xNi0uNThaIi8+CiAgPC9nPgo8L3N2Zz4=';
-  var RIYA_SRC = '/_blob/0d3c9cec72b8716544ced55e8ff11903.png';
+  var RIYA_SRC = 'img/riya/talk.webp';
   function Riya(props) {
     return h('div', { className: cx('eb-riya', props.size === 'sm' && 'eb-riya-sm') },
       h('span', { className: 'eb-riya-frame' }, h('img', { src: props.src || RIYA_SRC, alt: props.says ? '' : 'Riya the owl' })),
@@ -390,7 +390,7 @@
 
 
   /* ---------- DS5 brand layer (19 Dec): the bridge curve from the EB Learning logo ---------- */
-  var RIYA_SM = '/_blob/c1c8db13eec1cbc6dd39bf530fb9d2c2.webp'; /* 240px WebP, 10 KB: cards use this, never the 231 KB PNG */
+  var RIYA_SM = 'img/riya/talk.webp';
   /* Drawn on a 400x200 box and stretched to the card. Upper edge = the logo's navy swoosh, lower edge = its charcoal swoosh. */
   var BAND_TOP = 'M0 200 C110 128 250 100 400 104';
   var BAND_LOW = 'M400 140 C255 132 120 152 0 200';
@@ -471,7 +471,7 @@
   }
   /* Riya sits between the two ribbons: ribbon 1 behind her, ribbon 2 in front of her feet. */
   function riyaOnBridge(props) {
-    return props.riya === false ? null : h('img', { className: 'eb-banner-riya', src: RIYA_SM, alt: '', width: 120, height: 97, decoding: 'async' });
+    return props.riya === false ? null : h('img', { className: 'eb-banner-riya', src: RIYA_SM, alt: '', decoding: 'async' });
   }
 
   /* CourseBanner: Aniket's sketch. Badges, course name, description; Riya sits between the two bridge ribbons. No icons, no button. */
@@ -506,7 +506,7 @@
   function RiyaGuide(props) {
     return h('section', { className: cx('eb-frame', 'eb-guide', props.className), 'aria-label': 'Riya suggests' },
       h('div', { className: 'eb-frame-body eb-guide-body' },
-        h('img', { className: 'eb-guide-riya', src: RIYA_SM, alt: '', width: 120, height: 97, decoding: 'async' }),
+        h('img', { className: 'eb-guide-riya', src: RIYA_SM, alt: '', decoding: 'async' }),
         h('div', { className: 'eb-guide-main' },
           h('span', { className: 'eb-guide-name' }, 'Riya'),
           h('p', { className: 'eb-guide-says' }, props.says),

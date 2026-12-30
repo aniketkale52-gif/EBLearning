@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="p6.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -19,7 +21,7 @@
 <div class="p6-mscroll">
 <section class="eb-brand-card eb-hero is-voice p6-hero" aria-label="Today">
 <x-import component-from-global-scope="EduBridge.BridgeBand" part="upper"></x-import>
-<img class="eb-banner-riya" src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="" width="120" height="97">
+<span class="riya eb-banner-riya" data-mood="wave"><img src="riya/wave.webp" alt=""></span>
 <x-import component-from-global-scope="EduBridge.BridgeBand" part="lower"></x-import>
 <div class="eb-banner-body">
 <div class="eb-banner-badges"><span class="eb-pill eb-pill-glass">Fri 9 Jan</span></div>
@@ -54,6 +56,7 @@
 <span class="p6-grabber"></span>
 <div class="eb-brand-card is-voice p6-modal-band">
 <x-import component-from-global-scope="EduBridge.BridgeBand"></x-import>
+<span class="riya eb-banner-riya" data-mood="talk"><img src="riya/talk.webp" alt=""></span>
 <div class="p6-modal-band-body"><div class="eb-banner-badges"><span class="eb-pill eb-pill-glass">Year 1</span><span class="eb-pill eb-pill-glass">Starts 12 Jan</span></div>
 <h2>VOICE · Spoken English</h2></div>
 <button type="button" class="p6-close" aria-label="Close"><x-import component-from-global-scope="EduBridge.Icon" name="close" size="sm"></x-import></button>

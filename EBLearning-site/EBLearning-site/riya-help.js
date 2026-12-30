@@ -1,6 +1,6 @@
-// Riya in the bottom right corner of the VOICE desktop pages: says hello when the Nest opens, then waits to be asked.
+// Riya in the bottom right corner of the desktop pages: says hello once per visit, and every time the Nest opens.
 document.addEventListener('DOMContentLoaded', function () {
-  var onJourney = /p6-dv9/.test(location.pathname), timer, seen;
+  var page = location.pathname, onNest = /p6-dv8/.test(page), onJourney = /p6-dv9/.test(page), onHome = /p6-d0/.test(page), timer, seen;
   try { seen = sessionStorage.getItem('riya-hello'); } catch (e) {}
 
   var box = document.createElement('aside');
@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '<button type="button" class="rh-x" aria-label="Hide Riya’s message"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
       '<p role="status"><b></b><span></span></p>' +
       '<div class="rh-asks">' +
-        '<button type="button" data-now>What do I do now?</button>' +
-        (onJourney ? '' : '<button type="button" data-go="p6-v9">I missed a class</button>') +
+        '<button type="button" ' + (onNest || onJourney || onHome ? 'data-now' : 'data-go="HOME"') + '>What do I do now?</button>' +
+        (!onNest && !(onHome && /^day/.test(window.flowId)) ? '' : '<button type="button" data-go="p6-v9">I missed a class</button>') +
         '<button type="button" data-go="SOON:I can’t chat here yet. That’s coming next!">Ask me something else</button>' +
       '</div>' +
     '</div>' +
@@ -60,16 +60,18 @@ document.addEventListener('DOMContentLoaded', function () {
     try { sessionStorage.setItem('riya-hello', '1'); } catch (e) {}
   }
   show(false);
-  if (!seen || !onJourney) setTimeout(hello, 1500);
+  if (!seen || onNest) setTimeout(hello, 1500);
 
   riya.addEventListener('click', function () { show(asks.hidden, 'What do you need?', 'Pick one and I’ll help you.', asks.hidden); });
   box.querySelector('.rh-x').addEventListener('click', function () { show(false); riya.focus(); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !say.hidden) { show(false); riya.focus(); } });
   document.addEventListener('click', function (e) { if (!say.hidden && !box.contains(e.target)) show(false); });
-  box.querySelector('[data-now]').addEventListener('click', function () {
+  box.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-now]')) return;
     if (onJourney) { location.href = 'p6-v8' + location.search; return; }
-    var part = document.querySelector('.vh-part.is-live');
+    var part = document.querySelector('.vh-part.is-live'), next = document.querySelector('.p6-next');
     show(false);
+    if (next) { window.scrollTo({ top: 0, behavior: 'smooth' }); next.focus({ preventScroll: true }); return; }
     if (!part) return window.scrollTo({ top: 0, behavior: 'smooth' }); // nothing is live: the banner on top says what's next
     part.querySelector('details').open = true;
     part.querySelector('summary').focus({ preventScroll: true });

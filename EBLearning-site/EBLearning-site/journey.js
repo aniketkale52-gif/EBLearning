@@ -3,14 +3,14 @@
   var F = window.flowId, d1 = /^day1/.test(F), d4 = /^day4/.test(F), done = { day1a: 1, day1b: 2, day1c: 3, day1d: 4 }[F] || 0;
   var desktop = /^p6-d/.test(location.pathname.split('/').pop());
   var HOME = {
-    'new': { title: desktop ? 'Welcome to APEX' : 'Good morning, Priya', next: 'give your consent to open your first test.', cta: 'Give consent', go: 'p6-g1' },
-    ready: { title: 'Your first test is open', next: 'take your first test. You can\u2019t fail it.', cta: 'Start my first test', go: 'p6-t1' },
-    tested: { title: 'First test done', next: 'finish Day 0 with Riya before your first class.', cta: 'Start Day 0', go: 'OPEN:riya' },
-    day0: { title: 'You\u2019re ready for Monday', next: 'join Today\u2019s Class on Mon 12 Jan at 4 pm.', cta: 'Open VOICE', go: 'VOICE' },
-    day1: { title: 'Your first class starts now', next: 'join Ms Kavya and your batch.', cta: 'Open VOICE', go: 'VOICE' },
-    day1d: { title: 'Day 1 done', next: 'come back tomorrow at 4 pm for Day 2.', cta: 'Open VOICE', go: 'VOICE' }
+    'new': { mood: 'wave', title: desktop ? 'Welcome to APEX' : 'Good morning, Priya', next: 'give your consent to open your first test.', cta: 'Give consent', go: 'p6-g1' },
+    ready: { mood: 'thumbsup', title: 'Your first test is open', next: 'take your first test. You can\u2019t fail it.', cta: 'Start my first test', go: 'p6-t1' },
+    tested: { mood: 'celebrate', title: 'First test done', next: 'finish Day 0 with Riya before your first class.', cta: 'Start Day 0', go: 'OPEN:riya' },
+    day0: { mood: 'happy', title: 'You\u2019re ready for Monday', next: 'join Today\u2019s Class on Mon 12 Jan at 4 pm.', cta: 'Open VOICE', go: 'VOICE' },
+    day1: { mood: 'talk', title: 'Your first class starts now', next: 'join Ms Kavya and your batch.', cta: 'Open VOICE', go: 'VOICE' },
+    day1d: { mood: 'celebrate', title: 'Day 1 done', next: 'come back tomorrow at 4 pm for Day 2.', cta: 'Open VOICE', go: 'VOICE' }
   };
-  var home = HOME[F] || (d1 ? { title: 'Day 1 is going well', next: 'pick up where you left off in VOICE.', cta: 'Open VOICE', go: 'VOICE' } : HOME['new']);
+  var home = HOME[F] || (d1 ? { mood: 'thumbsup', title: 'Day 1 is going well', next: 'pick up where you left off in VOICE.', cta: 'Open VOICE', go: 'VOICE' } : HOME['new']);
   var early = F === 'new' || F === 'ready', full = F === 'day1d';
 
   // VOICE Today: four parts, one after the other.

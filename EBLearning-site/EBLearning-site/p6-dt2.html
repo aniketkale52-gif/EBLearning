@@ -10,13 +10,15 @@
 <link rel="stylesheet" href="voice-home.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
 </head>
 <body>
 <x-dc>
 <helmet><style>body{margin:0}</style></helmet>
 <x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 900px;"><div class="p6-ground" style="width: 1440px; height: 900px;">
 <div class="vh-wiz"><div class="vh-wiz-top"><button type="button" class="eb-icon-btn vh-back" aria-label="Back"><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="md"></x-import></button><div class="vh-prog"><x-import component-from-global-scope="EduBridge.ProgressBar" steps="{{ 3 }}" current="{{ 2 }}" label="First test"></x-import></div><button type="button" class="vh-later">Finish later<x-import component-from-global-scope="EduBridge.Icon" name="close" size="sm"></x-import></button></div>
-<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="Riya"><p><b>Riya</b>Take your time. I’m listening.</p></div>
+<div class="vh-panel"><div class="vh-wiz-mid"><div class="vh-ask"><span class="riya" data-mood="idle"><img src="riya/idle.webp" alt=""></span><p><b>Riya</b>Take your time. I’m listening.</p></div>
 <h1>Tell me about your college</h1><p class="vh-sub">Any answer is a good answer.</p><div class="vh-stage"><p class="vh-heard"><small>You</small>My college is in Mandya. I am in the first year.</p><div class="vh-wave" aria-hidden="true"><i style="height: 10px;"></i><i style="height: 18px;"></i><i style="height: 26px;"></i><i style="height: 14px;"></i><i style="height: 32px;"></i><i style="height: 22px;"></i><i style="height: 12px;"></i><i style="height: 28px;"></i><i style="height: 36px;"></i><i style="height: 20px;"></i><i style="height: 14px;"></i><i style="height: 30px;"></i><i style="height: 24px;"></i><i style="height: 16px;"></i><i style="height: 34px;"></i><i style="height: 22px;"></i><i style="height: 12px;"></i><i style="height: 26px;"></i><i style="height: 18px;"></i><i style="height: 30px;"></i><i style="height: 14px;"></i><i style="height: 22px;"></i><i style="height: 28px;"></i><i style="height: 16px;"></i></div><button type="button" class="vh-mic is-on" aria-label="I’m done talking"><i></i></button><p>I’m listening…</p><small>Tap when you’re done.</small></div></div>
 <div class="vh-wiz-foot has-quiet"><x-import component-from-global-scope="EduBridge.Button" variant="ghost" size="lg">I can’t talk right now</x-import><x-import component-from-global-scope="EduBridge.Button" variant="primary" size="lg" icon-after="arrowRight">Next</x-import></div></div></div>
 </div></x-import>

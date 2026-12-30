@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="p6.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
+<link rel="stylesheet" href="riya-help.css">
+<script src="riya-help.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -23,7 +27,7 @@
 <p>APEX · Year 1 <span class="eb-pill eb-pill-success">Free for you</span></p></header>
 <div class="p6-psec" data-in="overview progress"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>In progress</h2></div>
-<div data-stage="day0"><x-import component-from-global-scope="EduBridge.EmptyState" icon="clock" title="Nothing in progress yet" text="VOICE starts on Mon 12 Jan. It will show here from your first class."></x-import></div><div data-stage="day4"><div class="p6-courses"><div class="p6-shimmer"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ progress }}" action="Continue"></x-import></div></div></div>
+<div data-stage="day0"><x-import component-from-global-scope="EduBridge.EmptyState" riya="read" title="Nothing in progress yet" text="VOICE starts on Mon 12 Jan. It will show here from your first class."></x-import></div><div data-stage="day4"><div class="p6-courses"><div class="p6-shimmer"><x-import component-from-global-scope="EduBridge.CourseCard" programme="Year 1" title="VOICE · Spoken English" description="Speak English with confidence, with a trainer and your batch." duration="40 days · 4 h a day" place="Batch of 25" tag="In progress" tone="voice" progress="{{ progress }}" action="Continue"></x-import></div></div></div>
 </x-import></div>
 <div class="p6-psec" data-in="overview"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>Coming up</h2><a class="p6-link" href="#" aria-label="All programs">View all<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a></div>
@@ -35,11 +39,10 @@
 </x-import></div>
 <div class="p6-psec" data-in="overview done"><x-import component-from-global-scope="EduBridge.GlassFrame">
 <div class="p6-head"><h2>Completed</h2></div>
-<x-import component-from-global-scope="EduBridge.EmptyState" icon="award" title="Your finished programs will show here" text="VOICE Year 1 will be the first one."></x-import>
+<x-import component-from-global-scope="EduBridge.EmptyState" riya="celebrate" title="Your finished programs will show here" text="VOICE Year 1 will be the first one."></x-import>
 </x-import></div>
 </div>
 </div>
-<button class="p6-fab" aria-label="Chat with Riya"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt=""></button>
 </div></x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>

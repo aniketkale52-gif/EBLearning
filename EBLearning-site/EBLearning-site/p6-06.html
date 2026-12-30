@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="voice-home.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya-help.css">
 <link rel="stylesheet" href="riya/riya.css">
 <script src="riya/riya.js" defer></script>
 </head>
@@ -22,7 +23,7 @@
 <div class="p6-mscroll">
 <section class="eb-brand-card eb-hero is-voice p6-hero" aria-label="Today">
 <x-import component-from-global-scope="EduBridge.BridgeBand" part="upper"></x-import>
-<img class="eb-banner-riya" src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="" width="120" height="97">
+<span class="riya eb-banner-riya" data-mood="{{ mood }}"><img src="riya/wave.webp" alt=""></span>
 <x-import component-from-global-scope="EduBridge.BridgeBand" part="lower"></x-import>
 <div class="eb-banner-body">
 <div class="eb-banner-badges"><span class="eb-pill eb-pill-glass">{{ badge }}</span></div>
@@ -55,7 +56,7 @@
 <span class="p6-avatar">PR</span><span class="p6-ring-pill">80%</span></div><span class="p6-mprofile-text"><b>Your profile</b><span>{{ left }}: {{ leftWhat }}</span><span class="p6-steps" data-when="new"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p6-steps" data-when="ready tested day0 day1 day1a day1b day1c day1d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span><span class="p6-arrow"><x-import component-from-global-scope="EduBridge.Icon" name="arrowRight" size="sm"></x-import></span></button>
 </x-import><x-import component-from-global-scope="EduBridge.RiyaGuide" says="{{ riyaSays }}" chips="{{ riyaChips }}"></x-import></div>
 <div class="p6-mnav"><x-import component-from-global-scope="EduBridge.AppNav" device="mobile" items="{{ navTabs }}" current="home"></x-import></div>
-<button class="p6-fab is-phone" aria-label="Chat with Riya"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt=""></button>
+<button class="p6-fab is-phone rh-riya" aria-label="Chat with Riya" data-go="SOON:I can’t chat here yet. That’s coming next!"><span class="riya"><img src="riya/idle.webp" alt=""></span></button>
 <div data-pop="riya"><div class="p6-scrim"></div>
 <div class="p6-modal vh-pop is-sheet" role="dialog" aria-modal="true" aria-labelledby="vh-pop-t">
 <div class="eb-brand-card is-voice p6-modal-band vh-pop-band"><span class="riya vh-pop-riya" data-mood="wave"><img src="riya/wave.webp" alt="Riya, your owl buddy"></span>

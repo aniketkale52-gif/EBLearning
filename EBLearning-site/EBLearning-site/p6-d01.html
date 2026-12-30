@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="p6.css">
 <script src="ds/edubridge5/components/bundle.js"></script>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
+<link rel="stylesheet" href="riya-help.css">
+<script src="riya-help.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -22,7 +26,7 @@
 <div class="p6-center">
 <section class="eb-brand-card eb-hero is-voice p6-hero" aria-label="Today">
 <x-import component-from-global-scope="EduBridge.BridgeBand" part="upper"></x-import>
-<img class="eb-banner-riya" src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt="" width="120" height="97">
+<span class="riya eb-banner-riya" data-mood="talk"><img src="riya/talk.webp" alt=""></span>
 <x-import component-from-global-scope="EduBridge.BridgeBand" part="lower"></x-import>
 <div class="eb-banner-body">
 <div class="eb-banner-badges"><span class="eb-pill eb-pill-glass">Thu 15 Jan · Day 4 of 40</span></div>
@@ -71,7 +75,6 @@
 </x-import></div>
 </div>
 </div>
-<button class="p6-fab" aria-label="Chat with Riya"><img src="/_blob/a4a2bf768a5dd202613903d2e2603f78.webp" alt=""></button>
 </div></x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>

@@ -579,3 +579,15 @@ html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display:
 .is-phone .p6-psec .p6-courses > *, .is-phone .p6-psec .p6-courses .eb-course { flex: none; width: 100%; }
 .p6-views a { flex: 1 1 auto; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font: 600 14px/18px var(--font-sans); color: var(--content-secondary); text-decoration: none; white-space: nowrap; }
 .p6-views a[aria-current="page"] { background: var(--navy-800); color: #fff; }
+
+/* ===== Purple Riya (30 Dec) ===== */
+.p6-hero .eb-banner-riya.riya { --riya: 128px; width: var(--riya); left: 86%; bottom: 26%; }
+.is-phone .p6-hero .eb-banner-riya.riya { --riya: 82px; left: calc(100% - 66px); bottom: 36%; }
+.su-course .su-course-riya.riya { --riya: calc(var(--band) * 0.66); width: var(--riya); bottom: 22%; }
+.cr-q-who .riya { --riya: 64px; margin-right: 12px; }
+.cr-done .riya { --riya: 116px; margin: 20px 0 8px; }
+.eb-empty-riya { height: 128px; width: auto; }
+.p6-fab.rh-riya { position: fixed; width: 72px; height: 72px; scale: 0.84; transform-origin: 100% 100%; overflow: visible; }
+.p6-fab.rh-riya img { transform: none; }
+.p6-modal-band .eb-banner-riya.riya { --riya: 96px; width: var(--riya); left: 76%; bottom: 22%; }
+.is-sheet .p6-modal-band .eb-banner-riya.riya { --riya: 52px; left: 89%; bottom: 16%; }
