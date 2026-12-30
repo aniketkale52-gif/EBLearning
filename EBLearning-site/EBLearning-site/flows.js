@@ -3,7 +3,7 @@
   var FLOWS = {
     // One learner's story, step by step. now = greeting, day and time in the top bar (demo time, so it matches the screens).
     'new':    { name: 'New learner · just signed up', home: 'p6-06', career: 'p6-c1', now: ['Good Morning', 'Friday, Jan 9 10:15 AM'] },
-    'ready':  { name: 'Documents added',              home: 'p6-06', career: 'p6-c1', now: ['Good Morning', 'Friday, Jan 9 10:30 AM'] },
+    'ready':  { name: 'Consent given',                home: 'p6-06', career: 'p6-c1', now: ['Good Morning', 'Friday, Jan 9 10:30 AM'] },
     'tested': { name: 'First test done',              home: 'p6-06', career: 'p6-c1', now: ['Good Morning', 'Friday, Jan 9 11:10 AM'] },
     'day0':   { name: 'VOICE Day 0 done',             home: 'p6-06', career: 'p6-c1', now: ['Good Morning', 'Friday, Jan 9 11:52 AM'] },
     'day1':   { name: 'VOICE Day 1 · class is live',  home: 'p6-06', career: 'p6-c1', now: ['Good Afternoon', 'Monday, Jan 12 3:58 PM'] },
@@ -42,9 +42,8 @@
     'p6-dr05': [['verify', 'p6-dr06']],
     'p6-dr06': [['continue', 'p6-dr07'], ['take a photo', 'p6-dr07'], ['choose from', 'p6-dr07'], ["i don't have it", 'p6-dr07']],
     'p6-dr07': [['verify and go', 'HOME']],
-    // consent, documents, first test
-    'p6-g1': [['continue', 'p6-g2'], ['finish later', 'HOME']],
-    'p6-g2': [['continue', 'p6-t1?flow=ready'], ['add them later', 'HOME'], ['finish later', 'HOME']],
+    // consent, first test (college ID or marks memo is taken at sign up)
+    'p6-g1': [['continue', 'p6-t1?flow=ready'], ['finish later', 'HOME']],
     'p6-t1': [['start', 'p6-t2'], ['take it later', 'HOME'], ['finish later', 'HOME']],
     'p6-t2': [['next', 'p6-t3'], ['i’m done', 'p6-t3'], ['i can’t', 'p6-t3'], ['finish later', 'HOME']],
     'p6-t3': [['finish later', 'HOME'], ['finish', 'p6-t4?flow=tested'], ['i’m not sure', 'p6-t4?flow=tested']],
