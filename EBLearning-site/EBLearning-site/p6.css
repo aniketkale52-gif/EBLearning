@@ -69,8 +69,8 @@
 .p6-dt small { font-size: 12px; line-height: 16px; color: var(--content-secondary); }
 .p6-dt-mark { margin-top: 6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1.5px dashed rgba(41, 51, 83, 0.22); }
 .p6-dt.is-done .p6-dt-mark { border: 0; background: #e3f5ea; color: #1f8a4c; }
-.p6-dt.is-today { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
-.p6-dt.is-today small { color: rgba(255, 255, 255, 0.75); }
+.p6-dt.is-today { background: linear-gradient(150deg, #5B43B5, #7F77DD); border-color: transparent; background-origin: border-box; color: #fff; } /* same as today on the 40 days page */
+.p6-dt.is-today small { color: #fff; }
 .p6-dt.is-today .p6-dt-mark { border: 0; background: var(--gold-300); }
 .p6-dt.is-next { border: 1.5px solid var(--violet-600); background: #f2f1fc; }
 .p6-dt.is-next .p6-dt-mark { border-color: var(--violet-600); }
