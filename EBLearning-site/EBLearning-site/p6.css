@@ -583,6 +583,7 @@ html[data-programs]:not([data-programs="overview"]) .p6-psec .p6-head { display:
 /* ===== Purple Riya (30 Dec) ===== */
 .p6-hero .eb-banner-riya.riya { --riya: 128px; width: var(--riya); left: 86%; bottom: 26%; }
 .is-phone .p6-hero .eb-banner-riya.riya { --riya: 82px; left: calc(100% - 66px); bottom: 36%; }
+.is-phone .p6-hero .eb-banner-riya.riya[data-mood=celebrate] { --riya: 64px; left: calc(100% - 54px); } /* open wings: keep them off the words */
 .su-course .su-course-riya.riya { --riya: calc(var(--band) * 0.66); width: var(--riya); bottom: 22%; }
 .cr-q-who .riya { --riya: 64px; margin-right: 12px; }
 .cr-done .riya { --riya: 116px; margin: 20px 0 8px; }

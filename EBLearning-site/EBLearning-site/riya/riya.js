@@ -149,7 +149,7 @@ window.Riya = (cv, { files = n => `parts/${n}.webp`, start = 'idle', all = true,
     if (n !== mood && /^fly/.test(n) && /^fly/.test(mood)) { await load('hover'); if (wanted !== n) return; was = mood; tw = t0; change = 0; mood = 'hover'; t0 = 0; await new Promise(r => setTimeout(r, 420)); if (wanted !== n) return; }   // she turns round through the front
     await load(n); if (wanted !== n || (mood === n && !was && clock > .1 && !NEXT[n])) return; if (mood !== n) { was = mood; tw = t0; change = 0; } mood = n; t0 = 0; api.onmood(n); };
   api.look = (x, y) => { point = x == null ? null : [clamp(x, -1, 1), clamp(y, -1, 1)]; };
-  function fit() { const d = min(devicePixelRatio || 1, 2), b = cv.getBoundingClientRect(); W = b.width; H = b.height; const w = max(1, Math.round(W * d)), h = max(1, Math.round(H * d)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } scale = min(H / 1520, W / 1500); }
+  function fit() { const d = min(2 * (devicePixelRatio || 1), 3); W = cv.offsetWidth; H = cv.offsetHeight; /* full size even while she is still popping in; drawn at double detail so small sizes stay sharp */ const w = max(1, Math.round(W * d)), h = max(1, Math.round(H * d)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } scale = min(H / 1520, W / 1500); }
   const quad = (first, count) => gl.drawArrays(gl.TRIANGLES, first, count);
 
   function draw(name, t, m, mix, mo, target, floor) {
