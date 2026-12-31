@@ -1,0 +1,3 @@
+Animated emoji: Noto Emoji Animation, by Google (googlefonts.github.io/noto-emoji-animation).
+Licence: Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). Changes: made smaller, and one still frame saved from each.
+Licence source: Google Developers Blog, September 2022. Check it again, and show this credit in the app, before launch.

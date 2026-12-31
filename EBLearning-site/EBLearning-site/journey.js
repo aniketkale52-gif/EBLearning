@@ -14,7 +14,7 @@
   var early = F === 'new' || F === 'ready', full = F === 'day1d';
 
   // VOICE Today: four parts, one after the other.
-  var PARTS = [["Today\u2019s Class", 'Join Today\u2019s Class', 'p6-a1'], ['Your Turn', 'Start Your Turn', 'p6-a2'], ['Learn By Yourself', 'Start Learn By Yourself', 'p6-a3'], ['Riya', 'Talk with Riya', 'p6-a4']];
+  var PARTS = [["Today\u2019s Class", 'Join Today\u2019s Class', 'p6-a1'], ['Your Turn', 'Start Your Turn', 'voice-tasks?flow=day1a#part-turn'], ['Learn By Yourself', 'Start Learn By Yourself', 'voice-tasks?flow=day1b#part-learn'], ['Riya', 'Talk with Riya', 'voice-tasks?flow=day1c#part-riya']];
   var now = PARTS[done], J = {
     vMood: full ? 'celebrate' : 'wave', // Riya on the streak card
     badge: d1 ? 'Mon 12 Jan \u00b7 Day 1 of 40' : 'Fri 9 Jan',
@@ -26,12 +26,12 @@
     d1: full ? 'is-done' : d1 ? 'is-today' : 'is-next', calNote: full ? 'Your first tick! 1 of 1 classes so far.' : 'Your ticks start on Monday. Every class you join gets one.',
     vBadge: d1 ? (full ? 'Day 1 done' : 'Now \u00b7 ' + [90, 60, 60, 30][done] + ' min') : 'Day 0 done',
     vTitle: !d1 ? 'You\u2019re all set, Priya' : full ? 'What a first day, Priya' : done ? 'Continue: ' + now[0] : 'Your first class is live',
-    vText: !d1 ? 'Your first class is on Mon 12 Jan at 4 pm.' : full ? 'You came, you spoke, you did it. See you tomorrow at 4 pm.' : ['Ms Kavya and your batch are waiting for you.', 'You speak, we listen. Take it slow.', 'Lesson 1: Saying hello. Watch it in your own time.', 'Tell me about your day.'][done],
+    vText: !d1 ? 'Your first class is on Mon 12 Jan at 4 pm.' : full ? 'You came, you spoke, you did it. See you tomorrow at 4 pm.' : ['Ms Kavya and your batch are waiting for you.', 'You speak, we listen. Take it slow.', 'Short ones, at your own speed.', 'Tell me about your day.'][done],
     vCta: !d1 || full ? 'Back to EduBridge Home' : now[1], vGo: !d1 || full ? 'HOME' : now[2]
   };
   // What each part of the day is about: [topic, words]. Sample words until the real task catalogue is connected.
   var TOPICS = d4 ? [['Order a cup of tea', 'One tea, please. How much is it?'], ['Ask for your own tea', 'Can I have one tea, please?'], ['Lesson 4: Ordering tea', 'Here you go. That\u2019s ten rupees.'], ['Tell me about your day', 'What did you drink today?']]
-    : [['Say hello in English', 'Hello, I\u2019m Priya. I\u2019m from Hubballi.'], ['Say hello and tell me your name', 'Hello, I\u2019m Priya. I\u2019m happy to be here.'], ['Lesson 1: Saying hello', 'Nice to meet you, Priya!'], ['Tell me about your first day', 'How was your first day?']];
+    : [['Say hello in English', 'Hello, I\u2019m Priya. I\u2019m from Hubballi.'], ['Say it out loud, step by step', 'Good morning. I have an interview at ten.'], ['New words, stories and small puzzles', 'Take an umbrella. It may rain.'], ['A small talk with me', 'Tell me about your day.']];
   PARTS.forEach(function (p, i) {
     var n = i + 1, state = !d1 ? 'later' : i < done ? 'done' : i === done ? 'now' : 'later';
     J['p' + n] = TOPICS[i][0]; J['q' + n] = TOPICS[i][1];

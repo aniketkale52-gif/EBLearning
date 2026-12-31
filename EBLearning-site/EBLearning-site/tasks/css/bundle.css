@@ -1,0 +1,945 @@
+/* Indian-language fonts are split by script, so a browser only downloads one when that language is on screen. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Hind:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Hind+Madurai:wght@400;600&family=Hind+Guntur:wght@400;600&family=Hind+Mysuru:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
+
+/* ---------- Modes: Mobile (default) and Desktop ---------- */
+.eb-mobile, .eb-auto {
+  --eb-control-height: var(--control-height-mobile);
+  --eb-page-padding: var(--page-padding-mobile);
+  --eb-card-padding: var(--space-4);
+  --eb-gap: var(--space-4);
+  --eb-display: 28px; --eb-display-lh: 36px;
+  --eb-title: 22px; --eb-title-lh: 30px;
+  --eb-heading: 18px; --eb-heading-lh: 26px;
+  --eb-body: 16px; --eb-body-lh: 24px;
+  --eb-label: 16px; --eb-label-lh: 24px;
+  --eb-small: 14px; --eb-small-lh: 20px;
+  --eb-caption: 12px; --eb-caption-lh: 18px;
+}
+.eb-desktop {
+  --eb-control-height: var(--control-height-desktop);
+  --eb-page-padding: var(--page-padding-desktop);
+  --eb-card-padding: var(--space-6);
+  --eb-gap: var(--space-6);
+  --eb-display: 40px; --eb-display-lh: 48px;
+  --eb-title: 28px; --eb-title-lh: 36px;
+  --eb-heading: 20px; --eb-heading-lh: 28px;
+  --eb-body: 16px; --eb-body-lh: 24px;
+  --eb-label: 14px; --eb-label-lh: 20px;
+  --eb-small: 14px; --eb-small-lh: 20px;
+  --eb-caption: 12px; --eb-caption-lh: 18px;
+}
+@media (min-width: 1024px) {
+  .eb-auto {
+    --eb-control-height: var(--control-height-desktop);
+    --eb-page-padding: var(--page-padding-desktop);
+    --eb-card-padding: var(--space-6);
+    --eb-gap: var(--space-6);
+    --eb-display: 40px; --eb-display-lh: 48px;
+    --eb-title: 28px; --eb-title-lh: 36px;
+    --eb-heading: 20px; --eb-heading-lh: 28px;
+    --eb-label: 14px; --eb-label-lh: 20px;
+  }
+}
+
+body { margin: 0; font-family: var(--font-sans); background: var(--background-page); color: var(--content-primary); -webkit-font-smoothing: antialiased; }
+.eb-screen { font-family: var(--font-sans); background: var(--background-page); color: var(--content-primary); font-size: var(--eb-body); line-height: var(--eb-body-lh); box-sizing: border-box; }
+.eb-screen *, .eb-screen *::before, .eb-screen *::after { box-sizing: border-box; }
+
+/* ---------- Preview helpers (used by preview.html only) ---------- */
+.eb-pv { display: flex; flex-wrap: wrap; gap: var(--space-6); padding: var(--space-4); align-items: flex-start; }
+.eb-pv-col { display: flex; flex-direction: column; gap: var(--space-2); }
+.eb-pv-tag { font: 600 12px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--content-secondary); }
+.eb-pv-frame { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--background-page); }
+.eb-pv-pad { padding: var(--eb-page-padding); display: flex; flex-direction: column; gap: var(--space-3); }
+.eb-pv-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+/* ---------- Text ---------- */
+.eb-text-display { font-size: var(--eb-display); line-height: var(--eb-display-lh); font-weight: 700; margin: 0; }
+.eb-text-title { font-size: var(--eb-title); line-height: var(--eb-title-lh); font-weight: 700; margin: 0; }
+.eb-text-heading { font-size: var(--eb-heading); line-height: var(--eb-heading-lh); font-weight: 600; margin: 0; }
+.eb-text-body { font-size: var(--eb-body); line-height: var(--eb-body-lh); margin: 0; }
+.eb-text-small { font-size: var(--eb-small); line-height: var(--eb-small-lh); color: var(--content-secondary); margin: 0; }
+.eb-text-caption { font-size: var(--eb-caption); line-height: var(--eb-caption-lh); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--content-secondary); margin: 0; }
+
+.eb-icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.eb-icon-sm { width: 20px; height: 20px; }
+
+/* ---------- Focus (all interactive parts) ---------- */
+.eb-btn:focus-visible, .eb-input:focus-visible, .eb-otp-box:focus-visible, .eb-choice input:focus-visible + .eb-choice-mark,
+.eb-nav-item:focus-visible, .eb-card-action:focus-visible, .eb-sheet-close:focus-visible, .eb-toast-close:focus-visible,
+.eb-icon-btn:focus-visible, .eb-tab:focus-visible, .eb-tab-panel:focus-visible, .eb-switch:focus-visible {
+  outline: 2px solid var(--border-focus); outline-offset: 2px;
+}
+
+/* ---------- Button ---------- */
+.eb-btn { font: inherit; font-size: var(--eb-label); line-height: var(--eb-label-lh); font-weight: 600; min-height: var(--eb-control-height); padding: 0 var(--space-5); border-radius: var(--radius-control); border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); cursor: pointer; transition: background-color var(--duration-fast) var(--easing-standard), transform var(--duration-fast) var(--easing-standard); -webkit-tap-highlight-color: transparent; text-decoration: none; }
+.eb-btn:active { transform: scale(.98); }
+.eb-btn-primary { background: var(--action-primary); color: var(--content-on-brand); }
+.eb-btn-primary:hover { background: var(--action-primary-hover); }
+.eb-btn-primary:active { background: var(--action-primary-pressed); }
+.eb-btn-secondary { background: var(--action-secondary-background); color: var(--content-brand); border-color: var(--border-selected); }
+.eb-btn-secondary:hover, .eb-btn-ghost:hover { background-color: var(--background-brand-soft); }
+.eb-btn-accent { background: var(--action-accent); color: var(--content-on-accent); }
+.eb-btn-accent:active { background: var(--action-accent-pressed); }
+.eb-btn-ghost { background: transparent; color: var(--content-brand); padding: 0 var(--space-3); }
+.eb-btn-full { width: 100%; }
+.eb-btn[disabled], .eb-btn[aria-disabled="true"] { background: var(--background-subtle); color: var(--content-disabled); border-color: transparent; cursor: not-allowed; transform: none; }
+.eb-btn-spinner { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: eb-spin 700ms linear infinite; }
+@keyframes eb-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Text input ---------- */
+.eb-field { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
+.eb-label { font-size: var(--eb-label); line-height: var(--eb-label-lh); font-weight: 600; color: var(--content-primary); }
+.eb-input-wrap { position: relative; display: flex; align-items: center; }
+.eb-input-prefix { position: absolute; left: var(--space-4); color: var(--content-secondary); font-size: var(--eb-body); pointer-events: none; }
+.eb-input { font: inherit; font-size: var(--eb-body); width: 100%; min-height: var(--eb-control-height); padding: 0 var(--space-4); border-radius: var(--radius-control); border: 1.5px solid var(--border-control); background: var(--background-surface); color: var(--content-primary); }
+.eb-input.has-prefix { padding-left: 56px; }
+.eb-input::placeholder { color: var(--content-secondary); }
+.eb-input:focus { border-color: var(--border-selected); }
+.eb-input[aria-invalid="true"] { border-color: var(--status-attention); }
+.eb-input:disabled { background: var(--background-subtle); color: var(--content-disabled); }
+.eb-hint { display: flex; gap: var(--space-1); align-items: flex-start; font-size: var(--eb-small); line-height: var(--eb-small-lh); color: var(--content-secondary); margin: 0; }
+.eb-hint-attention { color: var(--status-attention); }
+
+/* ---------- OTP ---------- */
+.eb-otp { display: flex; gap: var(--space-2); }
+.eb-otp-box { font: inherit; width: 48px; height: 56px; text-align: center; font-size: 22px; font-weight: 700; border-radius: var(--radius-control); border: 1.5px solid var(--border-control); background: var(--background-surface); color: var(--content-primary); }
+.eb-desktop .eb-otp-box { width: 52px; height: 56px; }
+.eb-otp-box:focus { border-color: var(--border-selected); }
+.eb-otp-box.is-filled { border-color: var(--border-selected); background: var(--background-brand-soft); }
+
+/* ---------- Checkbox and radio ---------- */
+.eb-choice { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--touch-target-minimum); padding: var(--space-2) 0; cursor: pointer; font-size: var(--eb-body); line-height: var(--eb-body-lh); }
+.eb-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.eb-choice-mark { flex: none; width: 24px; height: 24px; margin-top: 0; border: 2px solid var(--border-control); background: var(--background-surface); display: grid; place-items: center; transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); color: var(--content-on-brand); }
+.eb-choice-box { border-radius: var(--radius-small); }
+.eb-choice-dot { border-radius: var(--radius-full); }
+.eb-choice input:checked + .eb-choice-box { background: var(--action-primary); border-color: var(--action-primary); }
+.eb-choice input:checked + .eb-choice-dot { border-color: var(--action-primary); }
+.eb-choice input:checked + .eb-choice-dot::after { content: ""; width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--action-primary); }
+.eb-choice-box .eb-icon { width: 16px; height: 16px; stroke-width: 3; opacity: 0; }
+.eb-choice input:checked + .eb-choice-box .eb-icon { opacity: 1; }
+.eb-choice-text { display: flex; flex-direction: column; }
+.eb-choice-hint { font-size: var(--eb-small); line-height: var(--eb-small-lh); color: var(--content-secondary); }
+.eb-choice-card { border: 1.5px solid var(--border-subtle); background: var(--background-surface); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); }
+.eb-choice-card:has(input:checked) { border-color: var(--border-selected); background: var(--background-brand-soft); }
+
+/* ---------- Card ---------- */
+.eb-card { background: var(--background-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--eb-card-padding); display: flex; flex-direction: column; gap: var(--space-3); color: var(--content-primary); }
+.eb-card-action { cursor: pointer; text-align: left; font: inherit; width: 100%; transition: transform var(--duration-fast) var(--easing-standard); }
+.eb-card-action:hover { background-image: linear-gradient(var(--interaction-hover), var(--interaction-hover)); }
+.eb-card-action:active { transform: scale(.99); }
+.eb-card-head { display: flex; align-items: center; gap: var(--space-3); }
+.eb-card-icon { width: 44px; height: 44px; border-radius: var(--radius-control); background: var(--background-brand-soft); color: var(--content-brand); display: grid; place-items: center; flex: none; }
+.eb-card-chevron { margin-left: auto; color: var(--content-secondary); }
+
+/* ---------- Course card ---------- */
+.eb-course { padding: 0; overflow: hidden; gap: 0; }
+.eb-course-band { height: 88px; background: var(--background-brand); color: var(--content-on-brand); display: flex; align-items: flex-end; padding: var(--space-3) var(--eb-card-padding); position: relative; }
+.eb-course-band.is-accent { background: var(--action-accent); color: var(--content-on-accent); }
+.eb-course-band .eb-pill { position: absolute; top: var(--space-3); left: var(--eb-card-padding); }
+.eb-course-body { padding: var(--eb-card-padding); display: flex; flex-direction: column; gap: var(--space-3); }
+.eb-course-meta { display: flex; flex-wrap: wrap; gap: var(--space-4); color: var(--content-secondary); font-size: var(--eb-small); line-height: var(--eb-small-lh); }
+.eb-course-meta span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.eb-pill { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--eb-caption); line-height: var(--eb-caption-lh); font-weight: 600; padding: 2px var(--space-2); border-radius: var(--radius-full); background: var(--background-surface); color: var(--content-brand); }
+.eb-pill-success { background: var(--status-success-soft); color: var(--status-success); }
+.eb-pill-accent { background: var(--background-accent-soft); color: var(--content-accent); }
+.eb-pill-highlight { background: var(--background-highlight); color: var(--content-on-highlight); }
+/* ---------- Progress ---------- */
+.eb-progress { display: flex; flex-direction: column; gap: var(--space-2); }
+.eb-progress-top { display: flex; justify-content: space-between; font-size: var(--eb-small); line-height: var(--eb-small-lh); color: var(--content-secondary); }
+.eb-progress-top strong { color: var(--content-primary); font-weight: 600; }
+.eb-progress-track { height: 10px; border-radius: var(--radius-full); background: var(--background-subtle); overflow: hidden; }
+.eb-progress-fill { height: 100%; border-radius: var(--radius-full); background: var(--action-primary); transition: width var(--duration-normal) var(--easing-standard); }
+.eb-progress-fill.is-accent { background: var(--action-accent); }
+.eb-progress-fill.is-success { background: var(--status-success); }
+.eb-steps { display: flex; gap: var(--space-1); }
+.eb-steps span { flex: 1; height: 6px; border-radius: var(--radius-full); background: var(--background-subtle); }
+.eb-steps span.is-done { background: var(--action-primary); }
+
+/* ---------- App navigation ---------- */
+.eb-nav-bottom { height: var(--nav-height-mobile); background: var(--background-surface); border-top: 1px solid var(--border-subtle); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.eb-nav-bottom .eb-nav-item { flex-direction: column; gap: 2px; font-size: var(--eb-caption); line-height: var(--eb-caption-lh); font-weight: 600; }
+.eb-nav-item { font: inherit; border: 0; background: transparent; color: var(--content-secondary); display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--touch-target-minimum); cursor: pointer; text-decoration: none; position: relative; -webkit-tap-highlight-color: transparent; }
+.eb-nav-bottom .eb-nav-item[aria-current="page"] { color: var(--content-brand); }
+.eb-nav-bottom .eb-nav-item[aria-current="page"] .eb-nav-iconwrap { background: var(--background-brand-soft); }
+.eb-nav-iconwrap { width: 56px; height: 28px; border-radius: var(--radius-full); display: grid; place-items: center; transition: background-color var(--duration-normal) var(--easing-standard); }
+.eb-nav-top { height: var(--nav-height-desktop); background: var(--background-surface); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--page-padding-desktop); }
+.eb-nav-brand { font-weight: 700; font-size: 18px; color: var(--content-brand); margin-right: var(--space-6); display: flex; align-items: center; gap: var(--space-2); }
+.eb-nav-brand i { width: 28px; height: 28px; border-radius: var(--radius-small); background: var(--background-brand); display: inline-block; position: relative; }
+.eb-nav-brand i::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 7px; height: 4px; border-radius: var(--radius-full); background: var(--background-highlight); }
+.eb-nav-top .eb-nav-item { padding: 0 var(--space-4); border-radius: var(--radius-full); height: 40px; min-height: 40px; font-size: var(--eb-label); font-weight: 600; }
+.eb-nav-top .eb-nav-item:hover { background: var(--interaction-hover); color: var(--content-primary); }
+.eb-nav-top .eb-nav-item[aria-current="page"] { background: var(--background-brand); color: var(--content-on-brand); }
+.eb-nav-top .eb-nav-spacer { flex: 1; }
+.eb-avatar { width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--background-accent-soft); color: var(--content-accent); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+
+/* ---------- Sheet (bottom sheet on mobile, dialog on desktop) ---------- */
+.eb-sheet-stage { position: relative; overflow: hidden; background: var(--overlay-scrim); display: flex; }
+.eb-mobile .eb-sheet-stage { align-items: flex-end; }
+.eb-desktop .eb-sheet-stage { align-items: center; justify-content: center; }
+.eb-sheet { background: var(--background-surface); box-shadow: var(--shadow-raised); width: 100%; padding: var(--space-6) var(--eb-page-padding) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); position: relative; animation: eb-sheet-up var(--duration-slow) var(--easing-standard); }
+.eb-mobile .eb-sheet { border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; padding-top: var(--space-3); }
+.eb-desktop .eb-sheet { max-width: 480px; border-radius: var(--radius-sheet); padding: var(--space-8); animation-name: eb-dialog-in; }
+.eb-sheet-handle { width: 40px; height: 4px; border-radius: var(--radius-full); background: var(--ink-300); align-self: center; margin-bottom: var(--space-2); }
+.eb-desktop .eb-sheet-handle { display: none; }
+.eb-sheet-close { position: absolute; top: var(--space-4); right: var(--space-4); width: 44px; height: 44px; border-radius: var(--radius-full); border: 0; background: transparent; color: var(--content-secondary); display: grid; place-items: center; cursor: pointer; }
+.eb-sheet-close:hover { background: var(--interaction-hover); }
+.eb-mobile .eb-sheet-close { display: none; }
+.eb-sheet-actions { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+.eb-desktop .eb-sheet-actions { flex-direction: row-reverse; }
+@keyframes eb-sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes eb-dialog-in { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Toast ---------- */
+.eb-toast { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); background: var(--background-surface); color: var(--content-primary); font-size: var(--eb-body); line-height: var(--eb-body-lh); max-width: 420px; width: 100%; animation: eb-toast-in var(--duration-normal) var(--easing-standard); border: 1px solid var(--border-subtle); }
+.eb-toast-success { background: var(--status-success-soft); border-color: transparent; }
+.eb-toast-success > .eb-icon { color: var(--status-success); }
+.eb-toast-attention { background: var(--status-attention-soft); border-color: transparent; }
+.eb-toast-attention > .eb-icon { color: var(--status-attention); }
+.eb-toast-info > .eb-icon { color: var(--status-info); }
+.eb-toast-msg { flex: 1; }
+.eb-toast-close { width: 44px; height: 44px; flex: none; border: 0; background: transparent; border-radius: var(--radius-full); color: var(--content-secondary); display: grid; place-items: center; cursor: pointer; }
+@keyframes eb-toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Empty / waiting state ---------- */
+.eb-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); }
+.eb-empty-art { width: 72px; height: 72px; border-radius: var(--radius-full); background: var(--background-brand-soft); color: var(--content-brand); display: grid; place-items: center; }
+.eb-empty-art .eb-icon { width: 32px; height: 32px; }
+.eb-empty .eb-text-small { max-width: 320px; }
+
+/* ---------- Riya ---------- */
+.eb-riya { display: flex; align-items: flex-end; gap: var(--space-3); }
+.eb-riya-frame { flex: none; width: 72px; height: 72px; border-radius: var(--radius-full); background: var(--background-accent-soft); display: grid; place-items: center; overflow: hidden; }
+.eb-riya-frame img { width: 112%; height: 112%; object-fit: contain; margin-top: 10%; }
+.eb-riya-sm .eb-riya-frame { width: 48px; height: 48px; }
+.eb-riya-bubble { background: var(--background-accent-soft); color: var(--content-primary); border-radius: var(--radius-card) var(--radius-card) var(--radius-card) var(--radius-small); padding: var(--space-3) var(--space-4); font-size: var(--eb-body); line-height: var(--eb-body-lh); max-width: 420px; }
+.eb-riya-name { display: block; font-size: var(--eb-caption); line-height: var(--eb-caption-lh); font-weight: 700; color: var(--content-accent); margin-bottom: 2px; }
+
+/* ================= Added after the reference study (17 Dec), Simple style: flat, no spring ================= */
+
+/* LessonHeader: close + progress (Duolingo, Brilliant) */
+.eb-lesson-head { display: flex; align-items: center; gap: var(--space-3); }
+.eb-icon-btn { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--radius-full); border: 0; background: transparent; color: var(--content-secondary); cursor: pointer; }
+.eb-icon-btn:hover { background: var(--interaction-hover); }
+.eb-lesson-head .eb-progress-track { flex: 1; }
+.eb-lh-count { font-size: var(--eb-small); line-height: var(--eb-small-lh); font-weight: 600; color: var(--content-secondary); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+
+/* HintCard: a kind nudge instead of "wrong" (Brilliant) */
+.eb-hint-card { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-card); background: var(--background-brand-soft); color: var(--content-primary); animation: eb-toast-in var(--duration-normal) var(--easing-standard); }
+.eb-hint-card > .eb-icon { flex: none; color: var(--content-brand); margin-top: 2px; }
+.eb-hint-card.is-riya { background: var(--background-accent-soft); }
+.eb-hint-card.is-riya > .eb-icon { color: var(--content-accent); }
+.eb-hint-body { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
+.eb-hint-body .eb-btn-ghost { padding: 0; min-height: 36px; align-self: flex-start; }
+
+/* Tabs: underline (Babbel), Radix keyboard model */
+.eb-tabs-list { display: flex; gap: var(--space-6); border-bottom: 1px solid var(--border-subtle); }
+.eb-tab { position: relative; border: 0; background: none; font: inherit; font-size: var(--eb-label); line-height: var(--eb-label-lh); font-weight: 600; color: var(--content-secondary); padding: var(--space-2) 0 var(--space-3); min-height: 44px; cursor: pointer; }
+.eb-tab[aria-selected="true"] { color: var(--content-brand); }
+.eb-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px; background: var(--action-primary); }
+.eb-tab-panel { padding-top: var(--space-4); }
+
+/* Switch (shadcn Switch, Tetrisly Toggle) */
+.eb-switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 48px; }
+.eb-switch-text { display: flex; flex-direction: column; }
+.eb-switch { position: relative; width: 48px; height: 28px; flex: none; border-radius: var(--radius-full); border: 0; padding: 0; cursor: pointer; background: var(--border-control); transition: background-color var(--duration-fast) var(--easing-standard); }
+.eb-switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--neutral-0); transition: transform var(--duration-fast) var(--easing-standard); }
+.eb-switch[aria-checked="true"] { background: var(--action-primary); }
+.eb-switch[aria-checked="true"]::after { transform: translateX(20px); }
+.eb-switch:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-btn, .eb-choice-mark, .eb-card-action, .eb-progress-fill, .eb-nav-iconwrap { transition: none; }
+  .eb-btn:active, .eb-card-action:active { transform: none; }
+  .eb-sheet, .eb-toast, .eb-hint-card { animation: none; }
+  .eb-switch, .eb-switch::after { transition: none; }
+  .eb-btn-spinner { animation: none; border-right-color: currentColor; opacity: .6; }
+}
+
+/* ================= Design System 2: "soft ground" look (18 Dec reference study) =================
+   Same components as Simple; this block restyles them. No backdrop-filter anywhere: blur lags on cheap phones. */
+.eb-mobile, .eb-auto {
+  /* 20 Dec: every size and line height is an even number (dev-friendly 2px steps). 19 Dec: tighter scale. (Written for Poppins; kept for Source Sans 3.) Tall built-in line spacing, so ~1.45 for reading and ~1.2 for headings (shadcn/Radix use 1.5 with Inter). */
+  --eb-display: 24px; --eb-display-lh: 30px; --eb-title: 20px; --eb-title-lh: 26px; --eb-heading: 18px; --eb-heading-lh: 24px;
+  --eb-number: 36px; --eb-number-lh: 40px; --eb-body: 16px; --eb-body-lh: 24px; --eb-label: 14px; --eb-label-lh: 20px;
+  --eb-small: 14px; --eb-small-lh: 20px; --eb-caption: 12px; --eb-caption-lh: 16px;
+}
+.eb-desktop {
+  --eb-display: 40px; --eb-display-lh: 46px; --eb-title: 28px; --eb-title-lh: 34px; --eb-heading: 20px; --eb-heading-lh: 26px; --eb-number: 44px; --eb-number-lh: 48px; --eb-body: 16px; --eb-body-lh: 24px; --eb-label: 14px; --eb-label-lh: 20px; --eb-small: 14px; --eb-small-lh: 20px; --eb-caption: 12px; --eb-caption-lh: 16px;
+}
+@media (min-width: 1024px) { .eb-auto { --eb-display: 40px; --eb-display-lh: 46px; --eb-title: 28px; --eb-title-lh: 34px; --eb-heading: 20px; --eb-heading-lh: 26px; --eb-number: 44px; --eb-number-lh: 48px; --eb-body: 16px; --eb-body-lh: 24px; --eb-label: 14px; --eb-label-lh: 20px; --eb-small: 14px; --eb-small-lh: 20px; --eb-caption: 12px; --eb-caption-lh: 16px; } }
+.eb-input { font-size: max(16px, var(--eb-body)); } /* 16px floor stops phones zooming into fields */
+
+.eb-screen { background:
+  radial-gradient(70% 60% at 100% 0%, var(--ground-glow-warm) 0, transparent 60%),
+  radial-gradient(70% 60% at 0% 100%, var(--ground-glow-cool) 0, transparent 60%),
+  var(--background-page); }
+.eb-text-display, .eb-text-title, .eb-text-heading, .eb-nav-brand, .eb-course-band { font-family: var(--font-heading); letter-spacing: -0.02em; }
+.eb-text-display { font-weight: 800; }
+.eb-text-caption { text-transform: none; letter-spacing: 0; }
+
+/* Focus: ring + soft glow */
+.eb-btn:focus-visible, .eb-input:focus-visible, .eb-otp-box:focus-visible, .eb-nav-item:focus-visible, .eb-card-action:focus-visible,
+.eb-icon-btn:focus-visible, .eb-tab:focus-visible, .eb-switch:focus-visible { box-shadow: var(--shadow-focus-glow); }
+.eb-input:focus, .eb-otp-box:focus { border-color: var(--border-focus); box-shadow: var(--shadow-focus-glow); }
+
+/* Buttons: pills, lift on hover */
+.eb-btn { border-radius: var(--radius-full); padding: 0 var(--space-6); transition: background-color var(--duration-fast) var(--easing-standard), transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); }
+.eb-btn-primary:hover, .eb-btn-accent:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.eb-btn-secondary { color: var(--content-primary); border-color: var(--border-subtle); box-shadow: var(--shadow-card); }
+
+/* Cards: white on the soft ground, hover lift */
+.eb-card { border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: var(--shadow-card); transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); }
+.eb-card-action:hover { background-image: none; transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.eb-card-icon { border-radius: var(--radius-control); }
+.eb-course-band { height: 112px; background: linear-gradient(135deg, var(--violet-600) 0%, var(--ink-950) 100%); overflow: hidden; font-weight: 700; }
+.eb-course-band::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; border: 22px solid rgba(255, 255, 255, 0.10); }
+.eb-course-band .eb-pill { background: var(--background-highlight); color: var(--content-on-highlight); }
+
+/* Progress: accent fill */
+.eb-progress-track { background: var(--background-subtle); }
+.eb-progress-fill { background: linear-gradient(90deg, var(--violet-300), var(--violet-600)); }
+
+/* Mobile nav: a floating pill bar; active tab = dark pill */
+.eb-nav-bottom { margin: 0 var(--space-3) var(--space-3); border: 0; border-radius: var(--radius-card); box-shadow: var(--shadow-raised); }
+.eb-nav-bottom .eb-nav-item[aria-current="page"] { color: var(--content-primary); }
+.eb-nav-bottom .eb-nav-item[aria-current="page"] .eb-nav-iconwrap { background: var(--background-brand); color: var(--content-on-brand); }
+
+/* Desktop nav: floating left sidebar (Fleetora, Veylix, Midone, Novera) */
+.eb-nav-top { flex-direction: column; align-items: stretch; width: var(--nav-width-desktop); height: auto; min-height: 420px; padding: var(--space-5) var(--space-3); gap: var(--space-1); border: 0; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.eb-nav-top .eb-nav-brand { margin: 0 0 var(--space-5) var(--space-3); }
+.eb-nav-top .eb-nav-item { justify-content: flex-start; height: 44px; min-height: 44px; padding: 0 var(--space-3); font-size: 14px; }
+.eb-nav-top .eb-nav-item:hover { background: var(--interaction-hover); }
+.eb-nav-top .eb-nav-item[aria-current="page"] { background: var(--background-brand); color: var(--content-on-brand); }
+
+/* Tabs: segmented pill (Fleetora "All modes / FTL / LTL") */
+.eb-tabs-list { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-full); background: var(--background-surface); }
+.eb-tab { padding: 0 var(--space-4); min-height: 40px; border-radius: var(--radius-full); transition: background-color var(--duration-normal) var(--easing-standard), color var(--duration-normal) var(--easing-standard); }
+.eb-tab[aria-selected="true"] { background: var(--background-brand); color: var(--content-on-brand); }
+.eb-tab[aria-selected="true"]::after { display: none; }
+
+/* Switch on = accent */
+.eb-switch[aria-checked="true"] { background: var(--action-accent); }
+
+/* Sheet, toast, Riya */
+.eb-toast { border-radius: 18px; border-color: rgba(255, 255, 255, 0.8); }
+.eb-riya-bubble { background: var(--background-surface); box-shadow: var(--shadow-card); border-radius: 20px 20px 20px 6px; }
+.eb-hint-card { border-radius: 20px; }
+
+/* ---------- StatCard (new in DS2) ---------- */
+.eb-stat { background: var(--background-surface); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--eb-card-padding); display: flex; flex-direction: column; gap: var(--space-3); color: var(--content-primary); min-width: 0; transition: transform var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); }
+.eb-stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.eb-stat-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.eb-stat-label { font-size: var(--eb-small); line-height: var(--eb-small-lh); font-weight: 600; color: var(--content-secondary); }
+.eb-stat-icon { width: 36px; height: 36px; border-radius: var(--radius-full); display: grid; place-items: center; background: var(--background-brand-soft); color: var(--content-brand); flex: none; }
+.eb-stat-icon .eb-icon { width: 20px; height: 20px; }
+.eb-stat-main { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.eb-stat-value { font-family: var(--font-heading); font-weight: 700; font-size: var(--eb-number); line-height: var(--eb-number-lh); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.eb-stat-value small { font-size: 0.45em; font-weight: 700; letter-spacing: 0; color: var(--content-secondary); margin-left: 2px; }
+.eb-stat-foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); font-size: var(--eb-small); line-height: var(--eb-small-lh); color: var(--content-secondary); }
+.eb-stat-delta { display: inline-flex; align-items: center; gap: 2px; padding: 2px var(--space-2); border-radius: var(--radius-full); font-size: var(--eb-caption); line-height: var(--eb-caption-lh); font-weight: 700; background: var(--background-subtle); color: var(--content-primary); }
+.eb-stat-delta.is-up { background: var(--status-success-soft); color: var(--status-success); }
+.eb-stat-ring { flex: none; position: relative; width: 64px; height: 64px; }
+.eb-stat-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); display: block; }
+.eb-stat-ring .trk { stroke: var(--background-subtle); }
+.eb-stat-ring .arc { stroke: var(--action-accent); stroke-linecap: round; transition: stroke-dashoffset var(--duration-count) var(--easing-emphasis); }
+.eb-stat.is-brand { background: var(--background-brand); color: var(--content-on-brand); border-color: transparent; }
+.eb-stat.is-brand .eb-stat-label, .eb-stat.is-brand .eb-stat-foot, .eb-stat.is-brand .eb-stat-value small { color: rgba(255, 255, 255, 0.78); }
+.eb-stat.is-brand .eb-stat-icon { background: rgba(255, 255, 255, 0.12); color: var(--content-on-brand); }
+.eb-stat.is-brand .eb-stat-ring .trk { stroke: rgba(255, 255, 255, 0.16); }
+.eb-stat.is-brand .eb-stat-ring .arc { stroke: var(--gold-300); }
+.eb-stat.is-brand .eb-stat-delta { background: var(--gold-300); color: var(--content-on-highlight); }
+.eb-stat.is-highlight { background: var(--background-highlight); color: var(--content-on-highlight); border-color: transparent; }
+.eb-stat.is-highlight .eb-stat-label, .eb-stat.is-highlight .eb-stat-foot, .eb-stat.is-highlight .eb-stat-value small { color: var(--ink-800); }
+.eb-stat.is-highlight .eb-stat-icon { background: rgba(17, 20, 42, 0.08); color: var(--content-on-highlight); }
+
+/* Entrance: cards rise in once */
+.eb-rise > * { animation: eb-rise var(--duration-slow) var(--easing-standard) both; }
+.eb-rise > *:nth-child(2) { animation-delay: 60ms; } .eb-rise > *:nth-child(3) { animation-delay: 120ms; } .eb-rise > *:nth-child(4) { animation-delay: 180ms; }
+@keyframes eb-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-btn-primary:hover, .eb-btn-accent:hover, .eb-card-action:hover, .eb-stat:hover { transform: none; }
+  .eb-card, .eb-stat, .eb-tab, .eb-stat-ring .arc { transition: none; }
+  .eb-rise > * { animation: none; }
+}.eb-nav-logo { height: 40px; width: auto; display: block; }
+.eb-nav-bottom .eb-nav-logo { display: none; }
+
+/* ================= Design System 3: Veylix navigation + Fleetora cards, in jree.in colours (19 Dec study) =================
+   Overrides the DS2 block above. Still no backdrop-filter: the panels are solid gradients. */
+.eb-screen { background:
+  radial-gradient(60% 55% at 0% 0%, var(--ground-glow-cool) 0, transparent 62%),
+  radial-gradient(55% 50% at 100% 100%, var(--ground-glow-warm) 0, transparent 60%),
+  var(--background-page); }
+.eb-text-display { font-weight: 700; letter-spacing: -0.03em; }
+
+/* Cards: Fleetora white cards with a hairline edge */
+.eb-card, .eb-stat { border-radius: var(--radius-card); border: 1px solid rgba(34, 31, 32, 0.06); }
+.eb-course-band { background: linear-gradient(135deg, var(--violet-600) 0%, var(--ink-950) 100%); }
+
+/* Sidebar: Veylix floating panel, grouped, glossy active pill with a left indicator */
+.eb-nav-top { width: var(--nav-width-desktop); min-height: 540px; padding: var(--space-5) var(--space-4); gap: 0; border-radius: var(--radius-panel);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(160deg, var(--neutral-0) 0%, var(--navy-50) 55%, var(--navy-100) 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 18px 40px -18px rgba(41, 51, 83, 0.35); }
+.eb-nav-top .eb-nav-brand { margin: 0 0 var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-subtle); justify-content: center; }
+.eb-nav-top .eb-nav-logo { height: 52px; }
+.eb-nav-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--space-3); }
+.eb-nav-group-label { font-family: var(--font-heading); font-size: 12px; line-height: 18px; font-weight: 700; color: var(--content-secondary); padding: var(--space-2) var(--space-3) var(--space-1); }
+.eb-nav-top .eb-nav-item { position: relative; height: 40px; min-height: 40px; border-radius: var(--radius-nav-item); padding: 0 var(--space-3); gap: var(--space-3); font-size: 14px; font-weight: 600; color: var(--ink-700); border: 1px solid transparent; }
+.eb-nav-top .eb-nav-item:hover { background: rgba(255, 255, 255, 0.7); }
+.eb-nav-top .eb-nav-item[aria-current="page"] { color: var(--content-accent); background: linear-gradient(115deg, var(--navy-100), var(--neutral-0)); border-color: var(--neutral-0); box-shadow: 0 3px 9px rgba(91, 67, 181, 0.18), inset 0 1px 4px rgba(255, 255, 255, 0.6); }
+.eb-nav-top .eb-nav-item[aria-current="page"]::before { content: ""; position: absolute; left: -9px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--nav-indicator); }
+.eb-nav-help { display: flex; flex-direction: column; gap: 2px; margin-top: var(--space-2); padding: var(--space-3); border-radius: var(--radius-control); background: var(--background-highlight); color: var(--content-on-highlight); font-size: 12px; line-height: 18px; }
+
+/* Mobile bar: same glossy active state as the sidebar */
+.eb-nav-bottom .eb-nav-item[aria-current="page"] { color: var(--content-accent); }
+.eb-nav-bottom .eb-nav-item[aria-current="page"] .eb-nav-iconwrap { background: var(--background-brand-soft); color: var(--content-accent); box-shadow: inset 0 0 0 1px var(--neutral-0); }
+
+/* Tabs: Fleetora segmented filter (white selected on a quiet track) */
+.eb-tabs-list { background: var(--background-subtle); border-color: transparent; }
+.eb-tab[aria-selected="true"] { background: var(--background-surface); color: var(--content-primary); box-shadow: 0 1px 3px rgba(34, 31, 32, 0.10); }
+
+/* TopBar (new) */
+.eb-topbar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--background-surface); border: 1px solid rgba(34, 31, 32, 0.06); box-shadow: var(--shadow-card); color: var(--content-primary); }
+.eb-topbar-search { flex: 1 1 260px; max-width: 360px; display: flex; align-items: center; gap: var(--space-2); height: 44px; padding: 0 var(--space-2) 0 var(--space-3); border-radius: var(--radius-control); background: var(--background-subtle); color: var(--content-secondary); }
+.eb-topbar-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--content-primary); outline: none; }
+.eb-topbar-search:focus-within { box-shadow: 0 0 0 2px var(--border-focus), var(--shadow-focus-glow); }
+.eb-topbar-search kbd { font: 600 12px/1 var(--font-sans); padding: 5px 7px; border-radius: 6px; background: var(--background-surface); border: 1px solid var(--border-subtle); color: var(--content-secondary); }
+.eb-topbar-chips { display: flex; gap: var(--space-2); min-width: 0; overflow: hidden; }
+.eb-topbar-chip { display: flex; align-items: center; gap: var(--space-2); padding: 6px var(--space-3); border-radius: var(--radius-control); background: var(--background-subtle); white-space: nowrap; }
+.eb-topbar-chip .eb-icon { color: var(--content-accent); }
+.eb-topbar-chip small, .eb-topbar-user small { display: block; font-size: 12px; line-height: 16px; color: var(--content-secondary); }
+.eb-topbar-chip b, .eb-topbar-user b { display: block; font-size: 14px; line-height: 18px; font-weight: 700; }
+.eb-topbar-bell { position: relative; }
+.eb-topbar-bell i { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--violet-600); box-shadow: 0 0 0 2px var(--background-surface); }
+.eb-topbar-user { display: flex; align-items: center; gap: var(--space-2); padding: 4px var(--space-3) 4px 4px; border-radius: var(--radius-full); background: var(--background-subtle); }
+.eb-topbar.is-mobile .eb-topbar-user { padding: 0; background: none; }
+.eb-topbar.is-mobile .eb-nav-logo { height: 36px; }
+.eb-topbar .eb-avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--background-brand-soft); color: var(--content-accent); font-weight: 700; font-size: 12px; }
+
+/* StatCard: Fleetora KPI cards */
+.eb-stat-icon { border-radius: 12px; background: var(--background-surface); border: 1px solid var(--border-subtle); color: var(--content-primary); }
+.eb-stat-spark { width: 42%; max-width: 96px; min-width: 48px; height: 34px; flex: 0 1 auto; overflow: visible; }
+.eb-stat-spark polyline { stroke: var(--lavender-400); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.eb-stat-spark circle { fill: var(--lavender-400); }
+.eb-stat.is-brand { background: linear-gradient(150deg, var(--ink-950) 0%, var(--background-hero-end) 100%); }
+.eb-stat.is-brand .eb-stat-icon { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.14); }
+.eb-stat.is-brand .eb-stat-spark polyline { stroke: rgba(255, 255, 255, 0.85); }
+.eb-stat.is-brand .eb-stat-spark circle { fill: var(--neutral-0); }
+.eb-stat.is-brand .eb-stat-delta { background: var(--gold-400); }
+.eb-stat.is-highlight { background: linear-gradient(160deg, var(--gold-300) 0%, var(--gold-400) 130%); }
+.eb-stat.is-highlight .eb-stat-icon { background: rgba(255, 255, 255, 0.45); border-color: rgba(34, 31, 32, 0.08); }
+.eb-stat.is-highlight .eb-stat-spark polyline { stroke: var(--ink-950); }
+.eb-stat.is-highlight .eb-stat-spark circle { fill: var(--ink-950); }
+/* ================= Design System 4: light glass (Learnova + Leanship shot), gradients from the EduBridge logo navy and gold =================
+   Overrides DS3 above. Glass = white at 62% + backdrop blur, with a solid fallback. */
+.eb-screen {
+  --eb-grad-brand: linear-gradient(135deg, var(--navy-800) 0%, var(--violet-600) 62%, var(--lavender-400) 100%);
+  --eb-grad-gold: linear-gradient(140deg, var(--gold-200) 0%, var(--gold-300) 55%, var(--gold-400) 100%);
+  --eb-grad-ring: linear-gradient(90deg, var(--violet-600), var(--lavender-400) 60%, var(--gold-400));
+  --eb-glass: rgba(255, 255, 255, 0.62);
+  --eb-glass-strong: rgba(255, 255, 255, 0.78);
+  --eb-glass-edge: rgba(255, 255, 255, 0.85);
+  --eb-blur: blur(22px) saturate(160%);
+  background:
+    radial-gradient(48% 52% at 0% 0%, var(--ground-glow-cool) 0, transparent 70%),
+    radial-gradient(44% 48% at 100% 0%, var(--ground-glow-warm) 0, transparent 70%),
+    radial-gradient(60% 46% at 60% 100%, var(--ground-glow-soft) 0, transparent 72%),
+    var(--background-page);
+  font-family: var(--font-sans);
+}
+.eb-text-display, .eb-text-title, .eb-text-heading, .eb-stat-value { font-family: var(--font-heading); }
+.eb-text-display { font-weight: 500; letter-spacing: -0.02em; }
+.eb-text-title, .eb-text-heading { font-weight: 600; letter-spacing: -0.01em; }
+.eb-stat-value { font-weight: 500; letter-spacing: -0.02em; }
+
+/* Glass panels */
+.eb-card, .eb-stat, .eb-topbar, .eb-nav-top, .eb-nav-bottom, .eb-toast, .eb-sheet, .eb-tabs-list, .eb-hint-card, .eb-course, .eb-empty {
+  background: var(--eb-glass); border: 1px solid var(--eb-glass-edge);
+  -webkit-backdrop-filter: var(--eb-blur); backdrop-filter: var(--eb-blur);
+  box-shadow: var(--shadow-card);
+}
+.eb-mobile .eb-card, .eb-mobile .eb-stat, .eb-mobile .eb-nav-bottom { --eb-blur: blur(12px) saturate(140%); } /* lighter blur for low-end phones */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .eb-card, .eb-stat, .eb-topbar, .eb-nav-top, .eb-nav-bottom, .eb-toast, .eb-sheet, .eb-tabs-list, .eb-hint-card, .eb-course, .eb-empty { background: var(--background-surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .eb-card, .eb-stat, .eb-topbar, .eb-nav-top, .eb-nav-bottom, .eb-toast, .eb-sheet, .eb-tabs-list, .eb-hint-card, .eb-course, .eb-empty { background: var(--background-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Learnova motion: spring lift on hover, press-down on click */
+.eb-card, .eb-stat, .eb-course { transition: transform var(--duration-pop) var(--easing-spring), box-shadow var(--duration-normal) var(--easing-standard), background-color var(--duration-normal) var(--easing-standard); }
+.eb-card-action:hover, .eb-stat:hover, .eb-course:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); background: var(--eb-glass-strong); }
+.eb-btn { transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard), filter var(--duration-normal) var(--easing-standard); }
+.eb-btn:active { transform: scale(0.97); }
+
+/* Buttons: logo-gradient primary, glass secondary */
+.eb-btn-primary { background: var(--eb-grad-brand); color: var(--content-on-brand); box-shadow: 0 10px 24px -10px rgba(41, 51, 83, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.eb-btn-primary:hover { filter: brightness(1.08); }
+.eb-btn-accent { background: linear-gradient(135deg, var(--violet-600), var(--lavender-400)); }
+.eb-btn-secondary { background: var(--eb-glass-strong); border-color: var(--eb-glass-edge); }
+
+/* IconaMoon duotone: the soft layer is gold, and fills in when its card or button is hovered */
+.eb-icon { stroke: none; fill: none; overflow: visible; }
+.eb-icon .eb-icon-tint { fill: var(--icon-duotone); opacity: 0.45; transition: opacity var(--duration-normal) var(--easing-standard); }
+.eb-btn-primary .eb-icon-tint, .eb-stat.is-brand .eb-icon-tint { fill: var(--gold-300); opacity: 0.6; }
+:is(.eb-card-action, .eb-stat, .eb-nav-item, .eb-btn, .eb-icon-btn, .eb-course):hover .eb-icon-tint,
+.eb-nav-item[aria-current="page"] .eb-icon-tint { opacity: 0.95; }
+
+/* Learnova glow-pop: the icon tile lifts out of its card with a gold glow */
+.eb-stat-icon, .eb-card-icon { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(150deg, var(--neutral-0), var(--navy-100)); border: 1px solid var(--eb-glass-edge); color: var(--content-accent); box-shadow: 0 6px 14px -8px rgba(41, 51, 83, 0.35), inset 0 1px 0 #fff; transition: transform var(--duration-pop) var(--easing-spring), box-shadow var(--duration-normal) var(--easing-standard); }
+.eb-stat-icon .eb-icon, .eb-card-icon .eb-icon { width: 26px; height: 26px; }
+:is(.eb-stat, .eb-card-action):hover :is(.eb-stat-icon, .eb-card-icon) { transform: translateY(-4px) scale(1.08) rotate(-4deg); box-shadow: var(--shadow-glow-gold), inset 0 1px 0 #fff; }
+
+/* Sidebar: glass panel, active item = white glass pill with a gold indicator */
+.eb-nav-top { background: linear-gradient(170deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5)); box-shadow: var(--shadow-card); }
+.eb-nav-top .eb-nav-item { color: var(--ink-700); transition: background-color var(--duration-normal) var(--easing-standard), color var(--duration-normal) var(--easing-standard), transform var(--duration-pop) var(--easing-spring); }
+.eb-nav-top .eb-nav-item:hover { background: rgba(255, 255, 255, 0.75); transform: translateX(2px); }
+.eb-nav-top .eb-nav-item[aria-current="page"] { color: var(--content-accent); background: var(--neutral-0); border-color: var(--neutral-0); box-shadow: 0 6px 16px -8px rgba(41, 51, 83, 0.35); }
+.eb-nav-top .eb-nav-item[aria-current="page"]::before { background: linear-gradient(180deg, var(--gold-300), var(--gold-400)); }
+.eb-nav-help { background: var(--eb-grad-gold); }
+.eb-nav-bottom .eb-nav-item[aria-current="page"] .eb-nav-iconwrap { background: var(--neutral-0); box-shadow: 0 4px 12px -6px rgba(41, 51, 83, 0.4); }
+
+/* Tabs: the Leanship top pill nav. Glass track, white active pill, gold dot under it */
+.eb-tabs-list { padding: 5px; gap: 4px; border-radius: var(--radius-full); }
+.eb-tab { position: relative; color: var(--content-secondary); font-weight: 500; transition: background-color var(--duration-normal) var(--easing-standard), color var(--duration-normal) var(--easing-standard), box-shadow var(--duration-normal) var(--easing-standard); }
+.eb-tab:hover { color: var(--content-primary); background: rgba(255, 255, 255, 0.55); }
+.eb-tab[aria-selected="true"] { background: var(--neutral-0); color: var(--content-accent); font-weight: 600; box-shadow: 0 4px 14px -6px rgba(41, 51, 83, 0.3); }
+.eb-tab[aria-selected="true"]::after { display: block; content: ""; position: absolute; left: 50%; bottom: 5px; width: 14px; height: 3px; margin-left: -7px; border-radius: 3px; background: var(--nav-indicator); border: 0; }
+
+/* TopBar: glass, fields on a frosted white */
+.eb-topbar { border-radius: var(--radius-full); padding-left: var(--space-2); }
+.eb-topbar-search, .eb-topbar-chip, .eb-topbar-user { background: rgba(255, 255, 255, 0.7); border: 1px solid var(--eb-glass-edge); }
+.eb-topbar-search { border-radius: var(--radius-full); }
+.eb-topbar-chip { border-radius: var(--radius-full); }
+.eb-topbar-bell i { background: linear-gradient(135deg, var(--gold-300), var(--gold-400)); }
+.eb-topbar .eb-avatar { background: var(--eb-grad-brand); color: var(--content-on-brand); }
+
+/* StatCard: Leanship stat row. Big light number, duotone tile, gradient hero and gold card */
+.eb-stat.is-brand { background: radial-gradient(80% 90% at 100% 0%, rgba(236, 179, 82, 0.35) 0, transparent 60%), var(--eb-grad-brand); border-color: rgba(255, 255, 255, 0.25); color: var(--content-on-brand); }
+.eb-stat.is-brand .eb-stat-icon { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; box-shadow: none; }
+.eb-stat.is-brand .eb-stat-label, .eb-stat.is-brand .eb-stat-foot, .eb-stat.is-brand .eb-stat-value small { color: rgba(255, 255, 255, 0.9); }
+.eb-stat.is-brand .eb-stat-delta { background: var(--gold-300); color: var(--content-on-highlight); }
+.eb-stat.is-highlight { background: var(--eb-grad-gold); border-color: rgba(255, 255, 255, 0.6); }
+.eb-stat.is-highlight .eb-stat-icon { background: rgba(255, 255, 255, 0.55); color: var(--content-primary); }
+.eb-stat.is-highlight .eb-icon-tint { fill: var(--neutral-0); }
+.eb-stat-spark polyline { stroke: var(--lavender-400); }
+.eb-stat-ring .arc { stroke: var(--violet-600); }
+.eb-stat-delta.is-up { background: rgba(229, 244, 238, 0.9); }
+
+/* Progress and course band: logo gradients */
+.eb-progress-fill { background: var(--eb-grad-ring); }
+.eb-course-band { background: radial-gradient(70% 90% at 100% 0%, rgba(236, 179, 82, 0.45) 0, transparent 60%), var(--eb-grad-brand); }
+.eb-course-band .eb-pill { background: var(--gold-300); }
+
+/* Riya's hint: warm aurora glass (the Leanship AI Tutor card) */
+.eb-hint-card.is-riya { background: linear-gradient(150deg, rgba(255, 255, 255, 0.7), rgba(253, 243, 223, 0.75) 55%, rgba(255, 220, 200, 0.7)); }
+.eb-riya-bubble { background: var(--eb-glass-strong); -webkit-backdrop-filter: var(--eb-blur); backdrop-filter: var(--eb-blur); border: 1px solid var(--eb-glass-edge); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-card, .eb-stat, .eb-course, .eb-btn, .eb-nav-top .eb-nav-item, .eb-stat-icon, .eb-card-icon, .eb-icon-tint { transition: none; }
+  .eb-card-action:hover, .eb-stat:hover, .eb-course:hover, .eb-nav-top .eb-nav-item:hover, .eb-btn:active,
+  :is(.eb-stat, .eb-card-action):hover :is(.eb-stat-icon, .eb-card-icon) { transform: none; }
+}
+/* ================= DS4 v2: brand navy + charcoal, jree.in violets, gold accent; glass and motion that run on a ₹15k laptop =================
+   Performance rules (why this is fast anywhere):
+   1. Cards are "fake glass": a white sheen gradient over the static aurora ground. The ground is already soft, so a real blur behind a
+      card would look the same and cost a full repaint on every scroll frame. Real backdrop blur is kept only for layers that float over
+      moving content (top bar, mobile bottom bar, sheet, toast), and only on devices with a fine pointer and a wide screen.
+   2. Everything that moves animates transform or opacity only: the GPU composites it, no layout or paint, so it stays 60fps on low-end.
+      Hover shadows and glows are pre-painted on ::after layers and fade in by opacity.
+   3. Nothing animates forever; Reduce Motion puts everything at its end state. */
+.eb-screen {
+  --eb-grad-brand: linear-gradient(135deg, var(--navy-800) 0%, var(--violet-600) 72%, var(--lavender-400) 100%);
+  --eb-grad-button: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 45%, var(--violet-600) 100%);
+  --eb-grad-gold: linear-gradient(140deg, var(--gold-200) 0%, var(--gold-300) 55%, var(--gold-400) 100%);
+  --eb-grad-ring: linear-gradient(90deg, var(--violet-600), var(--lavender-400) 65%, var(--gold-400));
+  --eb-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.6) 100%);
+  --eb-glass-edge: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-sans);
+}
+.eb-text-display { font-weight: 600; letter-spacing: -0.025em; }
+.eb-stat-value { font-weight: 600; letter-spacing: -0.03em; }
+
+/* 1. Fake glass on cards: no backdrop-filter */
+.eb-card, .eb-stat, .eb-nav-top, .eb-tabs-list, .eb-hint-card, .eb-course, .eb-empty {
+  background: var(--eb-sheen); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--eb-glass-edge); box-shadow: var(--shadow-card), inset 0 1px 0 #fff;
+}
+/* Floating layers: nearly opaque by default (readable over anything, no blur cost) */
+.eb-topbar, .eb-nav-bottom, .eb-sheet, .eb-toast { background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--eb-glass-edge); }
+/* Real frosted blur only where it is cheap: desktop-class devices */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .eb-topbar, .eb-sheet, .eb-toast { background: rgba(255, 255, 255, 0.66); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .eb-card, .eb-stat, .eb-nav-top, .eb-tabs-list, .eb-hint-card, .eb-course, .eb-empty, .eb-topbar, .eb-nav-bottom, .eb-sheet, .eb-toast { background: var(--background-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* 2. Motion on the compositor only */
+.eb-card, .eb-stat, .eb-course { position: relative; isolation: isolate; transition: transform var(--duration-pop) var(--easing-spring); }
+.eb-card::after, .eb-stat::after, .eb-course::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-hover); opacity: 0; transition: opacity var(--duration-normal) var(--easing-standard); pointer-events: none; z-index: -1; }
+.eb-card-action:hover, .eb-stat:hover, .eb-course:hover { transform: translateY(-3px); box-shadow: var(--shadow-card), inset 0 1px 0 #fff; background: var(--eb-sheen); }
+.eb-card-action:hover::after, .eb-stat:hover::after, .eb-course:hover::after { opacity: 1; }
+
+.eb-stat-icon, .eb-card-icon { position: relative; transition: transform var(--duration-pop) var(--easing-spring); background: linear-gradient(150deg, #fff, var(--navy-100)); color: var(--content-accent); }
+.eb-stat-icon::after, .eb-card-icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-glow-gold); opacity: 0; transition: opacity var(--duration-normal) var(--easing-standard); pointer-events: none; }
+:is(.eb-stat, .eb-card-action):hover :is(.eb-stat-icon, .eb-card-icon) { transform: translateY(-4px) scale(1.08) rotate(-4deg); box-shadow: 0 6px 14px -8px rgba(41, 51, 83, 0.35), inset 0 1px 0 #fff; }
+:is(.eb-stat, .eb-card-action):hover :is(.eb-stat-icon, .eb-card-icon)::after { opacity: 1; }
+
+.eb-btn { transition: transform var(--duration-fast) var(--easing-standard), opacity var(--duration-fast) var(--easing-standard); }
+.eb-btn-primary { background: var(--eb-grad-button); box-shadow: 0 10px 24px -12px rgba(41, 51, 83, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.eb-btn-primary:hover, .eb-btn-accent:hover { transform: translateY(-1px); filter: none; box-shadow: 0 10px 24px -12px rgba(41, 51, 83, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.eb-btn-accent { background: linear-gradient(135deg, var(--violet-600), var(--violet-500)); }
+
+.eb-nav-top .eb-nav-item { transition: transform var(--duration-pop) var(--easing-spring), background-color var(--duration-fast) linear, color var(--duration-fast) linear; }
+.eb-nav-top .eb-nav-item[aria-current="page"] { color: var(--content-accent); }
+
+/* Duotone icons: lavender at rest, warming to gold on hover and on the current page (a tiny fill change, no layout) */
+.eb-icon .eb-icon-tint { fill: var(--icon-duotone); opacity: 0.4; transition: fill var(--duration-normal) var(--easing-standard), opacity var(--duration-normal) var(--easing-standard); }
+:is(.eb-card-action, .eb-stat, .eb-nav-item, .eb-btn, .eb-icon-btn, .eb-course):hover .eb-icon-tint,
+.eb-nav-item[aria-current="page"] .eb-icon-tint { fill: var(--icon-duotone-active); opacity: 0.95; }
+.eb-btn-primary .eb-icon-tint, .eb-btn-accent .eb-icon-tint, .eb-stat.is-brand .eb-icon-tint { fill: var(--gold-300); opacity: 0.7; }
+.eb-stat.is-highlight .eb-icon-tint { fill: #fff; opacity: 0.9; }
+
+/* Colour: brand navy hero into jree violet, lime chip from jree, gold highlight */
+.eb-stat.is-brand { background: radial-gradient(70% 80% at 100% 0%, rgba(238, 181, 78, 0.28) 0, transparent 60%), var(--eb-grad-brand); }
+.eb-stat.is-brand .eb-stat-delta { background: var(--lime-400); color: var(--content-on-highlight); }
+.eb-stat.is-highlight { background: var(--eb-grad-gold); }
+.eb-stat-spark polyline { stroke: var(--lavender-400); }
+.eb-stat-ring .arc { stroke: var(--violet-600); }
+.eb-progress-fill { background: var(--eb-grad-ring); }
+.eb-course-band { background: radial-gradient(70% 90% at 100% 0%, rgba(238, 181, 78, 0.35) 0, transparent 60%), var(--eb-grad-brand); }
+.eb-topbar .eb-avatar { background: var(--eb-grad-brand); }
+.eb-topbar-bell i { background: var(--gold-400); }
+.eb-hint-card.is-riya { background: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(253, 244, 226, 0.9) 55%, rgba(246, 220, 236, 0.85)); }
+.eb-riya-bubble { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, 0.92); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-card, .eb-stat, .eb-course, .eb-btn, .eb-nav-top .eb-nav-item, .eb-stat-icon, .eb-card-icon, .eb-icon-tint,
+  .eb-card::after, .eb-stat::after, .eb-course::after, .eb-stat-icon::after, .eb-card-icon::after { transition: none; }
+  .eb-card-action:hover, .eb-stat:hover, .eb-course:hover, .eb-btn-primary:hover, .eb-btn-accent:hover,
+  :is(.eb-stat, .eb-card-action):hover :is(.eb-stat-icon, .eb-card-icon) { transform: none; }
+}
+.eb-nav-top .eb-nav-item { text-align: left; }
+
+/* ===================== DS5 brand layer (19 Dec) =====================
+   The bridge curve from the EB Learning logo, as a glass band. Glass = white gradients + a light edge, never a blur.
+   All motion is transform/opacity, so it stays smooth on low-end laptops. */
+.eb-brand-card { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-card); color: var(--content-on-brand); background: var(--eb-tone); box-shadow: 0 18px 40px -24px rgba(29, 36, 59, 0.55); transition: transform var(--duration-pop) var(--easing-spring); font-family: var(--font-sans); }
+.eb-brand-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 26px 50px -22px rgba(29, 36, 59, 0.6); opacity: 0; transition: opacity var(--duration-normal) var(--easing-standard); pointer-events: none; z-index: -1; }
+.eb-brand-card:hover { transform: translateY(-3px); }
+.eb-brand-card:hover::after { opacity: 1; }
+.eb-brand-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255, 255, 255, 0.22); pointer-events: none; z-index: 2; }
+
+/* Track colour pairs: text always sits on the darker start of the gradient. */
+.is-career { --eb-tone: linear-gradient(135deg, var(--navy-800) 0%, var(--violet-600) 72%, var(--lavender-400) 100%); }
+.is-voice { --eb-tone: linear-gradient(135deg, var(--violet-600) 0%, var(--violet-500) 45%, var(--lavender-400) 100%); }
+.is-digital { --eb-tone: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--navy-600) 100%); }
+.is-warm { --eb-tone: linear-gradient(135deg, var(--gold-200) 0%, var(--gold-300) 58%, var(--gold-400) 100%); color: var(--ink-950); }
+
+.eb-bridge { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.eb-bridge-shine { transform: translateX(0); transition: transform 0.9s var(--easing-standard); }
+.eb-brand-card:hover .eb-bridge-shine, .eb-course:hover .eb-bridge-shine { transform: translateX(540px); }
+.eb-bridge-fill { animation: eb-band-in 0.7s var(--easing-standard) both; }
+@keyframes eb-band-in { from { opacity: 0; transform: translateY(10px); } }
+
+.eb-pill-glass { background: rgba(255, 255, 255, 0.16); color: var(--content-on-brand); border: 1px solid rgba(255, 255, 255, 0.38); }
+.is-warm .eb-pill-glass { background: rgba(255, 255, 255, 0.55); color: var(--ink-950); border-color: rgba(255, 255, 255, 0.9); }
+
+/* Course banner (the sketch) */
+.eb-banner { min-height: 260px; }
+.eb-desktop .eb-banner, .eb-auto .eb-banner { aspect-ratio: 2 / 1; min-height: 240px; }
+.eb-banner-body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-5) var(--space-5) var(--space-6); max-width: 64%; }
+.eb-mobile .eb-banner-body { max-width: 100%; padding: var(--space-4) var(--space-4) var(--space-5); padding-right: 30%; }
+.eb-banner-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-1); }
+.eb-banner-title, .eb-hero-title { margin: 0; font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.02em; font-size: var(--eb-title); line-height: var(--eb-title-lh); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.eb-hero-title { font-size: var(--eb-display); line-height: var(--eb-display-lh); }
+.eb-banner-desc { margin: 0; font-size: var(--eb-small); line-height: var(--eb-small-lh); color: rgba(255, 255, 255, 0.86); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.is-warm .eb-banner-desc { color: var(--ink-800); }
+.eb-banner-cta { margin-top: var(--space-2); display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-full); border: 0; background: var(--neutral-0); color: var(--navy-800); font: 600 var(--eb-label)/1 var(--font-sans); cursor: pointer; transition: transform var(--duration-pop) var(--easing-spring); }
+.eb-banner-cta:hover { transform: translateX(3px); }
+.eb-banner-cta:active { transform: scale(0.97); }
+.eb-banner-cta:focus-visible, .eb-chip:focus-visible { outline: 3px solid var(--lime-400); outline-offset: 2px; }
+.is-warm .eb-banner-cta { background: var(--navy-800); color: var(--neutral-0); }
+
+/* Riya sits between the two ribbons: anchored on the lower swoosh (x 83%, y 69%), ribbon 2 drawn in front of her feet. */
+.eb-banner-riya { position: absolute; z-index: 1; left: 83%; bottom: 31%; width: clamp(80px, 21%, 128px); height: auto; transform: translate(-50%, 22%); animation: eb-riya-land 0.7s var(--easing-spring) 0.15s both; transition: transform var(--duration-pop) var(--easing-spring); filter: drop-shadow(0 6px 6px rgba(29, 36, 59, 0.25)); }
+.eb-brand-card:hover .eb-banner-riya { transform: translate(-50%, 14%); }
+@keyframes eb-riya-land { from { opacity: 0; transform: translate(-50%, 60%); } }
+
+/* Hero (greeting) */
+.eb-hero { min-height: 240px; }
+.eb-hero .eb-banner-body { max-width: 62%; }
+.eb-mobile .eb-hero .eb-banner-body { max-width: 100%; padding-right: var(--space-4); padding-bottom: 38%; }
+.eb-mobile .eb-hero .eb-banner-riya { left: 80%; }
+.eb-hero-next { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border-radius: 18px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); flex-wrap: wrap; }
+.eb-hero-next .eb-banner-cta { margin-top: 0; }
+.eb-hero-next-text { display: flex; flex-direction: column; margin-right: var(--space-2); }
+.eb-hero-next-text small { font-size: var(--eb-caption); color: rgba(255, 255, 255, 0.78); }
+.eb-hero-next-text b { font-weight: 600; font-size: var(--eb-label); }
+
+/* Glass frame: the Nexa "frame in a frame" */
+.eb-frame { padding: 5px; border-radius: calc(var(--radius-card) + 6px); border: 1.5px solid rgba(255, 255, 255, 0.95); background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(214, 224, 247, 0.28) 60%, rgba(255, 255, 255, 0.4)); box-shadow: inset 0 1px 0 #fff, 0 16px 36px -24px rgba(29, 36, 59, 0.45); }
+.eb-frame-body { border-radius: var(--radius-card); background: linear-gradient(108deg, #fff, rgba(247, 248, 253, 0.96)); border: 1px solid rgba(41, 51, 83, 0.07); box-shadow: 0 1px 3px rgba(41, 51, 83, 0.08); padding: var(--eb-card-padding); color: var(--content-primary); }
+
+/* Glass icon */
+
+/* Riya guide */
+.eb-guide-body { display: flex; gap: var(--space-4); align-items: flex-start; }
+.eb-guide-riya { width: 72px; height: auto; flex: none; animation: eb-riya-land 0.7s var(--easing-spring) both; }
+.eb-guide-main { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.eb-guide-name { font-size: var(--eb-caption); font-weight: 600; color: var(--content-brand); }
+.eb-guide-says { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: var(--eb-heading); line-height: var(--eb-heading-lh); color: var(--content-primary); }
+.eb-guide-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+.eb-chip { min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--border-subtle); background: var(--neutral-0); color: var(--content-primary); font: 500 var(--eb-label)/1 var(--font-sans); cursor: pointer; transition: transform var(--duration-pop) var(--easing-spring), background-color var(--duration-normal) var(--easing-standard); }
+.eb-chip:hover { transform: translateY(-2px); background: var(--navy-50); }
+.eb-chip.is-primary { background: var(--navy-800); border-color: var(--navy-800); color: var(--neutral-0); }
+.eb-chip.is-primary:hover { background: var(--navy-700); }
+
+/* Bridge inside the small course card and the brand stat card */
+.eb-course-band { overflow: hidden; background: var(--eb-tone, linear-gradient(135deg, var(--navy-800) 0%, var(--violet-600) 72%, var(--lavender-400) 100%)); }
+.eb-course-band::after { display: none; }
+.eb-course-band > :not(.eb-bridge) { position: relative; z-index: 1; }
+.eb-course-band .eb-pill { position: absolute; }
+.eb-stat.is-brand { position: relative; overflow: hidden; isolation: isolate; }
+.eb-stat.is-brand > :not(.eb-bridge) { position: relative; z-index: 1; }
+.eb-stat-bridge { opacity: 0.7; }
+
+/* Phones: the hero's text is too tall for Riya to stand on the bridge, so she sits top right beside the greeting. */
+.eb-mobile .eb-hero .eb-banner-riya { left: auto; right: var(--space-3); top: var(--space-3); bottom: auto; width: 64px; transform: none; animation-name: eb-riya-drop; }
+.eb-mobile .eb-hero:hover .eb-banner-riya { transform: translateY(-4px); }
+.eb-mobile .eb-hero .eb-banner-body { padding-bottom: var(--space-6); }
+.eb-mobile .eb-hero .eb-banner-badges, .eb-mobile .eb-hero .eb-hero-title { max-width: calc(100% - 64px); }
+@keyframes eb-riya-drop { from { opacity: 0; transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .eb-brand-card, .eb-banner-cta, .eb-chip, .eb-gi-back, .eb-gi-front, .eb-banner-riya, .eb-bridge-shine { transition: none; }
+  .eb-bridge-fill, .eb-banner-riya, .eb-guide-riya { animation: none; }
+  .eb-brand-card:hover, .eb-chip:hover, .eb-banner-cta:hover { transform: none; }
+  .eb-brand-card:hover .eb-banner-riya { transform: translate(-50%, 22%); }
+  .eb-brand-card:hover .eb-bridge-shine, .eb-course:hover .eb-bridge-shine { transform: none; }
+}
+
+/* ===== DS5 glass ring (19 Dec, from the Nexa frame): every main surface sits inside a see-through ring =====
+   Drawn with box-shadow spread, so it needs no extra markup and no blur. The page's colour glows show through the ring. */
+.eb-screen {
+  --eb-ring: 0 0 0 5px rgba(255, 255, 255, 0.4), 0 0 0 6.5px rgba(255, 255, 255, 0.95);
+  --eb-ring-depth: 0 1px 3px rgba(41, 51, 83, 0.08), 0 18px 36px -24px rgba(29, 36, 59, 0.4);
+}
+.eb-card, .eb-stat, .eb-course, .eb-hint-card, .eb-empty, .eb-nav-top, .eb-nav-bottom, .eb-tabs-list { box-shadow: var(--eb-ring), var(--eb-ring-depth); border-color: rgba(41, 51, 83, 0.07); }
+.eb-card-action:hover, .eb-stat:hover, .eb-course:hover { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.55), 0 0 0 6.5px #fff, 0 2px 4px rgba(41, 51, 83, 0.08), 0 24px 44px -24px rgba(29, 36, 59, 0.45); }
+.eb-stat.is-brand, .eb-stat.is-highlight, .eb-brand-card { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.45), 0 0 0 6.5px rgba(255, 255, 255, 0.95), 0 18px 40px -24px rgba(29, 36, 59, 0.55); }
+.eb-brand-card::before { border-color: rgba(255, 255, 255, 0.3); }
+
+/* ===== DS5 glass icons v2 (19 Dec): drawn per icon, Nexa method. Solid piece behind, glass shape in front, soft flat tile. ===== */
+.eb-gicon { --gi-back-1: var(--violet-600); --gi-back-2: var(--lavender-400); --gi-glass-1: #c9c2f6; --gi-glass-2: var(--lavender-400); --gi-detail: var(--violet-600);
+  display: inline-grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 14px; background: #f2f1fc; padding: 9px; transition: transform var(--duration-pop) var(--easing-spring); }
+.eb-gicon.is-sm { width: 44px; height: 44px; padding: 7px; border-radius: 12px; }
+.eb-gicon.is-lg { width: 68px; height: 68px; padding: 11px; border-radius: 18px; }
+.eb-gicon svg { display: block; overflow: visible; }
+.eb-gi-detail { stroke: var(--gi-detail); }
+.eb-gi-back, .eb-gi-front { transform-box: fill-box; transform-origin: center; transition: transform var(--duration-pop) var(--easing-spring); }
+.eb-gicon:hover, .eb-card-action:hover .eb-gicon, .eb-brand-card:hover .eb-gicon, .eb-frame:hover .eb-gicon { transform: translateY(-2px); }
+.eb-gicon:hover .eb-gi-back, .eb-card-action:hover .eb-gi-back, .eb-brand-card:hover .eb-gi-back, .eb-frame:hover .eb-gi-back { transform: translate(1.5px, -1.5px); }
+/* On coloured cards: gold piece behind, whiter glass, see-through tile. */
+.eb-brand-card:not(.is-warm) .eb-gicon { --gi-back-1: var(--gold-300); --gi-back-2: var(--gold-400); --gi-glass-1: #fff; --gi-glass-2: #e6e2ff; --gi-detail: #fff; background: rgba(255, 255, 255, 0.14); }
+.eb-brand-card.is-warm .eb-gicon { --gi-back-1: var(--navy-800); --gi-back-2: var(--violet-600); background: rgba(255, 255, 255, 0.4); }
+@media (prefers-reduced-motion: reduce) { .eb-gicon, .eb-gi-back, .eb-gi-front { transition: none; } }
+
+/* ===== DS5 filled ribbon (20 Dec): the logo swoosh as a solid ribbon, a colour shade per track, Riya inside it ===== */
+.eb-screen { --rb-1: rgba(183, 174, 240, 0.3); --rb-2: #b7aef0; --rb-3: var(--lime-400); }
+.is-career { --rb-1: rgba(201, 195, 246, 0.35); --rb-2: #c9c3f6; --rb-3: var(--lime-400); }
+.is-voice { --rb-1: rgba(217, 211, 251, 0.35); --rb-2: #d9d3fb; --rb-3: #f3b9d2; }
+.is-digital { --rb-1: rgba(169, 184, 234, 0.35); --rb-2: #a9b8ea; --rb-3: #c9c3f6; }
+.is-warm { --rb-1: rgba(255, 255, 255, 0.35); --rb-2: #fff; --rb-3: #b7aef0; }
+.eb-bridge-fill { opacity: 0.78; }
+.eb-banner > .eb-bridge, .eb-hero > .eb-bridge { z-index: 1; }
+/* Ribbon 2 (under the lower swoosh) per track; grain = frosted glass. */
+.eb-screen, .is-career { --rc-1: rgba(133, 119, 224, 0.55); --rc-2: #8577e0; --rc-3: #b7aef0; }
+.is-voice { --rc-1: rgba(142, 127, 224, 0.55); --rc-2: #9a86e4; --rc-3: #e59cc0; }
+.is-digital { --rc-1: rgba(75, 93, 154, 0.55); --rc-2: #4b5d9a; --rc-3: #8fa3e0; }
+.is-warm { --rc-1: rgba(183, 174, 240, 0.55); --rc-2: #b7aef0; --rc-3: #8577e0; }
+.eb-bridge-under { opacity: 0.82; }
+/* Faint grain on the card colour itself, lighter than the ribbons' grain. */
+.eb-brand-card { background: url(data:image/png;base64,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) 0 0 / 64px 64px repeat, var(--eb-tone); }
+/* ===== DS5 fixes (20 Dec, Aniket's review) =====
+   1. Riya stands between the two ribbons wherever the bands are placed, even when they are wrapped (canvas imports):
+      both ribbons share Riya's layer, so source order does it: upper ribbon, Riya, lower ribbon, text.
+   2. Phones too: Riya stays on the bridge (bottom right); the text keeps the left 70%.
+   3. Course cards stay white: only the band carries the track colour, and Riya never sits on a course card.
+   4. Desktop side nav runs the full height of the page; the help card sits at the bottom. */
+.eb-brand-card .eb-bridge { z-index: 1; }
+.eb-brand-card .eb-banner-body { z-index: 2; }
+.eb-mobile .eb-hero .eb-banner-riya { left: 82%; right: auto; top: auto; bottom: 31%; width: 88px; transform: translate(-50%, 22%); animation-name: eb-riya-land; }
+.eb-mobile .eb-hero:hover .eb-banner-riya { transform: translate(-50%, 14%); }
+.eb-mobile .eb-hero .eb-banner-body { max-width: 100%; padding: var(--space-5) 30% 72px var(--space-5); }
+.eb-mobile .eb-hero .eb-banner-badges, .eb-mobile .eb-hero .eb-hero-title { max-width: none; }
+.eb-course { background: var(--neutral-0); }
+.eb-course .eb-banner-riya { display: none; }
+.eb-nav-top { height: 100%; box-sizing: border-box; }
+.eb-nav-help { margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .eb-mobile .eb-hero:hover .eb-banner-riya { transform: translate(-50%, 22%); } }
+/* ===== DS5 hero stats, badges, Riya size (20 Dec, Aniket's review 2) =====
+   Hero stats: one frosted pattern for all tiles (no odd gold one). Real blur here only: small tiles, and the text must read on the ribbons.
+   Badges: more room inside and between them.
+   Riya on the hero: bigger, she owns the right side. */
+.eb-hero-stats { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.eb-hero-stat { display: flex; flex-direction: column; gap: 2px; min-width: 112px; padding: 12px 16px; border-radius: 16px; color: #fff;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12)); border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px -12px rgba(29, 36, 59, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+.eb-hero-stat b { font: 600 22px/28px var(--font-heading); text-shadow: 0 1px 2px rgba(29, 36, 59, 0.25); }
+.eb-hero-stat b small { font-size: 14px; font-weight: 500; opacity: 0.9; }
+.eb-hero-stat span { font-size: 12px; line-height: 18px; font-weight: 500; color: rgba(255, 255, 255, 0.95); }
+@media (prefers-reduced-transparency: reduce) { .eb-hero-stat { background: rgba(29, 36, 59, 0.55); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.eb-mobile .eb-hero-stat { min-width: 0; flex: 1; padding: 10px 12px; }
+
+.eb-pill { gap: 6px; padding: 5px 12px; font-size: 12px; line-height: 16px; letter-spacing: 0.01em; }
+.eb-pill-glass { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.eb-banner-badges { gap: var(--space-2); margin-bottom: var(--space-2); }
+.eb-course-band .eb-pill { top: var(--space-4); left: var(--space-4); }
+
+.eb-hero .eb-banner-riya { width: clamp(96px, 24%, 200px); }
+.eb-mobile .eb-hero .eb-banner-riya { width: 104px; }
+/* Hero stats are white frosted glass (Aniket, 20 Dec): white fill + blur, dark text, no violet tint. */
+.eb-hero-stat { color: var(--content-primary); background: rgba(255, 255, 255, 0.82); border-color: rgba(255, 255, 255, 0.95); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(29, 36, 59, 0.55); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.eb-hero-stat b { color: var(--content-primary); text-shadow: none; }
+.eb-hero-stat span { color: var(--content-secondary); }
+@media (prefers-reduced-transparency: reduce) { .eb-hero-stat { background: #fff; } }
+/* Hero stats = frosted glass (Aniket ref, 20 Dec): see-through milky white, strong blur, light sheen top-left, bright hairline edge. */
+.eb-hero-stat { color: var(--ink-950);
+  background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.55), transparent 60%), linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 18px rgba(255, 255, 255, 0.18), 0 12px 28px -16px rgba(29, 36, 59, 0.5);
+  -webkit-backdrop-filter: blur(28px) saturate(150%) brightness(1.08); backdrop-filter: blur(28px) saturate(150%) brightness(1.08); }
+.eb-hero-stat b { color: var(--ink-950); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
+.eb-hero-stat span { color: var(--ink-800); }
+/* Riya on the hero, bigger and further right (Aniket, 20 Dec): she fills the right side; her far wing may run off the card edge. */
+.eb-hero .eb-banner-riya { left: 89%; width: clamp(120px, 30%, 260px); }
+.eb-mobile .eb-hero .eb-banner-riya { left: 84%; width: 112px; }
+/* Riya's body below the front ribbon fades into it, so she sits in the ribbon instead of showing through it (Aniket, 20 Dec). */
+.eb-hero .eb-banner-riya { -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.18) 86%, transparent 97%); mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.18) 86%, transparent 97%); }
+/* Hero stats styled like the glass badge: light white fill, white edge, blur behind, white text. */
+.eb-hero-stat { color: #fff; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -16px rgba(29, 36, 59, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
+.eb-hero-stat b { color: #fff; text-shadow: 0 1px 2px rgba(29, 36, 59, 0.2); }
+.eb-hero-stat span { color: rgba(255, 255, 255, 0.92); }
+@media (prefers-reduced-transparency: reduce) { .eb-hero-stat { background: rgba(29, 36, 59, 0.45); } }
+/* Side nav active item = Learnova style (Aniket, 20 Dec): soft fill, hairline ring, and a 3px accent on the left edge that follows the rounded corner. */
+.eb-nav-top .eb-nav-item { border-radius: 12px; }
+.eb-nav-top .eb-nav-item[aria-current="page"] { color: var(--content-primary); background: linear-gradient(100deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7)); border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(41, 51, 83, 0.1), inset 3px 0 0 var(--nav-indicator), 0 6px 16px -10px rgba(41, 51, 83, 0.35); }
+.eb-nav-top .eb-nav-item[aria-current="page"]::before { content: none; }
+.eb-nav-top .eb-nav-item:hover { transform: none; }
+/* Glass ring tightened to 2px (Aniket, 20 Dec, matches the Figma): 2px see-through glass + 1px white edge, on every surface and frame. */
+.eb-screen { --eb-ring: 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.95); }
+.eb-card-action:hover, .eb-stat:hover, .eb-course:hover { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65), 0 0 0 3px #fff, 0 2px 4px rgba(41, 51, 83, 0.08), 0 24px 44px -24px rgba(29, 36, 59, 0.45); }
+.eb-stat.is-brand, .eb-stat.is-highlight, .eb-brand-card { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.95), 0 18px 40px -24px rgba(29, 36, 59, 0.55); }
+.eb-frame { padding: 2px; border-width: 1px; border-radius: calc(var(--radius-card) + 3px); }
+
+/* 20 Dec: Urdu (Nastaliq) needs much taller lines or its dots collide. */
+.eb-screen :lang(ur) { line-height: 2; }
+
+/* 20 Dec: collapsible sidebar (Veylix). Open 248px, collapsed 76px icon rail. Width snaps; labels fade in on open (opacity only). */
+.eb-nav-top { position: relative; }
+.eb-nav-top .eb-nav-brand { position: relative; }
+.eb-nav-mark { display: none; width: 40px; height: 40px; }
+.eb-nav-toggle { position: absolute; right: calc(-1 * var(--space-4) - 14px); top: 50%; transform: translateY(-60%); width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid var(--neutral-0); background: var(--neutral-0); color: var(--ink-700); display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 1px rgba(41, 51, 83, 0.1), 0 4px 10px -4px rgba(41, 51, 83, 0.35); z-index: 3; transition: transform var(--duration-pop) var(--easing-spring), color var(--duration-fast) linear; }
+.eb-nav-toggle::before { content: ""; position: absolute; inset: -8px; } /* 44px hit area */
+.eb-nav-toggle .eb-icon { transform: rotate(180deg); transition: transform var(--duration-normal) var(--easing-standard); }
+.eb-nav-toggle:hover { color: var(--content-accent); transform: translateY(-60%) scale(1.08); }
+.eb-nav-toggle:focus-visible { outline: 2px solid var(--violet-600); outline-offset: 2px; }
+.eb-nav-top:not(.is-collapsed) .eb-nav-label, .eb-nav-top:not(.is-collapsed) .eb-nav-group-label, .eb-nav-top:not(.is-collapsed) .eb-nav-help { animation: eb-nav-fade var(--duration-normal) var(--easing-standard); }
+@keyframes eb-nav-fade { from { opacity: 0; } to { opacity: 1; } }
+.eb-nav-top.is-collapsed { width: 76px; padding-inline: 12px; }
+.eb-nav-top.is-collapsed .eb-nav-logo, .eb-nav-top.is-collapsed .eb-nav-help, .eb-nav-top.is-collapsed .eb-nav-group-label { display: none; }
+.eb-nav-top.is-collapsed .eb-nav-mark { display: block; }
+.eb-nav-top.is-collapsed .eb-nav-toggle { right: -26px; }
+.eb-nav-top.is-collapsed .eb-nav-toggle .eb-icon { transform: none; }
+.eb-nav-top.is-collapsed .eb-nav-group { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
+.eb-nav-top.is-collapsed .eb-nav-group:last-of-type { border-bottom: 0; }
+.eb-nav-top.is-collapsed .eb-nav-item { justify-content: center; padding: 0; }
+.eb-nav-top.is-collapsed .eb-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* still read by screen readers */
+/* Hover / keyboard-focus label, since the rail has no text */
+.eb-nav-top.is-collapsed .eb-nav-item::after { content: attr(data-label); position: absolute; left: calc(100% + 14px); top: 50%; transform: translate(-4px, -50%); opacity: 0; pointer-events: none; white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: var(--navy-800); color: var(--neutral-0); font: 600 12px/16px var(--font-sans); box-shadow: 0 6px 16px -8px rgba(29, 36, 59, 0.5); z-index: 4; transition: opacity var(--duration-fast) linear, transform var(--duration-fast) var(--easing-standard); }
+.eb-nav-top.is-collapsed .eb-nav-item:hover::after, .eb-nav-top.is-collapsed .eb-nav-item:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+@media (prefers-reduced-motion: reduce) { .eb-nav-top .eb-nav-label, .eb-nav-top .eb-nav-group-label, .eb-nav-top .eb-nav-help { animation: none; } .eb-nav-toggle, .eb-nav-toggle .eb-icon, .eb-nav-top.is-collapsed .eb-nav-item::after { transition: none; } }
+
+/* Hover lift: calm ease, no spring overshoot, so cards rise once and settle instead of bobbing. */
+.eb-card, .eb-stat, .eb-course { transition: transform 240ms var(--easing-standard), box-shadow 240ms var(--easing-standard), background-color 240ms var(--easing-standard); }
+.eb-card-action:hover, .eb-stat:hover, .eb-course:hover { transform: translateY(-2px); }
+
+/* Course card rhythm: title and description read as one block (6px), facts stack tight (6px), groups split by 12-16px.
+   Icons pulled 2px left so their drawn edge lines up with the title and text above. */
+.eb-course-body > .eb-text-heading { margin-bottom: -6px; }
+.eb-course-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+.eb-course-meta span { gap: 6px; }
+.eb-course-meta .eb-icon { margin-left: -2px; }
+.eb-course-body > .eb-progress { margin-top: 4px; }
+
+/* 20 Dec: tighter line heights. Generous leading (1.5) only for body text learners actually read;
+   UI text (labels, card copy, meta) ~1.3, headings ~1.15-1.2. Still even numbers. */
+.eb-mobile, .eb-auto { --eb-display-lh: 28px; --eb-title-lh: 24px; --eb-heading-lh: 22px; --eb-label-lh: 18px; --eb-small-lh: 18px; --eb-caption-lh: 16px; }
+.eb-desktop { --eb-display-lh: 44px; --eb-title-lh: 32px; --eb-heading-lh: 24px; --eb-label-lh: 18px; --eb-small-lh: 18px; --eb-caption-lh: 16px; }
+@media (min-width: 1024px) { .eb-auto { --eb-display-lh: 44px; --eb-title-lh: 32px; --eb-heading-lh: 24px; --eb-label-lh: 18px; --eb-small-lh: 18px; } }
+
+/* Course card: 12px inside padding on every side (body and band), so text, badge and button share one edge. */
+.eb-course-body { padding: 12px; }
+.eb-course-band { padding-left: 12px; padding-right: 12px; }
+.eb-course-band .eb-pill { left: 12px; top: 12px; }
+
+/* Side nav footer: Settings, Support, Log out under the Riya help card. */
+.eb-nav-foot { margin-top: var(--space-3); }
+
+
+/* StatTiles (20 Dec): the four numbers under the hero, built from the action Card (icon chip, title, meta, chevron)
+   so they lift, glow and tilt the icon like every other action card. Read-only: no chevron. 4 across on desktop, 2x2 on phone.
+   Day 0: add .is-empty to the row (zeros in muted ink). */
+.eb-stat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.eb-mobile .eb-stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.eb-stat-tiles .eb-card-action { padding: 12px; }
+.eb-stat-tiles .eb-card-head { gap: 10px; align-items: center; }
+.eb-stat-tiles .eb-card-icon { width: 40px; height: 40px; border-radius: 12px; }
+.eb-stat-tiles .eb-card-icon .eb-icon { width: 22px; height: 22px; }
+.eb-stat-tiles .eb-card-head > div { min-width: 0; }
+.eb-stat-tiles .eb-text-heading { font-size: 18px; line-height: 22px; white-space: nowrap; }
+.eb-stat-tiles .eb-text-heading small { font-size: 12px; font-weight: 500; color: var(--content-secondary); }
+.eb-stat-tiles .eb-text-small { font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eb-stat-tiles.is-empty .eb-text-heading { color: var(--content-secondary); font-weight: 500; }
+
+/* Hero text stays readable where it crosses the light ribbon: full white, a soft navy shadow under the letters. */
+.eb-hero .eb-hero-title { text-shadow: 0 1px 2px rgba(29, 36, 59, 0.35), 0 2px 12px rgba(29, 36, 59, 0.25); }
+.eb-hero .eb-banner-desc { color: #fff; font-weight: 500; text-shadow: 0 1px 2px rgba(29, 36, 59, 0.55), 0 0 10px rgba(29, 36, 59, 0.35); }
+
+/* StatTiles are read-only: no chevron, no pointer; they still lift on hover. */
+.eb-stat-tiles .eb-card-action { cursor: default; }
+
+
+/* Course card: the programme ("Year 1") is a small rounded badge in the white body, above the title (was on the colour band). */
+.eb-course-year { align-self: flex-start; margin-bottom: -4px; padding: 4px 10px; border-radius: 8px; background: var(--navy-50); color: var(--violet-600); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em; }
+
+/* Desktop top bar: 2px between the bar and its inner pills, the same glass gap as cards and the side nav. */
+.eb-topbar:not(.is-mobile) { padding: 2px; }
+
+/* Collapsed sidebar shows the kit's EB + swoosh + Learning mark (Watermark file, no circle), like the ELITE portal. */
+.eb-nav-mark { width: 48px; height: auto; }
+
+/* Side nav: divider between your places and account actions */
+.eb-nav-divider { border: 0; height: 1px; margin: 8px 12px; background: rgba(41, 51, 83, 0.1); flex: none; }
+.eb-nav-top.is-collapsed .eb-nav-divider { margin: 8px; }
+
+/* Side nav logo: left edge lines up with the menu icons; 15% bigger. Collapsed mark stays centred. */
+.eb-nav-top .eb-nav-brand { justify-content: flex-start; padding-left: calc(var(--space-3) + 1px); }
+.eb-nav-top .eb-nav-logo { height: 60px; }
+.eb-nav-top.is-collapsed .eb-nav-brand { justify-content: center; padding-left: 0; }
+
+/* Softer, natural shadows (20 Dec): lighter depth; cards inside a container lighter still */
+:root, .eb-screen { --eb-ring-depth: 0 1px 2px rgba(41, 51, 83, 0.06), 0 12px 28px -20px rgba(29, 36, 59, 0.22); }
+.eb-card .eb-card, .eb-card .eb-stat, .eb-card .eb-course { box-shadow: 0 0 0 1px rgba(41, 51, 83, 0.05), 0 1px 2px rgba(41, 51, 83, 0.04), 0 8px 18px -14px rgba(29, 36, 59, 0.16); }
+.eb-card-action:hover, .eb-stat:hover, .eb-course:hover { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65), 0 0 0 3px #fff, 0 2px 4px rgba(41, 51, 83, 0.06), 0 16px 32px -22px rgba(29, 36, 59, 0.3); }
+.eb-btn-primary, .eb-btn-primary:hover { box-shadow: 0 6px 16px -10px rgba(41, 51, 83, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); }

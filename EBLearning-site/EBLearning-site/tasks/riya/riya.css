@@ -1,0 +1,21 @@
+/* Riya's spot. The canvas is bigger than the spot, so a raised wing or a jump is never cut. */
+.riya { position: relative; display: block; flex: none; width: var(--riya, 92px); height: var(--riya, 92px); pointer-events: none; }
+.riya > canvas, .riya > img { position: absolute; left: -30%; bottom: -14%; width: 160%; height: 160%; max-width: none; }
+.riya > canvas { opacity: 0; }
+.riya > canvas.is-on { opacity: 1; }
+.riya > canvas.is-on + img { opacity: 0; }
+/* Beside her words: she fits inside the spot, because the box around her cuts off anything above it */
+.vh-ask .riya { --riya: 100px; }
+.is-phone .vh-ask .riya { --riya: 76px; }
+.vh-ask .riya > canvas, .vh-ask .riya > img { left: -16%; bottom: -10%; width: 132%; height: 132%; }
+.riya.vh-pop-riya { position: absolute; --riya: 146px; width: var(--riya); height: var(--riya); }
+.vh-leave .vh-pop-band .riya { --riya: 150px; position: absolute; z-index: 1; left: 24px; bottom: 6px; }
+.is-phone .vh-leave .vh-pop-band .riya { --riya: 124px; left: 16px; }
+@media (max-width: 350px) { .is-phone .vh-leave .vh-pop-band .riya { --riya: 100px; left: 12px; } }
+/* On the Today card */
+.eb-banner-riya.riya { position: absolute; height: var(--riya); width: var(--riya); bottom: 20%; --riya: 128px; -webkit-mask-image: none; mask-image: none; }
+.is-phone .eb-banner-riya.riya { left: 83%; --riya: 84px; }
+/* Confetti when she celebrates in a popup: over the dimmed page, behind the card (41) */
+.riya-confetti { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.riya-confetti i { position: absolute; }
+[data-pop="done"] :is(h2, p) { text-wrap: balance; }
