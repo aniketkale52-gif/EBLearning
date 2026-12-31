@@ -44,9 +44,15 @@ h1:focus{outline:none}
 .tk-wave.is-live i{animation:bar .9s ease-in-out infinite alternate}.tk-wave.is-live i:nth-child(3n){animation-duration:.6s}.tk-wave.is-live i:nth-child(4n+1){animation-duration:.75s}
 .is-paused .tk-wave.is-live i{animation-play-state:paused}
 @keyframes bar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-.vh-mic.is-on{animation:ring 1.6s ease-out infinite}
-@keyframes ring{50%{box-shadow:0 0 0 12px #D9D1F7,0 0 0 24px rgba(91,67,181,.08)}}
-.is-paused .vh-mic.is-on{animation:none}
+/* listening: rings go out from the mic, same as Day 0 */
+.vh-mic{position:relative;isolation:isolate}
+.vh-mic.is-on::before,.vh-mic.is-on::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;background:#7F77DD;pointer-events:none;animation:ring 2s ease-out infinite backwards}
+.vh-mic.is-on::after{animation-delay:1s}
+@keyframes ring{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
+.is-paused .vh-mic.is-on::before,.is-paused .vh-mic.is-on::after{animation-play-state:paused}
+/* Riya while she speaks */
+.has-lips{position:relative}.tk-card.has-lips{position:absolute}
+.riya-lips{position:absolute;z-index:1;max-width:none;pointer-events:none;opacity:0}.riya-lips.is-on{opacity:1}img:has(+.riya-lips.is-on){opacity:0}
 .is-playing{box-shadow:0 0 0 5px rgba(127,119,221,.35)}
 .tk-round.is-play.is-playing.can-stop svg{display:none}.tk-round.is-play.is-playing.can-stop::after{content:"";width:16px;height:16px;border-radius:4px;background:#fff}
 .vh-wiz-mid>*{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
@@ -63,7 +69,7 @@ h1:focus{outline:none}
 .tk-side em{font-style:normal}.extra{margin-top:12px}.takes:empty{display:none}
 .tk-round.is-star svg{fill:none;color:#293353}.is-sel .is-star svg{fill:currentColor;color:#C98F00}
 #toast{position:fixed;z-index:9;left:50%;bottom:28px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:16px;background:#293353;color:#fff;font:600 15px/21px var(--font-sans);text-align:center}
-@media (prefers-reduced-motion:reduce){.tk *,.tk-wave.is-live i,.vh-mic.is-on{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.tk *,.tk-wave.is-live i,.vh-mic::before,.vh-mic::after{animation:none!important;transition:none!important}}
 .vh-wiz-top:has(>.vh-back[hidden]){padding-left:20px}
 @media (max-height:1030px){.p6-ground:not(.is-phone) .tk .vh-ask>img{width:68px}.p6-ground:not(.is-phone) .tk .tk-list{margin-top:12px}}
 @media (max-height:800px){.p6-ground:not(.is-phone) .tk .tk-hero{width:160px;height:160px}.p6-ground:not(.is-phone) .tk .tk-hero img{width:112px;max-height:122px}.p6-ground:not(.is-phone) .tk .tk-save{padding:6px 10px}.p6-ground:not(.is-phone) .tk .vh-mic{width:60px;height:60px}.p6-ground:not(.is-phone) .tk .vh-video{width:min(100%,320px)}.p6-ground:not(.is-phone) .tk h1{margin-top:8px}}

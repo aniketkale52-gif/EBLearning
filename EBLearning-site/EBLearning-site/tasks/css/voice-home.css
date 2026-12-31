@@ -71,7 +71,7 @@
 .eb-nav-logo{content:url(/_blob/382e437884d7b1bef6481bdd0573f2e0)}
 .eb-guide-riya{content:url(/_blob/9e6dcc2f0ef392b0d3cb281c4e3bf494)}
 /* Still boards: the canvas thumbnail freezes entrance animations at frame 1, which hides Riya and the cards */
-.p6-ground,.p6-ground *,.p6-ground *::before,.p6-ground *::after{animation:none!important}
+
 /* steps 2-9: the same frame as step 1 */
 .vh-wiz-top>.vh-back{margin-left:-12px;margin-right:-8px}
 .vh-wiz-foot.has-quiet{justify-content:space-between;gap:12px}

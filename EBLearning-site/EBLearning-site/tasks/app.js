@@ -26,12 +26,27 @@
 
   let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3500); };
 
+  // ---------- Riya's mouth: she is a still picture until she speaks, then the moving Riya stands in its place
+  let lips, live, speaker;
+  const fitLips = () => { // talk.webp is 1139 of her own units high and sits 77 to the right; the canvas is 1500 x 1520 with her feet 7.5% up
+    if (!speaker) return; const u = Math.min(speaker.offsetHeight, speaker.offsetWidth * 360 / 341) / 1139, foot = speaker.offsetTop + (speaker.offsetHeight + 1139 * u) / 2;
+    lips.style.cssText = `width:${1500 * u}px;height:${1520 * u}px;left:${speaker.offsetLeft + speaker.offsetWidth / 2 - 827 * u}px;top:${foot - 1406 * u}px`;
+  };
+  function mouth(img) {
+    speaker = null; if (lips) { lips.hidden = true; lips.classList.remove('is-on'); }
+    if (!img?.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!lips) { if (!document.createElement('canvas').getContext('webgl')) return; lips = document.createElement('canvas'); lips.className = 'riya-lips'; lips.setAttribute('aria-hidden', 'true'); }
+    speaker = img; img.parentElement.classList.add('has-lips'); img.after(lips); lips.hidden = false; fitLips();
+    live ||= Riya(lips, { files: n => `riya/parts/${n}.webp`, start: 'talk', all: false, fps: 30 });
+    live.ready.then(() => setTimeout(() => speaker === img && lips.classList.add('is-on'), 60), () => { live = lips = speaker = null; }); // 60 ms: one frame is drawn first
+  }
+
   // ---------- hearing: the computer's own voice, never an online one. No voice = the wave still moves.
   let turn = 0, tick;
-  const hush = () => { turn++; clearInterval(tick); window.speechSynthesis?.cancel(); player?.pause(); $$('.is-playing').forEach(b => b.classList.remove('is-playing')); };
+  const hush = () => { turn++; mouth(); clearInterval(tick); window.speechSynthesis?.cancel(); player?.pause(); $$('.is-playing').forEach(b => b.classList.remove('is-playing')); };
   const paint = (w, f) => w && [...w.children].forEach((b, i, a) => b.classList.toggle('on', i < Math.round(a.length * f)));
-  function say(lines, { btn, wave, rate = 1, lang = 'en', word, line, end } = {}) {
-    hush(); const me = turn, all = lines.join(' ').split(/\s+/).length, step = 380 / rate;
+  function say(lines, { btn, wave, rate = 1, lang = 'en', word, line, end, other } = {}) { // other: someone else is talking, so Riya's mouth stays shut
+    hush(); if (!other) mouth(btn?.closest('.tk-card')?.querySelector('img') || $('.vh-ask img, .say-riya img', mid)); const me = turn, all = lines.join(' ').split(/\s+/).length, step = 380 / rate;
     const voices = window.speechSynthesis?.getVoices().filter(v => v.localService && v.lang.startsWith(lang)) || [];
     let voice = voices.find(v => /heera|zira|neerja|female/i.test(v.name)) || voices.find(v => v.lang.replace('_', '-') === 'en-IN') || voices[0];
     let l = 0, base = 0, n = 0, t; btn?.classList.add('is-playing');
@@ -76,7 +91,7 @@
     player.onended = () => { if (me === turn) { paint(wave, 1); hush(); } }; player.play().catch(hush);
   }
 
-  for (const k of ['thumbsup', 'celebrate', 'talk', 'happy']) new Image().src = `riya/${k}.webp`; // Riya changes face mid-step, so have these ready
+  for (const k of ['thumbsup', 'celebrate', 'talk', 'happy', 'parts/talk', 'parts/skin', 'parts/bits']) new Image().src = `riya/${k}.webp`; // Riya changes face mid-step, so have these ready
 
   // ---------- the open task
   let id, state, how = {}, pairs = [], timers = [];
@@ -98,7 +113,7 @@
       while (over() && n > 14) { n--; all.forEach(e => e.style.fontSize = n + 'px'); }
       if (over()) box.classList.add('is-broken');
     }
-    drawPairs(); how.fit?.();
+    drawPairs(); how.fit?.(); fitLips();
   }
   function drawPairs() {
     const box = $('.tk-match', mid), svg = box && $('svg', box); if (!svg) return; const o = box.getBoundingClientRect();
@@ -132,7 +147,7 @@
   // a voice message under Riya: play it, then tap the answer: 05 and 39
   function voiceNote({ text, rate = 1, right, playing, title, yes, no }) {
     const img = $('.say-riya img', mid), note = $('.voice-note', mid), words = $$('.word', mid), face = m => img.src = `riya/${m}.webp`; let mood = img.getAttribute('src').match(/(\w+)\.webp/)[1];
-    const play = () => { face(playing); say([text], { btn: note, rate, end: () => face(mood) }); };
+    const play = () => { face(playing); say([text], { btn: note, rate, other: playing !== 'talk', end: () => face(mood) }); };
     how.click = b => {
       if (b === note) return b.classList.contains('is-playing') ? (hush(), face(mood)) : play(), true;
       if (!b.matches('.word')) return; const ok = words.indexOf(b) === right; hush();
@@ -255,7 +270,7 @@
       const chat = $('.tk-chat', mid), bub = $$('.tk-bub', chat), text = i => $('b', bub[i]).textContent, slow = $('.is-slow', mid); let at = 0;
       const show = n => bub.forEach((b, i) => { b.classList.toggle('is-wait', i > n); b.classList.toggle('is-now', i === n); });
       const riya = (title, line, mood) => { $('h1', mid).textContent = title; $('.tell .line', mid).textContent = line; $('.tell img', mid).src = `riya/${mood}.webp`; };
-      const speak = (from, to, end) => say(bub.slice(from, to).map((_, i) => text(from + i)), { rate: slow.classList.contains('is-sel') ? .65 : 1, line: i => show(from + i), end });
+      const speak = (from, to, end) => say(bub.slice(from, to).map((_, i) => text(from + i)), { rate: slow.classList.contains('is-sel') ? .65 : 1, line: i => show(from + i), end, other: true });
       const heard = () => { hush(); show(3); pick(bub, null, 'is-now'); set('heard'); riya('Arjun asks for help', 'Tap any line to hear it again. Ready to be Arjun?', 'happy'); };
       const turn = (n, line) => { at = n; show(n); set('ready'); riya('You are Arjun now', line, 'happy'); mid.scrollTop = 1e4; }; // the mic stays in view
       set('watch');
@@ -265,7 +280,7 @@
       how.click = b => {
         if (b === slow) return b.setAttribute('aria-pressed', b.classList.toggle('is-sel')), state === 'play' && how.listen(), true;
         const i = bub.indexOf(b); if (i < 0) return; if (b.matches('.is-wait') || !/heard|ready|done/.test(state)) return true;
-        return say([text(i)], { btn: b, rate: slow.classList.contains('is-sel') ? .65 : 1 }), true;
+        return say([text(i)], { btn: b, other: true, rate: slow.classList.contains('is-sel') ? .65 : 1 }), true;
       };
     },
     '45'() {
