@@ -1,4 +1,10 @@
 /* The Nest: VOICE's main page. Riya's streak, four stats, one Continue banner, then the day as four cards that open. */
+.vh-days{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.vh-days small{font:500 12px/16px var(--font-sans);color:#4A3599}
+.vh-days-in{display:flex;gap:2px;padding:4px;border:1.5px dashed var(--lavender-400);border-radius:999px;background:#fff}
+.vh-days button{min-width:88px;min-height:44px;border:0;border-radius:999px;background:none;font:600 14px/20px var(--font-sans);color:#4A3599;cursor:pointer}
+.vh-days button[aria-pressed=true]{background:#5B43B5;color:#fff}
+.vh-days button:focus-visible{outline:3px solid #7F77DD;outline-offset:2px}
 .vh-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
 .p6-ground .vh-top>.eb-stat-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
 .p6-ground .vh-top>.eb-stat-tiles>.eb-card{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:12px}

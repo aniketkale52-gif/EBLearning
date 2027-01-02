@@ -11,6 +11,11 @@
     'day1b':  { name: 'VOICE Day 1 · Your Turn done', home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Monday, Jan 12 6:50 PM'] },
     'day1c':  { name: 'VOICE Day 1 · lesson done',    home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Monday, Jan 12 7:55 PM'] },
     'day1d':  { name: 'VOICE Day 1 done',             home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Monday, Jan 12 8:30 PM'] },
+    'day2':   { name: 'VOICE Day 2 · class is live',  home: 'p6-06', career: 'p6-c1', now: ['Good Afternoon', 'Tuesday, Jan 13 3:58 PM'] },
+    'day2a':  { name: 'VOICE Day 2 · class done',     home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Tuesday, Jan 13 5:40 PM'] },
+    'day2b':  { name: 'VOICE Day 2 · Your Turn done', home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Tuesday, Jan 13 6:50 PM'] },
+    'day2c':  { name: 'VOICE Day 2 · lesson done',    home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Tuesday, Jan 13 7:55 PM'] },
+    'day2d':  { name: 'VOICE Day 2 done',             home: 'p6-06', career: 'p6-c1', now: ['Good Evening', 'Tuesday, Jan 13 8:30 PM'] },
     'day4':   { name: 'Already studying · Day 4',     home: 'p6-08', career: 'p6-c1', now: ['Good Morning', 'Thursday, Jan 15 11:52 AM'] },
     'day4b':  { name: 'Day 4 · missed one class',    home: 'p6-08', career: 'p6-c1', now: ['Good Morning', 'Thursday, Jan 15 11:52 AM'] },
     'year3':  { name: 'Year 3 · Getting ready',       home: 'p6-08', career: 'p6-c3', now: ['Good Morning', 'Tuesday, Jun 10 11:52 AM'] },
@@ -52,7 +57,7 @@
     // VOICE. Day 0 itself is day0-*.html with its own script.
     'p6-v8': [['edubridge home', 'HOME'], ['back to edubridge', 'HOME'], ['nest', 'VOICE'], ['journey', 'p6-v9'], ['riya', 'SOON:Riya’s own page comes next.'], ['profile', 'SOON:The VOICE profile comes next.']],
     // VOICE Day 1
-    'p6-a1': [['finish later', 'VOICE'], ['leave class', 'VOICE'], ['finish class', 'p6-v8?flow=day1a']],
+    'p6-a1': [['finish later', 'VOICE'], ['leave class', 'VOICE'], ['finish class', 'p6-v8?flow=' + (/^day2/.test(flowId) ? 'day2a' : 'day1a')]],
     'p6-a2': [['finish later', 'VOICE'], ['start talking', 'p6-a2b'], ["i can't", 'VOICE']],
     'p6-a2b': [['finish later', 'VOICE'], ['i’m done', 'p6-a2c'], ['start again', 'p6-a2']],
     'p6-a2c': [['finish later', 'VOICE'], ['next', 'p6-v8?flow=day1b'], ['say it again', 'p6-a2']],

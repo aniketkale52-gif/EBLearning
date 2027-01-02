@@ -16,7 +16,7 @@
 
   // ---------- opened from the VOICE dashboard (voice-tasks?flow=day1a#part-turn): finishing a part moves the day on, and leaving goes back to the Nest
   let flow = new URLSearchParams(location.search).get('flow');
-  const AFTER = { turn: 'day1b', learn: 'day1c', riya: 'day1d' };
+  const AFTER = { turn: 'b', learn: 'c', riya: 'd' }; // day1a, day2a and so on: the day stays, the letter moves
 
   // ---------- what is saved (this browser only)
   let saved = { done: [], pos: {} };
@@ -310,7 +310,7 @@
       how.click = b => { if (!b.matches('.is-mine')) return false; return b.classList.contains('is-playing') ? hush() : hearMine(mine, b, $('.cam-bar', mid)), true; };
     },
     '69'() { how.click = b => b.matches('.voice-note') ? (b.classList.contains('is-playing') ? hush() : say(['What did you do after class yesterday?'], { btn: b, rate: 1.7 }), true) : false; how.start = () => face('happy'); how.done = () => face('thumbsup'); },
-    end(p) { if (flow) history.replaceState(null, '', location.pathname + '?flow=' + (flow = AFTER[p]) + location.hash); const o = Object.keys(PARTS), nx = flow ? o[o.indexOf(p) + 1] : o.slice(o.indexOf(p) + 1).concat(o).find(k => k !== p && !LIST[k].every(i => saved.done.includes(i))); $('.p-name', mid).textContent = p === 'riya' ? 'Your time with Riya' : PARTS[p]; $('.p-count', mid).textContent = LIST[p].length + ' small steps'; $('.p-next', mid).textContent = nx ? 'Next: ' + PARTS[nx] : 'That’s your whole day!'; $('.p-sub', mid).textContent = nx ? LIST[nx].length + ' short ones' : 'Rest now. See you tomorrow.'; const c = $('[data-act=nextpart]', foot); c.hidden = !nx; how.nextpart = () => start(nx); },
+    end(p) { if (flow) history.replaceState(null, '', location.pathname + '?flow=' + (flow = flow.slice(0, 4) + AFTER[p]) + location.hash); const o = Object.keys(PARTS), nx = flow ? o[o.indexOf(p) + 1] : o.slice(o.indexOf(p) + 1).concat(o).find(k => k !== p && !LIST[k].every(i => saved.done.includes(i))); $('.p-name', mid).textContent = p === 'riya' ? 'Your time with Riya' : PARTS[p]; $('.p-count', mid).textContent = LIST[p].length + ' small steps'; $('.p-next', mid).textContent = nx ? 'Next: ' + PARTS[nx] : 'That’s your whole day!'; $('.p-sub', mid).textContent = nx ? LIST[nx].length + ' short ones' : 'Rest now. See you tomorrow.'; const c = $('[data-act=nextpart]', foot); c.hidden = !nx; how.nextpart = () => start(nx); },
     back(p) { const i = saved.pos[p]; $('.p-next', mid).textContent = name(LIST[p][i]); $('.p-sub', mid).textContent = `${PARTS[p]} · step ${i + 1} of ${LIST[p].length}`; how.resume = () => go(LIST[p][i]); how.restart = () => { saved.pos[p] = 0; go(LIST[p][0]); }; },
     offline() { how.pick = k => go(k); },
   };

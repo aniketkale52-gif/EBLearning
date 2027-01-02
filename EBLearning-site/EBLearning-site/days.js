@@ -2,8 +2,8 @@
 (function () {
   // [topic, words]. shortcut: sample topics, replace them when the real VOICE Task Catalogue is connected.
   var DAYS = [
-    ["Say hello", "Hello, I’m Priya. I’m from Hubballi."],
-    ["My family", "This is my mother. She is a teacher."],
+    ["Who I am", "My name is Priya. I study commerce."],
+    ["Say hello in English", "Hello, I’m Priya. I’m from Hubballi."],
     ["My home", "I live near the market."],
     ["Order a cup of tea", "One tea, please. How much is it?"],
     ["My day", "I wake up at six and help at home."],
@@ -88,7 +88,7 @@
   }
   function inside(n) {
     var d = DAYS[n - 1], st = state(n), last = n === 40, log = window.J.log[n - 1], k = log ? finished(log) : 0;
-    var go = st === 'today' ? ['VOICE', 'Open today'] : st === 'missed' ? ['SOON:The class recording opens here.', 'Catch up'] : st === 'done' && k < log.parts.length ? ['SOON:The part you have left opens here.', 'Finish what\u2019s left'] : null;
+    var go = n < 3 ? ['p6-v8?flow=day' + n + 'a', 'Open Day ' + n] : st === 'today' ? ['VOICE', 'Open today'] : st === 'missed' ? ['SOON:The class recording opens here.', 'Catch up'] : st === 'done' && k < log.parts.length ? ['SOON:The part you have left opens here.', 'Finish what\u2019s left'] : null;
     var note = st === 'next' ? window.J['t' + n].replace('SOON:', '') : last ? 'A 20-minute talk with Riya, to hear how far you\u2019ve come.' : '';
     return '<div class="vj-top"><span>Day ' + n + (last ? '' : log && (k || st !== 'today') ? ' \u00b7 ' + k + ' of ' + log.parts.length + ' done' : ' \u00b7 ' + HOURS + ' hours') + '</span><em class="is-' + (st || 'later') + '">' + (st === 'done' ? svg('check') : '') + (last ? (st === 'done' ? 'Taken' : 'Not taken yet') : PILL[st]) + '</em>' +
       '<button type="button" class="vj-x" aria-label="Close">' + svg('x') + '</button></div>' +
