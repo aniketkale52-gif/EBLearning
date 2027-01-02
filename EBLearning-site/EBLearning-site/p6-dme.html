@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>16 · Desktop · Profile</title>
+<script src="./support.js"></script><script src="./switch.js"></script><script src="./flows.js"></script><script src="./journey.js"></script>
+<link rel="stylesheet" href="ds4-page.css">
+<link rel="stylesheet" href="ds/edubridge5/components/bundle.css">
+<link rel="stylesheet" href="p6.css">
+<script src="ds/edubridge5/components/bundle.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="riya/riya.css">
+<script src="riya/riya.js" defer></script>
+<link rel="stylesheet" href="riya-help.css">
+<script src="riya-help.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<x-import component-from-global-scope="EduBridge.Screen" device="desktop" style="width: 1440px; min-height: 1280px;"><div class="p6-ground" style="height: 1280px;">
+
+<div class="p6-side"><x-import component-from-global-scope="EduBridge.AppNav" device="desktop" groups="{{ navGroups }}" current="{{ current }}"></x-import></div>
+<div class="p6-main">
+<x-import component-from-global-scope="EduBridge.TopBar" device="desktop" chips="{{ chips }}" unread="{{ 1 }}" name="Priya Rao" role="APEX · Year 1" initials="PR"></x-import>
+<div class="p6-center">
+<div class="me-strip">
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-id">
+<div class="p6-ring" style="--p6-size: 96px;">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="merg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B43B5"></stop><stop offset=".6" stop-color="#7F77DD"></stop><stop offset="1" stop-color="#E2B964"></stop></linearGradient></defs>
+<g transform="rotate(135 60 60)"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(41,51,83,.1)" stroke-width="8" stroke-linecap="round" stroke-dasharray="235.62 314.16"></circle>
+<circle class="p6-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="url(#merg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="{{ arc }} 314.16" style="--p6-len: {{ arc }};"></circle></g></svg>
+<span class="p6-avatar">PR</span><span class="p6-ring-pill">{{ pct }}</span></div>
+<div class="me-who"><h1><span data-name>Priya Rao</span><button type="button" class="me-act" aria-label="Edit my details" data-go="OPEN:edit">Edit</button></h1>
+<p>APEX · Year 1 · B.Com</p><p>Demo Govt First Grade College, Mandya</p></div>
+<ul class="me-facts"><li><x-import component-from-global-scope="EduBridge.Icon" name="checkCircle" size="sm"></x-import>+91 98765 43210</li><li><x-import component-from-global-scope="EduBridge.Icon" name="checkCircle" size="sm"></x-import>priya.rao@example.com</li><li><x-import component-from-global-scope="EduBridge.Icon" name="checkCircle" size="sm"></x-import>College ID added</li></ul>
+<div class="me-next"><p>{{ left }} to finish your profile</p><button type="button" class="eb-btn eb-btn-primary" data-go="{{ profileGo }}">{{ cta }}</button></div>
+</div>
+</x-import>
+</div>
+<div class="me-split">
+<div class="me-side">
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<nav class="me-links" aria-label="Quick links"><a href="#progress" data-go="#progress"><x-import component-from-global-scope="EduBridge.Icon" name="trendUp"></x-import><span>My progress</span><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a><a href="#certificates" data-go="#certificates"><x-import component-from-global-scope="EduBridge.Icon" name="award"></x-import><span>Certificates</span><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a><a href="#career" data-go="#career"><x-import component-from-global-scope="EduBridge.Icon" name="briefcase"></x-import><span>Career</span><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a><a href="#consent" data-go="#consent"><x-import component-from-global-scope="EduBridge.Icon" name="shield"></x-import><span>Consent</span><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a><a href="#settings" data-go="#settings"><x-import component-from-global-scope="EduBridge.Icon" name="settings"></x-import><span>Settings</span><x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></a><button type="button" aria-label="Log out"><x-import component-from-global-scope="EduBridge.Icon" name="logout"></x-import><span>Log out</span></button></nav>
+</x-import>
+</div>
+<div class="me-main">
+<section class="me-group" data-in="progress" aria-labelledby="me-progress">
+<header class="p6-phead"><h2 id="me-progress" tabindex="-1">My progress</h2></header>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><div><h3>VOICE</h3><p class="me-note">Spoken English · {{ jSum }}</p></div><button type="button" class="me-act" data-go="{{ journeyGo }}">See my journey<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></button></div>
+<div class="eb-stat-tiles {{ empty }}"><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="book"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">{{ days }}<small>{{ daysOf }}</small></h3><p class="eb-text-small">{{ daysLabel }}</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="clock"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">{{ hours }}</h3><p class="eb-text-small">Learning</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="mic"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">{{ spoken }}<small> min</small></h3><p class="eb-text-small">Spoken</p></div></div></div><div class="eb-card eb-card-action"><div class="eb-card-head"><span class="eb-card-icon"><x-import component-from-global-scope="EduBridge.Icon" name="award"></x-import></span><div style="display:flex;flex-direction:column"><h3 class="eb-text-heading">{{ stars }}<small></small></h3><p class="eb-text-small">Stars</p></div></div></div></div>
+</x-import>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><div><h3>JREE</h3><p class="me-note">Job Readiness Test · free, 5 job skills</p></div><button type="button" class="me-act" data-go="CAREER">Open Career<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></button></div>
+<ul class="me-kv"><li><span>Test</span><span>Not taken yet</span></li><li><span>Grade</span><span>Comes after your test</span></li></ul>
+</x-import>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><div><h3>Badges</h3><p class="me-note">{{ earned }} of 6 earned</p></div></div>
+<ul class="me-badges"><li class="{{ b1 }}"><button type="button" aria-describedby="me-tip1"><img src="badges/test.svg" alt="" width="120" height="120"><img src="badges/test-locked.svg" alt="" width="120" height="120"><b>First test</b><small><span>Earned 9 Jan</span><span>Take your first test</span></small></button><span class="me-tip" role="tooltip" id="me-tip1"><span class="me-todo"><span class="me-get"><img src="badges/test.svg" alt="" width="56" height="56"><span><b>How to get it</b>Take your first test.</span></span><span class="me-left">Just 1 step and it’s yours!</span></span><span class="me-did"><b>You got this!</b>You took your first test.</span></span></li><li class="{{ b2 }}"><button type="button" aria-describedby="me-tip2"><img src="badges/day0.svg" alt="" width="120" height="120"><img src="badges/day0-locked.svg" alt="" width="120" height="120"><b>Day 0</b><small><span>Earned 9 Jan</span><span>Do Day 0 with Riya</span></small></button><span class="me-tip" role="tooltip" id="me-tip2"><span class="me-todo"><span class="me-get"><img src="badges/day0.svg" alt="" width="56" height="56"><span><b>How to get it</b>Do Day 0 with Riya.</span></span><span class="me-left">Just 1 step and it’s yours!</span></span><span class="me-did"><b>You got this!</b>You did Day 0 with Riya.</span></span></li><li class="{{ b3 }}"><button type="button" aria-describedby="me-tip3"><img src="badges/class.svg" alt="" width="120" height="120"><img src="badges/class-locked.svg" alt="" width="120" height="120"><b>First class</b><small><span>Earned 12 Jan</span><span>Join your first class</span></small></button><span class="me-tip" role="tooltip" id="me-tip3"><span class="me-todo"><span class="me-get"><img src="badges/class.svg" alt="" width="56" height="56"><span><b>How to get it</b>Join your first Today’s Class.</span></span><span class="me-left">Just 1 step and it’s yours!</span></span><span class="me-did"><b>You got this!</b>You joined your first class.</span></span></li><li class="{{ b4 }}"><button type="button" aria-describedby="me-tip4"><img src="badges/fullday.svg" alt="" width="120" height="120"><img src="badges/fullday-locked.svg" alt="" width="120" height="120"><b>First full day</b><small><span>Earned 12 Jan</span><span>Finish all four parts</span></small></button><span class="me-tip" role="tooltip" id="me-tip4"><span class="me-todo"><span class="me-get"><img src="badges/fullday.svg" alt="" width="56" height="56"><span><b>How to get it</b>Finish all four parts in one day.</span></span><span class="me-bar"><i style="width: {{ w4 }}"></i></span><span class="me-left"><span>{{ n4 }} of 4 parts</span><span>{{ left4 }}</span></span></span><span class="me-did"><b>You got this!</b>You finished all four parts in one day.</span></span></li><li class="{{ b5 }}"><button type="button" aria-describedby="me-tip5"><img src="badges/week.svg" alt="" width="120" height="120"><img src="badges/week-locked.svg" alt="" width="120" height="120"><b>One week</b><small><span>Earned</span><span>{{ n5 }} of 5 days</span></small></button><span class="me-tip" role="tooltip" id="me-tip5"><span class="me-todo"><span class="me-get"><img src="badges/week.svg" alt="" width="56" height="56"><span><b>How to get it</b>Come to class for 5 days.</span></span><span class="me-bar"><i style="width: {{ w5 }}"></i></span><span class="me-left"><span>{{ n5 }} of 5 days</span><span>{{ left5 }}</span></span></span><span class="me-did"><b>You got this!</b>You came for 5 days.</span></span></li><li class="{{ b6 }}"><button type="button" aria-describedby="me-tip6"><img src="badges/forty.svg" alt="" width="120" height="120"><img src="badges/forty-locked.svg" alt="" width="120" height="120"><b>All 40 days</b><small><span>Earned</span><span>{{ n6 }} of 40 days</span></small></button><span class="me-tip" role="tooltip" id="me-tip6"><span class="me-todo"><span class="me-get"><img src="badges/forty.svg" alt="" width="56" height="56"><span><b>How to get it</b>Come to class for all 40 days.</span></span><span class="me-bar"><i style="width: {{ w6 }}"></i></span><span class="me-left"><span>{{ n6 }} of 40 days</span><span>{{ left6 }}</span></span></span><span class="me-did"><b>You got this!</b>You came for all 40 days.</span></span></li></ul>
+</x-import>
+</section>
+<section class="me-group" data-in="certificates" aria-labelledby="me-certificates">
+<header class="p6-phead"><h2 id="me-certificates" tabindex="-1">Certificates</h2></header>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<x-import component-from-global-scope="EduBridge.EmptyState" riya="read" title="Your first certificate will be here" text="It comes after your VOICE final test. You can download it and share it from this page."></x-import>
+<ul class="me-kv"><li><span>First test</span><span>{{ firstTest }}</span></li><li><span>Final test</span><span>After VOICE</span></li></ul>
+</x-import>
+</section>
+<section class="me-group" data-in="career" aria-labelledby="me-career">
+<header class="p6-phead"><h2 id="me-career" tabindex="-1">Career</h2></header>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><h2>0 of 4 started</h2><button type="button" class="me-act" data-go="CAREER">Open Career<x-import component-from-global-scope="EduBridge.Icon" name="chevronRight" size="sm"></x-import></button></div>
+<ul class="me-kv"><li><span>Resume</span><span>Not started</span></li><li><span>Interview practice</span><span>0 done</span></li><li><span>Job Readiness Test</span><span>Not booked</span></li><li><span>Career Vault</span><span>Empty</span></li></ul>
+</x-import>
+</section>
+<section class="me-group" data-in="consent" aria-labelledby="me-consent">
+<header class="p6-phead"><h2 id="me-consent" tabindex="-1">Consent</h2></header>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><h2>What I said okay to</h2></div>
+<p class="me-note">{{ okayNote }}</p>
+<div class="me-row"><x-import component-from-global-scope="EduBridge.Switch" label="Keep a record of my learning" hint="So you and your trainer can see how far you’ve come" default-checked="{{ agreed }}" disabled="{{ notYet }}"></x-import></div>
+<div class="me-row"><x-import component-from-global-scope="EduBridge.Switch" label="Record me when I practise" hint="So your trainer can listen and help you" default-checked="{{ agreed }}" disabled="{{ notYet }}"></x-import></div>
+<div class="me-row"><x-import component-from-global-scope="EduBridge.Switch" label="Save a short sample of my voice" hint="Only to check it’s you at a checkpoint" default-checked="{{ agreed }}" disabled="{{ notYet }}"></x-import></div>
+</x-import>
+</section>
+<section class="me-group" data-in="settings" aria-labelledby="me-settings">
+<header class="p6-phead"><h2 id="me-settings" tabindex="-1">Settings</h2></header>
+<div class="me-two">
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><h2>Screen colour</h2></div>
+<div class="me-looks" role="radiogroup" aria-label="Screen colour"><label class="me-look is-light"><span class="me-mini" aria-hidden="true"><i></i><i></i><i></i></span><input type="radio" name="screen" value="light"><span><b>Light</b><small>Bright</small></span></label><label class="me-look is-reading"><span class="me-mini" aria-hidden="true"><i></i><i></i><i></i></span><input type="radio" name="screen" value="reading"><span><b>Reading</b><small>Like a book</small></span></label></div>
+</x-import>
+<x-import component-from-global-scope="EduBridge.GlassFrame">
+<div class="me-hd"><h2>App</h2></div>
+<div class="me-row" data-motion-row><x-import component-from-global-scope="EduBridge.Switch" label="Animations" hint="{{ motionHint }}" default-checked="{{ motionOn }}" disabled="{{ phoneStill }}"></x-import></div>
+<div class="me-row"><span>Language</span><button type="button" class="me-act" aria-label="App language, English" data-go="SOON:Only English for now.">English</button></div>
+</x-import>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+<div data-pop="edit"><div class="p6-scrim"></div>
+<div class="p6-modal me-modal" role="dialog" aria-modal="true" aria-labelledby="me-edit-t">
+<div class="me-hd"><h2 id="me-edit-t">Edit my details</h2><button type="button" class="eb-icon-btn" aria-label="Close"><x-import component-from-global-scope="EduBridge.Icon" name="close"></x-import></button></div>
+<div class="p6-modal-body"><x-import component-from-global-scope="EduBridge.TextInput" label="Full name" hint="As on your college ID" default-value="Priya Rao" auto-complete="name"></x-import>
+<div class="me-field"><div><small>Mobile number</small>+91 98765 43210</div><button type="button" class="me-act" aria-label="Change mobile number" data-go="SOON:The change number screen comes next.">Change</button></div>
+<div class="me-field"><div><small>Email</small>priya.rao@example.com</div><button type="button" class="me-act" aria-label="Change email" data-go="SOON:The change email screen comes next.">Change</button></div>
+<div class="me-field"><div><small>College ID or marks memo</small>Added at sign up</div><button type="button" class="me-act" aria-label="View college ID or marks memo" data-go="SOON:Your document opens here.">View</button></div>
+<p class="me-note">A new number or email needs a code, like at sign up.</p></div>
+<div class="p6-modal-foot"><button type="button" class="eb-btn eb-btn-secondary" data-go="CLOSE">Cancel</button><button type="button" class="eb-btn eb-btn-primary" data-go="CLOSE" data-save>Save</button></div>
+</div></div>
+</div></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const F = window.flowId, J = window.J, isNew = F === 'new';
+    const earned = { new: 0, ready: 0, tested: 1, day0: 2, day1: 2, day1a: 3, day1b: 3, day1c: 3 }[F] ?? 4; // badges come in order
+    const badge = {}; for (let i = 1; i <= 6; i++) badge['b' + i] = i <= earned ? 'is-on' : '';
+    const parts = [1, 2, 3, 4].filter(i => J['e' + i] === 'is-done').length;
+    [[4, parts, 4, 'part'], [5, J.dayCount, 5, 'day'], [6, J.dayCount, 40, 'day']].forEach(([i, n, of, unit]) => { // the badge cards
+      n = Math.min(n, of); badge['n' + i] = n; badge['w' + i] = n / of * 100 + '%'; badge['left' + i] = of - n + ' more ' + unit + (of - n === 1 ? '' : 's') + ' to go';
+    });
+    return {
+      ...J, ...badge, earned, notYet: isNew, agreed: !isNew,
+      arc: isNew ? 141.4 : 188.5, pct: isNew ? '60%' : '80%', cta: isNew ? 'Give your consent' : 'Add your face photo',
+      motionOn: !look.phoneStill && document.documentElement.dataset.motion === 'on', phoneStill: look.phoneStill,
+      motionHint: look.phoneStill ? 'Turned off in your phone or laptop settings' : 'Turn off if your phone feels slow',
+      okayNote: isNew ? 'You’ll choose these when you give your consent.' : 'You can change these any time.',
+      firstTest: isNew ? 'After your consent' : F === 'ready' ? 'Open now' : 'Done', journeyGo: /^day/.test(F) ? 'p6-v9' : 'VOICE',
+      current: 'profile',
+      navGroups: [
+        { label: '', items: [{ id: 'home', label: 'Home', icon: 'home' }] },
+        { label: 'Learn', items: [{ id: 'programs', label: 'Programs', icon: 'category', children: [{ id: 'all', label: 'All programs', icon: 'book' }, { id: 'progress', label: 'In progress', icon: 'clock' }, { id: 'done', label: 'Completed', icon: 'checkCircle' }] }, { id: 'tests', label: 'Assessments', icon: 'award' }] },
+        { label: 'You', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }] }
+      ],
+      navTabs: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'tests', label: 'Tests', icon: 'award' }, { id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'career', label: 'Career', icon: 'briefcase' }, { id: 'profile', label: 'Profile', icon: 'profile' }],
+      chips: window.flowNow,
+      riyaChips: ['Take the tour', 'See my courses', 'Later']
+    };
+  }
+}
+</script>
+<script>
+// Quick links: the part after # picks the group. Laptop starts on My progress, phone starts on the list.
+(function () {
+  var root = document.documentElement, phone = !/^p6-d/.test(location.pathname.split('/').pop()), fromList = false;
+  function paint() {
+    var g = (location.hash.match(/^#(progress|certificates|career|consent|settings)$/) || [])[1] || (phone ? 'list' : 'progress');
+    root.dataset.group = g;
+    document.querySelectorAll('.me-links a').forEach(function (a) { a.hash === '#' + g ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    document.querySelectorAll('.p6-side .eb-nav-item').forEach(function (n) { // the main menu marks Settings or Profile too
+      var l = (n.getAttribute('aria-label') || n.textContent).trim();
+      if (l === (g === 'settings' ? 'Settings' : 'Profile')) n.setAttribute('aria-current', 'page'); else if (/^(Settings|Profile)$/.test(l)) n.removeAttribute('aria-current');
+    });
+    return g;
+  }
+  paint();
+  new MutationObserver(function (_, me) { if (document.querySelector('.me-links a') && (phone || document.querySelector('.p6-side .eb-nav-item'))) { paint(); me.disconnect(); } }).observe(document, { childList: true, subtree: true });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.activeElement.closest('.me-badges')) document.activeElement.blur(); }); // closes a badge card
+  window.addEventListener('hashchange', function () {
+    var was = root.dataset.group, g = paint();
+    fromList = was === 'list';
+    var top = phone ? 0 : document.querySelector('.me-split').getBoundingClientRect().top + scrollY - 88; // laptop: stay below the strip if she scrolled past it
+    scrollTo(0, Math.min(scrollY, Math.max(0, top)));
+    var f = phone && document.querySelector(g === 'list' ? '.me-links a[href="#' + was + '"]' : '#me-' + g);
+    if (f) f.focus({ preventScroll: true });
+  });
+  window.addEventListener('click', function (e) { // same as the phone's own back button
+    if (!e.target.closest('[data-back]')) return;
+    e.stopPropagation();
+    fromList ? history.back() : location.replace('#list');
+  }, true);
+})();
+</script>
+<script>
+// Settings: both choices work at once and stay on this device (look.js).
+document.addEventListener('change', function (e) { if (e.target.name === 'screen') look.set('screen', e.target.value); });
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-motion-row]')) setTimeout(function () { look.set('motion', document.querySelector('[data-motion-row] .eb-switch').getAttribute('aria-checked') === 'true' ? 'on' : 'off'); });
+});
+new MutationObserver(function (_, me) { // tick the saved colour once the page has drawn
+  var box = document.querySelector('.me-look input[value="' + document.documentElement.dataset.screen + '"]');
+  if (box) { box.checked = true; me.disconnect(); }
+}).observe(document, { childList: true, subtree: true });
+</script>
+<script>
+// Save in the Edit popup: needs a name, then shows it on the page. Runs before flows.js closes the popup.
+window.addEventListener('click', function (e) {
+  if (!e.target.closest('[data-save]')) return;
+  var box = document.querySelector('.me-modal input'), now = document.querySelector('[data-name]'), old = now.textContent, name = box.value.trim();
+  box.setCustomValidity(name ? '' : 'Please type your full name.');
+  if (!name) { e.stopPropagation(); box.oninput = function () { box.setCustomValidity(''); }; return box.reportValidity(); }
+  document.querySelectorAll('.eb-topbar *').forEach(function (n) { if (!n.children.length && n.textContent === old) n.textContent = name; });
+  document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = name; });
+}, true);
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 (function () {
   var PAIRS = [ // [phone, desktop]
     ['p6-r01', 'p6-dr01'], ['p6-r04', 'p6-dr02'], ['p6-r05', 'p6-dr03'], ['p6-r02', 'p6-dr04'], ['p6-r03', 'p6-dr05'],
-    ['p6-06', 'p6-d06'], ['p6-p1', 'p6-dp1'], ['p6-07', 'p6-d07'], ['p6-08', 'p6-d01'],
+    ['p6-06', 'p6-d06'], ['p6-p1', 'p6-dp1'], ['p6-me', 'p6-dme'], ['p6-07', 'p6-d07'], ['p6-08', 'p6-d01'],
     ['p6-c1', 'p6-dc1'], ['p6-c3', 'p6-dc3'], ['p6-c4', 'p6-dc4'], ['p6-c2', 'p6-dc2'],
     ['p6-c5', 'p6-dc5'], ['p6-c6', 'p6-dc6'], ['p6-c7', 'p6-dc7'], ['p6-c8', 'p6-dc8']
   ];
@@ -37,5 +37,5 @@
   function mark() { document.documentElement.classList.toggle('is-scrolled', window.scrollY > 4); }
   window.addEventListener('scroll', mark, { passive: true });
   mark();
-  document.write('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  document.write('<meta name="viewport" content="width=device-width, initial-scale=1"><script src="look.js"><\/script>');
 })();

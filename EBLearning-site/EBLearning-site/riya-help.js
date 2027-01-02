@@ -1,6 +1,7 @@
 // Riya in the bottom right corner of the desktop pages: says hello once per visit, and every time the Nest opens.
 document.addEventListener('DOMContentLoaded', function () {
-  var page = location.pathname, onNest = /p6-dv8/.test(page), onJourney = /p6-dv9/.test(page), onHome = /p6-d0/.test(page), timer, seen;
+  var page = location.pathname, onNest = /p6-dv8/.test(page), onJourney = /p6-dv9/.test(page), onHome = /p6-d0/.test(page), timer, seen,
+    how = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   try { seen = sessionStorage.getItem('riya-hello'); } catch (e) {}
 
   var box = document.createElement('aside');
@@ -71,10 +72,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (onJourney) { location.href = 'p6-v8' + location.search; return; }
     var part = document.querySelector('.vh-part.is-live'), next = document.querySelector('.p6-next');
     show(false);
-    if (next) { window.scrollTo({ top: 0, behavior: 'smooth' }); next.focus({ preventScroll: true }); return; }
-    if (!part) return window.scrollTo({ top: 0, behavior: 'smooth' }); // nothing is live: the banner on top says what's next
+    if (next) { window.scrollTo({ top: 0, behavior: how }); next.focus({ preventScroll: true }); return; }
+    if (!part) return window.scrollTo({ top: 0, behavior: how }); // nothing is live: the banner on top says what's next
     part.querySelector('details').open = true;
     part.querySelector('summary').focus({ preventScroll: true });
-    part.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    part.scrollIntoView({ block: 'center', behavior: how });
   });
 });

@@ -187,7 +187,7 @@ window.Riya = (cv, { files = n => `parts/${n}.webp`, start = 'idle', all = true,
     const aim = shown.tilt + look[0] * .02, sub = 4, h = dt / sub;
     for (let i = 0; i < sub; i++) { spring.v += ((aim - spring.a) * 150 - spring.v * 15) * h; spring.a += spring.v * h; spring.ev += ((-spring.v * 55 + shown.ears - spring.e) * 210 - spring.ev * 13) * h; spring.e += spring.ev * h; }
     const slow = mood === 'sleep', T_ = slow ? 4.6 : P[mood].fly ? 2.2 : 3.6, f = (clock % T_) / T_, b = calm ? 0 : (f < .4 ? ease(f / .4) : 1 - ease((f - .4) / .5)) * 2 - 1;   // in, out, a short rest
-    const lag = calm ? 0 : sin(2 * PI * (f - .32)); flapPhase += dt * (shown.beat || 0);
+    const lag = calm ? 0 : sin(2 * PI * (f - .32)); flapPhase += calm ? 0 : dt * (shown.beat || 0);
     const fs = sin(flapPhase), fl = shown.flap * fs * (fs > 0 ? .13 : .36), squash = shown.squash + (was ? -.05 * sin(PI * change) : 0);
     return { look, breath: b * (slow ? 1.5 : 1), wing: [shown.left + fl * (mood === 'flyleft' ? .4 : 1) + .02 * lag, shown.right - fl * (mood === 'flyright' ? .4 : 1) - .02 * lag], lid: max(calm ? 0 : wink(clock - blinkAt), shown.wink, was && !calm ? hold(change, .12, .62, .22) : 0), up: shown.up, side: shown.side, lean: shown.lean, squash, sway: shown.sway };
   }
@@ -204,7 +204,9 @@ window.Riya = (cv, { files = n => `parts/${n}.webp`, start = 'idle', all = true,
     } else { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const behind = mood === 'celebrate' || mood.startsWith('fly'); behind && bitsOf(mood, t0, m, 1); all(); draw(mood, t0, m, 1, 0); behind || bitsOf(mood, t0, m, 1); }
     api.onfloor?.({ up: lift * scale, side: m.side * scale, width: 640 * scale, y: flat * scale });
   }
-  let last = 0; const frame = now => { if (fps < 60 && now - last < 1000 / fps - 4) return requestAnimationFrame(frame); const dt = min(.05, (now - last) / 1000); last = now; if (cv.offsetParent) paint(step(dt)); requestAnimationFrame(frame); };
+  let last = 0, drawn = ''; const frame = now => { if (fps < 60 && now - last < 1000 / fps - 4) return requestAnimationFrame(frame); const dt = min(.05, (now - last) / 1000); last = now;
+    if (cv.offsetParent) { const m = step(dt), size = cv.width + 'x' + cv.height; if (!calm || was || t0 < 1.5 || drawn !== size) { paint(m); drawn = size; } }   // animations off: once she has settled, nothing is redrawn
+    requestAnimationFrame(frame); };
   api.still = (n, t, o = {}) => { api.frozen = true; was = o.was || null; change = o.change ?? 1; tw = o.tw ?? 1; mood = wanted = n; t0 = 0; spring = { a: 0, v: 0, e: 0, ev: 0 }; soft = [0, 0]; glance = [0, 0]; tGlance = nextBlink = twitch = 1e9; let m; clock = 0; for (let k = 0; k < t; k += 1 / 60) { t0 = k; m = step(1 / 60); if (o.was) { was = o.was; change = o.change; } } if (o.lid != null) m.lid = o.lid; if (o.look) m.look = o.look; if (o.breath != null) m.breath = o.breath; paint(m); gl.finish(); };   // for checking single frames
   fit(); addEventListener('resize', fit); window.ResizeObserver && new ResizeObserver(fit).observe(cv);
   api.ready = Promise.all([load(start), load('skin'), load('bits')]).then(() => { api.onmood(mood); if (!api.hold) requestAnimationFrame(n => { last = n; frame(n); }); return all && Promise.all(api.moods.map(load)); });

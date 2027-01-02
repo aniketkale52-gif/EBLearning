@@ -59,7 +59,7 @@
     'p6-a3': [['finish later', 'VOICE'], ["i've watched", 'p6-v8?flow=day1c'], ['watch later', 'VOICE'], ['play', 'SOON:The lesson video goes here.']],
     'p6-a4': [['finish later', 'VOICE'], ['finish day 1', 'p6-v8?flow=day1d'], ['i’m done', 'p6-v8?flow=day1d'], ['i can’t', 'VOICE']],
     // dashboards
-    'dash': [['start day 0', 'OPEN:riya'], ['open voice', 'VOICE'], ['continue', 'VOICE'], ['4:00', 'VOICE'], ['5:45', 'VOICE'], ['afterclass', 'VOICE'], ['see my courses', 'PROGRAMS'], ['see details', 'p6-07'], ['view all', 'PROGRAMS'], ['all programs', 'PROGRAMS:all'], ['view profile', 'HOME']],
+    'dash': [['start day 0', 'OPEN:riya'], ['open voice', 'VOICE'], ['continue', 'VOICE'], ['4:00', 'VOICE'], ['5:45', 'VOICE'], ['afterclass', 'VOICE'], ['see my courses', 'PROGRAMS'], ['see details', 'p6-07'], ['view all', 'PROGRAMS'], ['all programs', 'PROGRAMS:all'], ['view profile', 'p6-me']],
     'p6-07': [['close', 'BACK'], ['got it', 'BACK']],
     // career
     'career': [['try a practice', 'p6-c2'], ['practise', 'p6-c2'], ['mock', 'p6-c2'], ['view', 'p6-c5'], ['apply', 'p6-c6'],
@@ -73,7 +73,7 @@
   var ALIAS = { 'p6-v9': 'p6-v8', 'p6-p1': 'dash', 'p6-dp1': 'dash', 'p6-08': 'dash', 'p6-06': 'dash', 'p6-d06': 'dash', 'p6-d01': 'dash', 'p6-d07': 'p6-07',
     'p6-c1': 'career', 'p6-c3': 'career', 'p6-c4': 'career', 'p6-dc1': 'career', 'p6-dc3': 'career', 'p6-dc4': 'career',
     'p6-dc2': 'p6-c2', 'p6-dc5': 'p6-c5', 'p6-dc6': 'p6-c6', 'p6-dc7': 'p6-c7', 'p6-dc8': 'p6-c8' };
-  var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['assessments', 'PROGRAMME'], ['tests', 'PROGRAMME'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
+  var EVERYWHERE = [['home', 'HOME'], ['career', 'CAREER'], ['assessments', 'PROGRAMME'], ['tests', 'PROGRAMME'], ['profile', 'p6-me'], ['settings', 'p6-me#settings'], ['log out', 'p6-r01'], ['back', 'BACK'], ['edubridge learning', 'HOME']];
   var rules = (PAGE[here] || PAGE[ALIAS[here]] || []).concat(EVERYWHERE);
 
   // Inside a popup (Riya's welcome, leaving Day 0 early).
@@ -93,7 +93,7 @@
     var el = document.querySelector('[data-pop' + (name ? '="' + name + '"' : '') + ']');
     if (!el) return;
     if (name) { document.documentElement.dataset.open = name; cameFrom = document.activeElement; }
-    else { delete document.documentElement.dataset.open; history.replaceState(null, '', location.pathname + location.search); }
+    else { delete document.documentElement.dataset.open; if (/^#(riya|done)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
     [].forEach.call(el.parentElement.children, function (c) { if (c !== el) c.inert = !!name; });
     var f = name ? el.querySelector('.eb-btn-primary, .vh-play') : cameFrom;
     if (f) f.focus();
@@ -121,12 +121,13 @@
     if (t.indexOf('OPEN:') === 0) return popup(t.slice(5));
     if (t === 'CLOSE') return popup();
     if (t === 'VOICE') { if (!/^day/.test(flowId)) return soon(/^(new|ready|tested)$/.test(flowId) ? 'Opens after Day 0.' : 'VOICE isn\u2019t part of this story.'); t = 'p6-v8'; }
+    if (t[0] === '#') { location.hash = t; return; }
     if (t.indexOf('?') > 0) { location.href = t; return; }
     if (t === 'PROGRAMME') { if (!showProgramme()) location.href = flow.home + '?flow=' + flowId + '#programme'; return; }
     if (t.indexOf('PROGRAMS') === 0) { location.href = 'p6-p1?flow=' + flowId + '&view=' + (t.split(':')[1] || 'overview'); return; }
     if (t === 'HOME') t = flow.home;
     if (t === 'CAREER') t = flow.career;
-    location.href = t + '?flow=' + flowId;
+    t = t.split('#'); location.href = t[0] + '?flow=' + flowId + (t[1] ? '#' + t[1] : '');
   }
   // The light sweep starts on click and plays on the page that opens.
   function sweep(el) {
