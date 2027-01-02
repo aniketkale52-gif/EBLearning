@@ -354,9 +354,10 @@
       if (!phone.matches) $('[data-seg=type]', mid).click(); // a computer has no good camera for a page
     },
     b6() { how.click = b => b.matches('.vh-play') ? (set('ask'), hint('The real video goes here.'), true) : false; how.pick = () => { hint('Lovely. Try it with one person.'); ready(); }; },
+    hard() { how.pick = () => { hint('Thank you for telling me. I’ll let Ms Kavya know you need a talk. I won’t share your words.'); face('happy'); }; },
     b8() {
       const ta = $('textarea', mid); ta.oninput = () => ready(!!ta.value.trim() || state === 'done'); how.seg = sayType; how.start = () => hint('I’m listening.'); how.done = () => hint('Thank you for telling me.');
-      how.pick = () => { hint('Thank you for telling me. I’ll let Ms Kavya know you need a talk. I won’t share your words.'); ready(); face('happy'); };
+      INIT.hard(); const told = how.pick; how.pick = () => { told(); ready(); };
     },
     bar(text) { const b = $('.voice-note', mid); how.click = x => x === b ? (b.matches('.is-playing') ? hush() : say(text(), { btn: b }), true) : false; },
     c1() { INIT.bar(() => ['Namaskara, Priya! Good evening.', 'How are you today?']); how.start = () => face('happy'); how.done = () => hint('It’s so good to hear you.'); },
@@ -365,7 +366,7 @@
       how.start = () => face('happy'); how.done = () => { if (++n > 1) return hint('Twice! You sound sure of yourself.'); set('ready'); ready(false); face('happy'); hint('Lovely. Now one more time.'); $('[data-in=ready] .tk-cta small', mid).textContent = 'The second time.'; };
     },
     c4() {
-      const Q = ['What did you enjoy today?', 'Who is in your family?', 'What do you want to do tomorrow?']; let n = 0; INIT.bar(() => [Q[n]]);
+      const Q = ['What did you enjoy today?', 'Who is in your family?', 'What do you want to do tomorrow?']; let n = 0; INIT.bar(() => [Q[n]]); INIT.hard();
       how.start = () => face('happy'); how.done = () => { if (++n > 2) return n = 2, hint('You answered all three. I loved listening.'); set('wait'); ready(false); face('happy'); later(() => { $('h1', mid).textContent = Q[n]; hint(`Question ${n + 1} of 3. Keep talking, I’ll wait.`); face('talk'); set('ready'); }, 1400); };
     },
     c5() {
